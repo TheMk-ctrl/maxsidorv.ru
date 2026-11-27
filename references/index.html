@@ -304,6 +304,9 @@
             transition: transform 0.3s var(--transition-smooth);
             position: relative;
         }
+        .modal::-webkit-scrollbar {
+           display: none; 
+        }
         .modal-overlay.active .modal { transform: translateY(0) scale(1); }
 
         .modal-header {
@@ -557,6 +560,53 @@
             .cat-bot .ref-card-thumb { background: linear-gradient(135deg, #3a2a0d 0%, #251a0a 100%); }
         }
 
+        /* ── MOBILE ── */
+        @media (max-width: 768px) {
+            .container { padding: 100px 16px 120px; }
+
+            /* navbar */
+            .nav-links { display: none; }
+            .navbar-container { padding: 0 16px; }
+
+            /* hero */
+            .page-hero { margin-bottom: 40px; }
+            .page-hero h1 { font-size: 32px !important; }
+
+            /* stats bar */
+            .stats-bar { flex-wrap: wrap; }
+            .stat-item { flex: 1 1 50%; border-bottom: 1px solid var(--border-color); }
+            .stat-item:nth-child(even) { border-right: none; }
+
+            /* grids — одна колонка */
+            .references-grid { grid-template-columns: 1fr; gap: 14px; }
+
+            /* filter tabs scroll */
+            .filter-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+            .filter-tabs::-webkit-scrollbar { display: none; }
+            .filter-btn { flex-shrink: 0; }
+
+            /* modal */
+            .modal { border-radius: 12px; }
+            .modal-header { padding: 20px 20px 0; }
+            .modal-preview { margin: 16px 20px; }
+            .modal-meta { margin: 0 20px 16px; grid-template-columns: repeat(2,1fr); }
+            .modal-meta-item:nth-child(2) { border-right: none; }
+            .modal-meta-item:nth-child(3),
+            .modal-meta-item:nth-child(4) { border-top: 1px solid var(--border-color); }
+            .modal-body { padding: 0 20px 24px; }
+            .modal-title { font-size: 22px; }
+
+            /* demo cards footer */
+            .ref-card-body { padding: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 { font-size: 28px !important; }
+            .stat-value { font-size: 22px; }
+            .modal-actions { flex-direction: column; }
+            .modal-btn-primary, .modal-btn-secondary { justify-content: center; }
+        }
+
         /* Navbar animation */
         @keyframes navIn { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: translateY(0); } }
         .navbar { animation: navIn 0.4s ease forwards; }
@@ -564,40 +614,181 @@
         @keyframes cardIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
         .ref-card { opacity: 0; }
         .ref-card.visible { animation: cardIn 0.5s var(--transition-smooth) forwards; }
+
+        /* Стили Экрана Загрузки (Page Loader) */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: background-color 0.3s ease;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-logo {
+    width: 60px;
+    height: 60px;
+    color: var(--text-primary);
+}
+
+/* Шапка & Логотип M */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(var(--bg-color), 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .navbar { background: rgba(0, 0, 0, 0.8); }
+}
+@media (prefers-color-scheme: light) {
+    .navbar { background: rgba(255, 255, 255, 0.85); }
+}
+
+.navbar-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.logo-img {
+    width: 30px;
+    height: 30px;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+/* Кнопки действий */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.resume-download-btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.resume-download-btn:hover {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+    border-color: var(--text-primary);
+}
     </style>
 </head>
 <body>
 
-<!-- ══ NAVBAR ══ -->
-<nav class="navbar">
-    <div class="navbar-container">
-        <a href="/" class="logo">
-            <svg class="logo-m" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 16V4L10 13L17 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Max Sidorov
-        </a>
-        <nav class="nav-links">
-            <a href="/" class="nav-link" data-ru="Главная" data-en="Home">Главная</a>
-            <a href="/#experience" class="nav-link" data-ru="Опыт" data-en="Experience">Опыт</a>
-            <a href="/#projects" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
-            <a href="/references" class="nav-link active" data-ru="Работы" data-en="References">Работы</a>
-        </nav>
-        <div class="navbar-actions">
-            <button class="lang-btn" id="lang-toggle">EN</button>
-            <a href="/" class="back-btn">
-                ← Назад
-            </a>
+    <!-- <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="ava.png" alt="Logo" class="loader-logo-img">
+            </div>
         </div>
-    </div>
-</nav>
+    </div> -->
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="#" class="logo">
+                    <img src="ava.png" alt="Max Sidorov Logo" class="logo-img">
+                </a>
+                <span data-ru="Максим Сидоров" data-en="Max Sidorov">Максим Сидоров</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
+                <a href="#experience" class="nav-link" data-ru="Опыт" data-en="Experience">Опыт</a>
+                <a href="#projects" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
+                <a href="#certificates" class="nav-link" data-ru="Достижения" data-en="Achievements">Достижения</a>
+            </nav>
+            <div class="navbar-actions">
+                <button id="lang-toggle" class="lang-btn">EN</button>
+                <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="resume-download-btn" data-ru="Резюме PDF" data-en="CV PDF">
+                    Резюме PDF
+                </a>
+            </div>
+        </div>
+    </header>
 
 <!-- ══ MAIN ══ -->
 <main class="container">
 
     <!-- Hero -->
     <div class="page-hero">
-        <span class="page-hero-label" data-ru="Выполненные работы" data-en="Completed Projects">Выполненные работы</span>
         <h1 data-ru="Работы для клиентов" data-en="Client Work">Работы для клиентов</h1>
         <p data-ru="Реальные проекты, сданные заказчикам. Ниже — сайты, боты и приложения, которые уже работают и приносят результат." data-en="Real projects delivered to clients — websites, bots and apps that are live and generating results.">
             Реальные проекты, сданные заказчикам. Ниже — сайты, боты и приложения, которые уже работают и приносят результат.
@@ -644,13 +835,13 @@
                         <span class="browser-dot" style="background:#ff5f56"></span>
                         <span class="browser-dot" style="background:#ffbd2e"></span>
                         <span class="browser-dot" style="background:#27c93f"></span>
-                        <span class="browser-url">floranova.ru</span>
+                        <span class="browser-url">tandemstroy-vrn.ru</span>
                     </div>
                     <div class="site-art">
                         <div class="art-nav"></div>
-                        <div class="art-hero" style="background:linear-gradient(135deg,#e8ffe8,#c8f0c8)">
-                            <div class="art-line w-70" style="background:#5a8a5a"></div>
-                            <div class="art-line w-50" style="background:#8ab88a"></div>
+                        <div class="art-hero" style="background:linear-gradient(135deg,#f7f7f7,#ecd68b)">
+                            <div class="art-line w-70" style="background:#8a795a"></div>
+                            <div class="art-line w-50" style="background:#b8a38a"></div>
                         </div>
                         <div class="art-cards">
                             <div class="art-card"></div>
@@ -662,10 +853,10 @@
             </div>
             <div class="ref-card-body">
                 <div class="ref-card-category" data-ru="ЛЕНДИНГ" data-en="LANDING PAGE">ЛЕНДИНГ</div>
-                <div class="ref-card-title">FloraНова</div>
-                <div class="ref-card-client" data-ru="Студия флористики, Новосибирск" data-en="Floristry studio, Novosibirsk">Студия флористики, Новосибирск</div>
+                <div class="ref-card-title">ТандемСтрой</div>
+                <div class="ref-card-client" data-ru="Грузоперевозки, Воронеж" data-en="Floristry studio, Novosibirsk">Грузоперевозки, Воронеж</div>
                 <div class="ref-card-footer">
-                    <span class="ref-card-price">₽35 000</span>
+                    <span class="ref-card-price">₽120 000</span>
                     <div class="ref-card-tags">
                         <span class="ref-tag">HTML/CSS</span>
                         <span class="ref-tag">JS</span>
@@ -682,7 +873,7 @@
                         <span class="browser-dot" style="background:#ff5f56"></span>
                         <span class="browser-dot" style="background:#ffbd2e"></span>
                         <span class="browser-dot" style="background:#27c93f"></span>
-                        <span class="browser-url">techbox-store.ru</span>
+                        <span class="browser-url">selftabs.ru</span>
                     </div>
                     <div class="site-art">
                         <div class="art-nav"></div>
@@ -700,8 +891,8 @@
                 </div>
             </div>
             <div class="ref-card-body">
-                <div class="ref-card-category" data-ru="ИНТЕРНЕТ-МАГАЗИН" data-en="E-COMMERCE">ИНТЕРНЕТ-МАГАЗИН</div>
-                <div class="ref-card-title">TechBox Store</div>
+                <div class="ref-card-category" data-ru="РАСШИРЕНИЕ" data-en="E-COMMERCE">РАСШИРЕНИЕ</div>
+                <div class="ref-card-title">Selftabs</div>
                 <div class="ref-card-client" data-ru="Ретейл электроники, Москва" data-en="Electronics retail, Moscow">Ретейл электроники, Москва</div>
                 <div class="ref-card-footer">
                     <span class="ref-card-price">₽80 000</span>
@@ -874,6 +1065,229 @@
 
     <hr class="divider">
 
+    <!-- ══ TEMPLATES SECTION ══ -->
+    <div class="page-hero" style="margin-bottom:40px;">
+        <div class="page-hero-label" data-ru="ПРИМЕРЫ РАБОТ" data-en="EXAMPLES">ПРИМЕРЫ РАБОТ</div>
+        <h2 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:16px;" data-ru="Демо-сайты" data-en="Demo Sites">Демо-сайты</h2>
+        <p style="font-size:16px;color:var(--text-secondary);line-height:1.65;max-width:600px;" data-ru="Живые демо-сайты разных ниш и стилей — открывайте и смотрите вживую. Нравится подход — адаптируем под ваш бизнес." data-en="Live demo sites across different niches and styles — open and see them live. Like the approach? We'll tailor it for your business.">
+            Живые демо-сайты разных ниш и стилей — открывайте и смотрите вживую. Нравится подход — адаптируем под ваш бизнес.
+        </p>
+    </div>
+
+    <div class="references-grid" id="templates-grid">
+
+        <!-- Demo 1 — BreakForce -->
+        <div class="ref-card cat-web" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <img src="projects/breakforce/img/demo.jpg" alt="BREAKFORCE preview" style="width:100%;height:100%;object-fit:cover;object-position:left;">
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ДЕМО-САЙТ • ЛЕНДИНГ" data-en="DEMO • LANDING PAGE">ДЕМО-САЙТ • ЛЕНДИНГ</div>
+                <div class="ref-card-title">BREAKFORCE</div>
+                <div class="ref-card-client" data-ru="Школа брейк-данса — тёмный агрессивный стиль" data-en="Break-dance school — dark aggressive style">Школа брейк-данса — тёмный агрессивный стиль</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <a href="projects/breakforce/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo 2 — SkyLine English -->
+        <div class="ref-card cat-web" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <img src="projects/skyline/img/demo.jpg" alt="SkyLine English preview" style="width:100%;height:100%;object-fit:cover;object-position:left;">
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ДЕМО-САЙТ • ЛЕНДИНГ" data-en="DEMO • LANDING PAGE">ДЕМО-САЙТ • ЛЕНДИНГ</div>
+                <div class="ref-card-title">SkyLine English</div>
+                <div class="ref-card-client" data-ru="Школа английского — светлый дружелюбный стиль" data-en="English school — light friendly style">Школа английского — светлый дружелюбный стиль</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <a href="projects/skyline/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 3 -->
+        <div class="ref-card cat-web" data-template="3" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <div class="browser-mock">
+                    <div class="browser-bar">
+                        <span class="browser-dot" style="background:#ff5f56"></span>
+                        <span class="browser-dot" style="background:#ffbd2e"></span>
+                        <span class="browser-dot" style="background:#27c93f"></span>
+                        <span class="browser-url">your-restaurant.ru</span>
+                    </div>
+                    <div class="site-art">
+                        <div class="art-nav"></div>
+                        <div class="art-hero" style="background:linear-gradient(135deg,#1a0a00,#2e1500)">
+                            <div class="art-line w-70" style="background:#e8a04a"></div>
+                            <div class="art-line w-30" style="background:#a06828"></div>
+                        </div>
+                        <div class="art-cards">
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ШАБЛОН • ЛЕНДИНГ" data-en="TEMPLATE • LANDING">ШАБЛОН • ЛЕНДИНГ</div>
+                <div class="ref-card-title" data-ru="Ресторан / Кафе" data-en="Restaurant / Café">Ресторан / Кафе</div>
+                <div class="ref-card-client" data-ru="Меню, бронь столика, доставка" data-en="Menu, table booking, delivery">Меню, бронь столика, доставка</div>
+                <div class="ref-card-footer">
+                    <span class="ref-card-price" data-ru="от ₽35 000" data-en="from ₽35 000">от ₽35 000</span>
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 4 -->
+        <div class="ref-card cat-web" data-template="4" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <div class="browser-mock">
+                    <div class="browser-bar">
+                        <span class="browser-dot" style="background:#ff5f56"></span>
+                        <span class="browser-dot" style="background:#ffbd2e"></span>
+                        <span class="browser-dot" style="background:#27c93f"></span>
+                        <span class="browser-url">your-stroy.ru</span>
+                    </div>
+                    <div class="site-art">
+                        <div class="art-nav"></div>
+                        <div class="art-hero" style="background:linear-gradient(135deg,#1e2a1e,#2e3e2e)">
+                            <div class="art-line w-70" style="background:#7ec87e"></div>
+                            <div class="art-line w-50" style="background:#4a8a4a"></div>
+                        </div>
+                        <div class="art-cards">
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ШАБЛОН • ЛЕНДИНГ" data-en="TEMPLATE • LANDING">ШАБЛОН • ЛЕНДИНГ</div>
+                <div class="ref-card-title" data-ru="Строительство / Ремонт" data-en="Construction / Renovation">Строительство / Ремонт</div>
+                <div class="ref-card-client" data-ru="Ремонт квартир, отделка, дома под ключ" data-en="Apartment renovation, turnkey homes">Ремонт квартир, отделка, дома под ключ</div>
+                <div class="ref-card-footer">
+                    <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 5 -->
+        <div class="ref-card cat-web" data-template="5" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <div class="browser-mock">
+                    <div class="browser-bar">
+                        <span class="browser-dot" style="background:#ff5f56"></span>
+                        <span class="browser-dot" style="background:#ffbd2e"></span>
+                        <span class="browser-dot" style="background:#27c93f"></span>
+                        <span class="browser-url">your-med-clinic.ru</span>
+                    </div>
+                    <div class="site-art">
+                        <div class="art-nav"></div>
+                        <div class="art-hero" style="background:linear-gradient(135deg,#e8f5ff,#d0eaff)">
+                            <div class="art-line w-70" style="background:#2a7ab8"></div>
+                            <div class="art-line w-50" style="background:#4a9ad8"></div>
+                        </div>
+                        <div class="art-cards">
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ШАБЛОН • ЛЕНДИНГ" data-en="TEMPLATE • LANDING">ШАБЛОН • ЛЕНДИНГ</div>
+                <div class="ref-card-title" data-ru="Медицина / Стоматология" data-en="Medical / Dental Clinic">Медицина / Стоматология</div>
+                <div class="ref-card-client" data-ru="Стоматология, косметология, частная клиника" data-en="Dentistry, cosmetology, private clinic">Стоматология, косметология, частная клиника</div>
+                <div class="ref-card-footer">
+                    <span class="ref-card-price" data-ru="от ₽40 000" data-en="from ₽40 000">от ₽40 000</span>
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 6 -->
+        <div class="ref-card cat-web" data-template="6" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <div class="browser-mock">
+                    <div class="browser-bar">
+                        <span class="browser-dot" style="background:#ff5f56"></span>
+                        <span class="browser-dot" style="background:#ffbd2e"></span>
+                        <span class="browser-dot" style="background:#27c93f"></span>
+                        <span class="browser-url">your-event.ru</span>
+                    </div>
+                    <div class="site-art">
+                        <div class="art-nav"></div>
+                        <div class="art-hero" style="background:linear-gradient(135deg,#1a0030,#2e0050)">
+                            <div class="art-line w-70" style="background:#c47ef8"></div>
+                            <div class="art-line w-50" style="background:#8a40c0"></div>
+                        </div>
+                        <div class="art-cards">
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                            <div class="art-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ШАБЛОН • ЛЕНДИНГ" data-en="TEMPLATE • LANDING">ШАБЛОН • ЛЕНДИНГ</div>
+                <div class="ref-card-title" data-ru="Мероприятия / Ивент" data-en="Events / Event Agency">Мероприятия / Ивент</div>
+                <div class="ref-card-client" data-ru="Свадьбы, корпоративы, дни рождения" data-en="Weddings, corporate events, parties">Свадьбы, корпоративы, дни рождения</div>
+                <div class="ref-card-footer">
+                    <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /templates-grid -->
+
+    <!-- CTA under templates -->
+    <div style="margin-top:32px;padding:28px;border:1px solid var(--border-color);border-radius:12px;background:var(--accents-1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <div>
+            <p style="font-size:16px;font-weight:700;letter-spacing:-0.02em;margin-bottom:4px;" data-ru="Не нашли свою нишу?" data-en="Don't see your niche?">Не нашли свою нишу?</p>
+            <p style="font-size:14px;color:var(--text-secondary);" data-ru="Напишите — сделаем шаблон под любой бизнес за 10 дней." data-en="Write to us — we'll build a landing for any business in 10 days.">Напишите — сделаем шаблон под любой бизнес за 10 дней.</p>
+        </div>
+        <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary">
+            <i data-lucide="send" style="width:15px;height:15px;"></i>
+            <span data-ru="Обсудить проект" data-en="Discuss project">Обсудить проект</span>
+        </a>
+    </div>
+
+    <hr class="divider">
+
     <!-- CTA -->
     <div style="text-align:center;padding:20px 0 40px;">
         <p style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-bottom:12px;" data-ru="Нужен похожий проект?" data-en="Need a similar project?">Нужен похожий проект?</p>
@@ -883,7 +1297,7 @@
                 <i data-lucide="send" style="width:16px;height:16px;"></i>
                 <span data-ru="Написать в Telegram" data-en="Message on Telegram">Написать в Telegram</span>
             </a>
-            <a href="mailto:maxsidorov06072011@gmail.com" class="modal-btn-secondary">
+            <a href="mailto:m76655892@gmail.com" class="modal-btn-secondary">
                 <i data-lucide="mail" style="width:16px;height:16px;"></i>
                 <span data-ru="Отправить письмо" data-en="Send an email">Отправить письмо</span>
             </a>
@@ -899,24 +1313,6 @@
         <span class="footer-copy">&copy; 2026 All Rights Reserved</span>
     </div>
 </footer>
-
-<!-- ══ DOCK ══ -->
-<div class="dock-container" id="dock">
-    <div class="dock">
-        <a href="https://github.com/themk-ctrl" target="_blank" class="dock-item" title="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-                <path d="M9 18c-4.51 2-5-2-7-2"/>
-            </svg>
-        </a>
-        <a href="https://t.me/maxsidorov" target="_blank" class="dock-item" title="Telegram">
-            <i data-lucide="send"></i>
-        </a>
-        <a href="mailto:maxsidorov06072011@gmail.com" class="dock-item" title="Email">
-            <i data-lucide="mail"></i>
-        </a>
-    </div>
-</div>
 
 <!-- ══ MODAL ══ -->
 <div class="modal-overlay" id="modal-overlay">
@@ -1010,22 +1406,22 @@
 const projects = {
     1: {
         category: { ru: "ЛЕНДИНГ", en: "LANDING PAGE" },
-        title: "FloraНова",
-        client: { ru: "Студия флористики", en: "Floristry Studio" },
-        price: "₽35 000",
+        title: "ТандемСтрой",
+        client: { ru: "Грузоперевозки", en: "Floristry Studio" },
+        price: "₽120 000",
         timeline: { ru: "10 дней", en: "10 days" },
         year: "2026",
-        url: "floranova.ru",
+        url: "tandemstroy-vrn.ru",
         stars: 5,
         desc: {
-            ru: "Одностраничный промо-сайт для студии флористики. Адаптивный дизайн с анимированной галереей работ, формой заказа букета и интеграцией с Telegram-каналом. Сайт загружается менее чем за 1 секунду и показывает конверсию ~8%.",
+            ru: "Одностраничный промо-сайт для компании, занимающийся грузоперевозками. Адаптивный дизайн с анимированной галереей работ, формой заказа и интеграцией с Email-рассылками. Сайт загружается менее чем за 1 секунду и показывает конверсию ~8%.",
             en: "A single-page promo site for a floristry studio. Responsive design with an animated portfolio gallery, bouquet order form, and Telegram channel integration. Loads in under 1 second with ~8% conversion rate."
         },
-        services: { ru: ["Дизайн (Figma)", "Верстка HTML/CSS", "JavaScript-анимации", "Форма заказа", "SEO-оптимизация"], en: ["Design (Figma)", "HTML/CSS Layout", "JavaScript Animations", "Order Form", "SEO Optimization"] },
+        services: { ru: ["Верстка HTML/CSS", "JavaScript-анимации", "Форма заказа", "Resend (Рассылки)", "SEO-оптимизация"], en: ["Design (Figma)", "HTML/CSS Layout", "JavaScript Animations", "Order Form", "SEO Optimization"] },
         testimonial: {
-            text: { ru: "Максим сделал всё быстро и именно так, как я хотела. Сайт красивый, все соседи-флористы завидуют!", en: "Max delivered everything quickly and exactly as I wanted. The site looks beautiful — all my florist neighbours are jealous!" },
-            name: "Анна Волкова",
-            role: { ru: "Владелец студии FloraНова", en: "Owner, FloraНова Studio" },
+            text: { ru: "Максим сделал всё быстро и именно так, как я хотел. Сайт красивый и функциональный.", en: "Max delivered everything quickly and exactly as I wanted. The site looks beautiful — all my florist neighbours are jealous!" },
+            name: "Алексей Князев",
+            role: { ru: "Владелец компании ТандемСтрой", en: "Owner, FloraНова Studio" },
             avatar: "АВ"
         }
     },

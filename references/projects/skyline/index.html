@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyLine English — Школа английского языка в Воронеже</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --sky:#E8F4FD;
+  --sky-mid:#C5E0F5;
+  --blue:#4A90D9;
+  --blue-dark:#2C6FAD;
+  --green:#58CC02;
+  --green-dark:#46A302;
+  --green-light:#D7F5B0;
+  --text:#1A2340;
+  --text-muted:#5A6880;
+  --border:#DDE8F0;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 4px 24px rgba(44,111,173,.12);
+  --shadow-card:0 2px 12px rgba(44,111,173,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+h1,h2,h3,h4,.nav-logo{font-family:'Nunito',sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 24px;gap:24px}
+.nav-logo{font-size:1.3rem;font-weight:900;color:var(--blue-dark);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nav-logo svg{flex-shrink:0}
+.dot{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:.88rem;font-weight:600;color:var(--text-muted);transition:color .2s}
+.nav-links a:hover{color:var(--blue-dark)}
+.nav-cta{background:var(--green)!important;color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:800!important;transition:background .2s,transform .15s!important}
+.nav-cta:hover{background:var(--green-dark)!important;transform:translateY(-1px)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#EBF7FF 0%,#F0FBE8 100%);padding:72px 24px 80px;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;top:-140px;right:-140px;width:500px;height:500px;background:radial-gradient(circle,rgba(88,204,2,.1) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(74,144,217,.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green-dark);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:50px;margin-bottom:20px;font-family:'Nunito',sans-serif}
+.hero h1{font-size:clamp(2rem,3.8vw,3rem);font-weight:900;line-height:1.17;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero-sub{font-size:1.02rem;color:var(--text-muted);margin-bottom:34px;max-width:440px;line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:.98rem;padding:14px 32px;border-radius:50px;border:none;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 16px rgba(88,204,2,.3)}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(88,204,2,.4)}
+.btn-secondary{color:var(--blue-dark);font-family:'Nunito',sans-serif;font-weight:700;font-size:.98rem;padding:13px 26px;border-radius:50px;border:2px solid var(--blue);background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-secondary:hover{background:var(--blue);color:#fff}
+.hero-stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:'Nunito',sans-serif;font-size:1.75rem;font-weight:900;color:var(--blue-dark);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text-muted);margin-top:4px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-illus{width:100%;max-width:420px;border-radius:24px;overflow:hidden;box-shadow:0 12px 48px rgba(44,111,173,.18);position:relative;z-index:2}
+.float-card{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px rgba(44,111,173,.16);font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;z-index:3;display:flex;align-items:center;gap:10px;white-space:nowrap;animation:float 4s ease-in-out infinite}
+.float-card.top{top:-20px;right:-20px;animation-delay:.5s}
+.float-card.bottom{bottom:-20px;left:-20px}
+.badge-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* SECTION BASE */
+.section{padding:80px 24px}
+.section-inner{max-width:1160px;margin:0 auto}
+.section-label{font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:var(--blue);margin-bottom:10px;letter-spacing:.04em}
+.section-title{font-size:clamp(1.55rem,2.8vw,2.15rem);font-weight:900;line-height:1.25;margin-bottom:14px}
+.section-sub{font-size:.97rem;color:var(--text-muted);max-width:540px;line-height:1.65}
+
+/* WHY */
+.why{background:#fff}
+.why-header{text-align:center;margin-bottom:52px}
+.why-header .section-sub{margin:0 auto}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{background:var(--sky);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:default}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-card-illus{margin-bottom:16px;border-radius:12px;overflow:hidden}
+.why-card h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:9px}
+.why-card p{font-size:.86rem;color:var(--text-muted);line-height:1.65}
+
+/* COURSES */
+.courses{background:var(--sky)}
+.courses-header{margin-bottom:44px}
+.courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.course-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);border:1px solid transparent;transition:border-color .2s,box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.course-card:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-3px)}
+.course-img{width:100%;aspect-ratio:16/7;overflow:hidden;position:relative}
+.course-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1;gap:10px}
+.course-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.course-price{font-family:'Nunito',sans-serif;font-weight:900;color:var(--blue-dark);font-size:1.08rem;white-space:nowrap}
+.course-price span{font-size:.73rem;font-weight:500;color:var(--text-muted)}
+.course-card h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.03rem}
+.course-card p{font-size:.84rem;color:var(--text-muted);line-height:1.6}
+.course-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tag{font-size:.73rem;font-weight:600;padding:3px 11px;border-radius:50px;background:var(--sky);color:var(--blue-dark)}
+.tag.green{background:var(--green-light);color:var(--green-dark)}
+.course-link{margin-top:auto;padding-top:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.86rem;color:var(--blue);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.course-card:hover .course-link{gap:9px}
+
+/* SCHEDULE */
+.schedule{background:#fff}
+.schedule-header{margin-bottom:44px}
+.schedule-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.day-col{display:flex;flex-direction:column;gap:9px}
+.day-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:var(--text-muted);text-align:center;padding:9px 0;border-bottom:2px solid var(--border);margin-bottom:3px}
+.lesson-slot{background:var(--sky);border-radius:var(--radius-sm);padding:9px 11px;border-left:3px solid var(--blue);transition:transform .15s;cursor:default}
+.lesson-slot:hover{transform:scale(1.02)}
+.lesson-slot.green{border-left-color:var(--green);background:var(--green-light)}
+.lesson-slot.dark{border-left-color:var(--blue-dark);background:var(--sky-mid)}
+.lesson-time{font-family:'Nunito',sans-serif;font-weight:800;font-size:.74rem;color:var(--blue-dark)}
+.lesson-name{font-size:.73rem;color:var(--text-muted);margin-top:2px;line-height:1.35}
+.schedule-note{margin-top:22px;background:var(--sky);border-radius:var(--radius-sm);padding:15px 20px;font-size:.84rem;color:var(--text-muted);border-left:3px solid var(--green)}
+
+/* TEACHERS */
+.teachers{background:var(--sky)}
+.teachers-header{text-align:center;margin-bottom:52px}
+.teachers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.teacher-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:transform .2s,box-shadow .2s}
+.teacher-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.teacher-photo{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--sky)}
+.teacher-body{padding:22px 24px 26px;text-align:center}
+.teacher-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.08rem;margin-bottom:3px}
+.teacher-role{font-size:.8rem;color:var(--blue);font-weight:600;margin-bottom:11px}
+.teacher-bio{font-size:.83rem;color:var(--text-muted);line-height:1.65}
+.teacher-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.teacher-badge{font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--sky);color:var(--blue-dark)}
+
+/* RESULTS */
+.results{background:#fff}
+.results-header{text-align:center;margin-bottom:52px}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:52px}
+.result-card{background:var(--sky);border-radius:var(--radius);padding:26px 18px;text-align:center}
+.result-num{font-family:'Nunito',sans-serif;font-size:2.3rem;font-weight:900;color:var(--blue-dark);line-height:1;margin-bottom:7px}
+.result-num .acc{color:var(--green)}
+.result-desc{font-size:.83rem;color:var(--text-muted);line-height:1.5}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;position:relative}
+.review-card::before{content:'"';position:absolute;top:12px;right:16px;font-family:'Nunito',sans-serif;font-size:3.5rem;font-weight:900;color:var(--sky-mid);line-height:1}
+.review-stars{color:#FFB400;font-size:.84rem;margin-bottom:9px}
+.review-text{font-size:.86rem;color:var(--text-muted);line-height:1.65;margin-bottom:14px}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-ava{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.review-name{font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:800}
+.review-meta{font-size:.73rem;color:var(--text-muted)}
+
+/* EVENTS */
+.events{background:var(--sky)}
+.events-header{margin-bottom:44px}
+.events-list{display:flex;flex-direction:column;gap:11px}
+.event-row{background:#fff;border-radius:var(--radius-sm);padding:16px 22px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow-card);transition:transform .15s}
+.event-row:hover{transform:translateX(4px)}
+.event-date{border-radius:10px;padding:7px 13px;text-align:center;flex-shrink:0;min-width:58px;color:#fff}
+.event-day{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.25rem;line-height:1}
+.event-month{font-size:.68rem;font-weight:600;opacity:.85}
+.event-info{flex:1}
+.event-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:.93rem;margin-bottom:2px}
+.event-desc{font-size:.78rem;color:var(--text-muted)}
+.event-age{font-size:.73rem;font-weight:700;padding:4px 12px;border-radius:50px;background:var(--green-light);color:var(--green-dark);flex-shrink:0}
+
+/* GALLERY */
+.gallery{background:#fff;padding:72px 24px}
+.gallery-header{text-align:center;margin-bottom:48px}
+.gallery-header .section-sub{margin:0 auto}
+.gallery-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:14px}
+.gallery-item{border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+
+/* TRIAL */
+.trial{background:linear-gradient(135deg,var(--blue-dark) 0%,#1E4E8C 100%);padding:80px 24px;position:relative;overflow:hidden}
+.trial::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(88,204,2,.18) 0%,transparent 60%);pointer-events:none}
+.trial::after{content:'';position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(74,144,217,.2) 0%,transparent 60%);pointer-events:none}
+.trial-inner{max-width:720px;margin:0 auto;text-align:center;position:relative}
+.trial h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#fff;margin-bottom:12px}
+.trial-lead{font-size:.98rem;color:rgba(255,255,255,.75);margin-bottom:34px;max-width:460px;margin-left:auto;margin-right:auto}
+.trial-form{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:0 auto 16px}
+.trial-input{width:100%;padding:16px 24px;border-radius:50px;border:none;font-family:'Inter',sans-serif;font-size:.97rem;color:var(--text);outline:none;box-shadow:0 2px 12px rgba(0,0,0,.12);text-align:center}
+.trial-input::placeholder{color:#9BA8BB}
+.trial-submit{width:100%;background:var(--green);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;padding:16px 28px;border-radius:50px;border:none;cursor:pointer;transition:background .2s,transform .1s;box-shadow:0 4px 16px rgba(88,204,2,.35)}
+.trial-submit:hover{background:var(--green-dark);transform:translateY(-1px)}
+.trial-note{font-size:.76rem;color:rgba(255,255,255,.45)}
+.trial-features{display:flex;justify-content:center;gap:24px;margin-top:34px;flex-wrap:wrap}
+.trial-feature{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.8);font-size:.83rem;font-weight:600}
+
+/* FOOTER */
+.footer{background:#1A2340;color:rgba(255,255,255,.65);padding:56px 24px 30px}
+.footer-inner{max-width:1160px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:26px}
+.footer-logo{font-family:'Nunito',sans-serif;font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.footer-desc{font-size:.83rem;line-height:1.65;margin-bottom:14px}
+.footer-phone{font-family:'Nunito',sans-serif;font-size:.98rem;font-weight:800;color:#fff;display:block;margin-bottom:3px}
+.footer-addr{font-size:.82rem}
+.footer-col h4{font-family:'Nunito',sans-serif;font-weight:800;font-size:.86rem;color:#fff;margin-bottom:13px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.footer-col ul li a{font-size:.82rem;transition:color .2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.76rem}
+.footer-legal{display:flex;gap:18px;flex-wrap:wrap}
+.footer-legal a:hover{color:#fff}
+.footer-license{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:8px}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-visual{order:-1}
+  .hero-illus{max-width:360px;margin:0 auto}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .courses-grid{grid-template-columns:1fr}
+  .schedule-grid{grid-template-columns:1fr 1fr}
+  .teachers-grid{grid-template-columns:1fr 1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item.tall{grid-row:span 1}
+  .gallery-item.wide{grid-column:span 1}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .section,.hero,.gallery{padding:52px 16px}
+  .why-grid{grid-template-columns:1fr}
+  .schedule-grid{grid-template-columns:1fr}
+  .teachers-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .trial-input,.trial-submit{width:100%}
+  .footer-top{grid-template-columns:1fr}
+  .hero-stats{gap:18px}
+  .gallery-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="10" fill="#4A90D9"/>
+        <path d="M8 20 C8 20 10 10 16 10 C22 10 24 20 24 20" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="16" cy="20" r="3" fill="#58CC02"/>
+        <circle cx="9" cy="20" r="2" fill="#fff" opacity=".7"/>
+        <circle cx="23" cy="20" r="2" fill="#fff" opacity=".7"/>
+      </svg>
+      SkyLine<span class="dot">.</span>English
+    </div>
+    <ul class="nav-links">
+      <li><a href="#courses">Курсы</a></li>
+      <li><a href="#schedule">Расписание</a></li>
+      <li><a href="#teachers">Педагоги</a></li>
+      <li><a href="#results">Результаты</a></li>
+      <li><a href="#events">Мероприятия</a></li>
+      <li><a href="#trial" class="nav-cta">Пробный урок</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🏆 Лицензированная школа · с 2018 года</div>
+      <h1>Английский,<br>который <em>говорит</em><br>с вашим ребёнком</h1>
+      <p class="hero-sub">Занятия в игровом формате для детей от 3 лет и взрослых. Маленькие группы, живые педагоги, измеримый результат.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">Записаться на пробный урок</button>
+        <button class="btn-secondary" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Смотреть курсы</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">600+</span><span class="stat-label">учеников</span></div>
+        <div class="stat"><span class="stat-num">7</span><span class="stat-label">лет работы</span></div>
+        <div class="stat"><span class="stat-num">12</span><span class="stat-label">педагогов</span></div>
+        <div class="stat"><span class="stat-num">96%</span><span class="stat-label">рекомендуют нас</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- HERO ILLUSTRATION: classroom scene -->
+      <div class="hero-illus">
+        <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+          <defs>
+            <linearGradient id="roomBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EBF7FF"/><stop offset="100%" stop-color="#D7F0FF"/></linearGradient>
+            <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2C6FAD"/><stop offset="100%" stop-color="#1E4E8C"/></linearGradient>
+            <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C5E0F5"/><stop offset="100%" stop-color="#A8CEE8"/></linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#FFF9C4" stop-opacity=".6"/><stop offset="100%" stop-color="#FFF9C4" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- Background -->
+          <rect width="420" height="300" fill="url(#roomBg)"/>
+          <rect y="220" width="420" height="80" fill="#C5E0F5" opacity=".4"/>
+          <!-- Sun glow top-right -->
+          <ellipse cx="380" cy="40" rx="90" ry="80" fill="url(#sunGlow)"/>
+          <!-- Wall decor -->
+          <rect x="20" y="20" width="380" height="2" rx="1" fill="#B5D8F0" opacity=".5"/>
+          <!-- Alphabet strip -->
+          <rect x="20" y="12" width="380" height="14" rx="4" fill="#4A90D9" opacity=".15"/>
+          <text x="30" y="22" font-family="monospace" font-size="8" fill="#2C6FAD" opacity=".8">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</text>
+          <!-- BOARD -->
+          <rect x="80" y="38" width="260" height="130" rx="8" fill="url(#boardGrad)"/>
+          <rect x="85" y="43" width="250" height="120" rx="6" fill="#1E5A99" opacity=".6"/>
+          <!-- Board content -->
+          <text x="210" y="70" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="800" fill="#fff">Hello, World! 🌍</text>
+          <line x1="110" y1="82" x2="310" y2="82" stroke="#fff" stroke-opacity=".2" stroke-width="1"/>
+          <text x="130" y="98" font-family="'Nunito',sans-serif" font-size="10" fill="#A8D8FF">cat — кошка</text>
+          <text x="130" y="113" font-family="'Nunito',sans-serif" font-size="10" fill="#A8D8FF">dog — собака</text>
+          <text x="130" y="128" font-family="'Nunito',sans-serif" font-size="10" fill="#A8D8FF">bird — птица</text>
+          <text x="230" y="98" font-family="'Nunito',sans-serif" font-size="10" fill="#D7F5B0">sun — солнце</text>
+          <text x="230" y="113" font-family="'Nunito',sans-serif" font-size="10" fill="#D7F5B0">tree — дерево</text>
+          <text x="230" y="128" font-family="'Nunito',sans-serif" font-size="10" fill="#D7F5B0">sky — небо</text>
+          <line x1="110" y1="140" x2="310" y2="140" stroke="#fff" stroke-opacity=".2" stroke-width="1"/>
+          <text x="140" y="154" font-family="'Nunito',sans-serif" font-size="9" fill="#FFE08A">📝 Unit 4 · Animals &amp; Nature</text>
+          <!-- Board frame -->
+          <rect x="80" y="38" width="260" height="130" rx="8" fill="none" stroke="#C5E0F5" stroke-width="2.5"/>
+          <!-- Board tray -->
+          <rect x="82" y="166" width="256" height="6" rx="3" fill="#A8CEE8"/>
+          <!-- Chalk pieces -->
+          <rect x="175" y="167" width="15" height="4" rx="2" fill="#fff" opacity=".8"/>
+          <rect x="195" y="167" width="10" height="4" rx="2" fill="#FFE08A" opacity=".8"/>
+          <!-- TEACHER -->
+          <!-- Teacher body -->
+          <ellipse cx="58" cy="230" rx="22" ry="6" fill="#000" opacity=".06"/>
+          <rect x="42" y="175" width="32" height="52" rx="8" fill="#4A90D9"/>
+          <!-- Teacher shirt detail -->
+          <rect x="49" y="178" width="14" height="20" rx="3" fill="#2C6FAD" opacity=".3"/>
+          <!-- Teacher head -->
+          <ellipse cx="58" cy="165" rx="17" ry="18" fill="#FDDBB4"/>
+          <!-- Hair -->
+          <ellipse cx="58" cy="150" rx="17" ry="10" fill="#5D4037"/>
+          <ellipse cx="45" cy="161" rx="6" ry="10" fill="#5D4037"/>
+          <!-- Teacher eyes -->
+          <ellipse cx="52" cy="163" rx="2.5" ry="2.5" fill="#2C6FAD"/>
+          <ellipse cx="64" cy="163" rx="2.5" ry="2.5" fill="#2C6FAD"/>
+          <ellipse cx="52" cy="162" rx="1" ry="1" fill="#fff"/>
+          <ellipse cx="64" cy="162" rx="1" ry="1" fill="#fff"/>
+          <!-- Smile -->
+          <path d="M53 170 Q58 175 63 170" stroke="#E8A87C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Pointer -->
+          <line x1="68" y1="180" x2="80" y2="155" stroke="#8BC34A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="80" cy="153" r="3" fill="#58CC02"/>
+          <!-- Teacher legs -->
+          <rect x="47" y="225" width="10" height="28" rx="4" fill="#1565C0"/>
+          <rect x="61" y="225" width="10" height="28" rx="4" fill="#1565C0"/>
+          <ellipse cx="52" cy="253" rx="8" ry="4" fill="#333"/>
+          <ellipse cx="66" cy="253" rx="8" ry="4" fill="#333"/>
+
+          <!-- DESK 1 (left) -->
+          <rect x="130" y="210" width="70" height="10" rx="3" fill="url(#deskGrad)"/>
+          <rect x="137" y="218" width="6" height="30" rx="2" fill="#A8CEE8"/>
+          <rect x="187" y="218" width="6" height="30" rx="2" fill="#A8CEE8"/>
+          <!-- Book on desk 1 -->
+          <rect x="145" y="200" width="40" height="12" rx="2" fill="#FFB74D" opacity=".9"/>
+          <rect x="145" y="200" width="4" height="12" rx="1" fill="#E65100" opacity=".8"/>
+          <text x="152" y="209" font-family="'Inter',sans-serif" font-size="6" fill="#fff" opacity=".8">English</text>
+
+          <!-- DESK 2 (right) -->
+          <rect x="230" y="210" width="70" height="10" rx="3" fill="url(#deskGrad)"/>
+          <rect x="237" y="218" width="6" height="30" rx="2" fill="#A8CEE8"/>
+          <rect x="287" y="218" width="6" height="30" rx="2" fill="#A8CEE8"/>
+          <!-- Book on desk 2 -->
+          <rect x="244" y="200" width="40" height="12" rx="2" fill="#CE93D8" opacity=".9"/>
+          <rect x="244" y="200" width="4" height="12" rx="1" fill="#7B1FA2" opacity=".8"/>
+
+          <!-- KID 1 (at left desk) -->
+          <ellipse cx="165" cy="250" rx="16" ry="5" fill="#000" opacity=".05"/>
+          <rect x="153" y="210" width="24" height="38" rx="6" fill="#E91E63" opacity=".85"/>
+          <ellipse cx="165" cy="204" rx="13" ry="13" fill="#FDDBB4"/>
+          <!-- Pigtails -->
+          <ellipse cx="153" cy="200" rx="5" ry="7" fill="#5D4037"/>
+          <ellipse cx="177" cy="200" rx="5" ry="7" fill="#5D4037"/>
+          <ellipse cx="165" cy="192" rx="12" ry="7" fill="#5D4037"/>
+          <!-- Eyes kid1 -->
+          <ellipse cx="161" cy="203" rx="2" ry="2" fill="#333"/>
+          <ellipse cx="169" cy="203" rx="2" ry="2" fill="#333"/>
+          <ellipse cx="161" cy="202.5" rx=".8" ry=".8" fill="#fff"/>
+          <!-- Raised hand -->
+          <line x1="177" y1="215" x2="188" y2="200" stroke="#FDDBB4" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="189" cy="198" rx="5" ry="5" fill="#FDDBB4"/>
+          <!-- Kid1 legs -->
+          <rect x="156" y="246" width="8" height="22" rx="3" fill="#1565C0"/>
+          <rect x="168" y="246" width="8" height="22" rx="3" fill="#1565C0"/>
+
+          <!-- KID 2 (at right desk) -->
+          <ellipse cx="265" cy="250" rx="16" ry="5" fill="#000" opacity=".05"/>
+          <rect x="253" y="210" width="24" height="38" rx="6" fill="#26C6DA" opacity=".85"/>
+          <ellipse cx="265" cy="204" rx="13" ry="13" fill="#FFCC80"/>
+          <!-- Hair kid2 -->
+          <ellipse cx="265" cy="192" rx="12" ry="7" fill="#8D6E63"/>
+          <!-- Eyes kid2 -->
+          <ellipse cx="261" cy="203" rx="2" ry="2" fill="#333"/>
+          <ellipse cx="269" cy="203" rx="2" ry="2" fill="#333"/>
+          <ellipse cx="261" cy="202.5" rx=".8" ry=".8" fill="#fff"/>
+          <!-- Smile kid2 -->
+          <path d="M262 208 Q265 211 268 208" stroke="#E8A87C" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Kid2 legs -->
+          <rect x="256" y="246" width="8" height="22" rx="3" fill="#37474F"/>
+          <rect x="268" y="246" width="8" height="22" rx="3" fill="#37474F"/>
+          <!-- Pencil kid2 -->
+          <line x1="272" y1="207" x2="285" y2="215" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="285,215 282,217 283,213" fill="#FF6F00"/>
+
+          <!-- Stars/sparkles -->
+          <text x="310" y="80" font-size="14">⭐</text>
+          <text x="330" y="110" font-size="10">✨</text>
+          <text x="350" y="75" font-size="11">🌟</text>
+          <!-- Flag -->
+          <rect x="360" y="40" width="22" height="16" rx="2" fill="#012169"/>
+          <line x1="360" y1="40" x2="382" y2="40" stroke="#fff" stroke-width="5"/>
+          <line x1="371" y1="40" x2="371" y2="56" stroke="#fff" stroke-width="5"/>
+          <line x1="360" y1="40" x2="382" y2="56" stroke="#fff" stroke-width="2"/>
+          <line x1="382" y1="40" x2="360" y2="56" stroke="#fff" stroke-width="2"/>
+          <line x1="360" y1="40" x2="382" y2="40" stroke="#C8102E" stroke-width="2.5"/>
+          <line x1="371" y1="40" x2="371" y2="56" stroke="#C8102E" stroke-width="2.5"/>
+          <line x1="366" y1="40" x2="360" y2="56" stroke="#C8102E" stroke-width="1"/>
+          <line x1="376" y1="40" x2="382" y2="56" stroke="#C8102E" stroke-width="1"/>
+          <!-- Floor line -->
+          <line x1="0" y1="248" x2="420" y2="248" stroke="#B5D8F0" stroke-width="1.5" stroke-dasharray="6 4"/>
+        </svg>
+      </div>
+      <div class="float-card top">
+        <div class="badge-dot"></div>
+        Занятие идёт прямо сейчас
+      </div>
+      <div class="float-card bottom">
+        🎉 Катя получила новый значок!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ══ -->
+<section class="section why" id="why">
+  <div class="section-inner">
+    <div class="why-header">
+      <div class="section-label">Наш подход</div>
+      <h2 class="section-title">Почему дети хотят возвращаться снова</h2>
+      <p class="section-sub">Мы не просто учим слова — мы открываем мир через язык. Каждый урок — маленькое приключение.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#D7F5B0"/>
+            <!-- Game board -->
+            <rect x="20" y="15" width="200" height="70" rx="10" fill="#fff" opacity=".7"/>
+            <circle cx="60" cy="50" r="22" fill="#58CC02"/>
+            <text x="60" y="55" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="900" fill="#fff">🎮</text>
+            <rect x="100" y="30" width="100" height="12" rx="4" fill="#58CC02" opacity=".3"/>
+            <rect x="100" y="47" width="80" height="10" rx="4" fill="#58CC02" opacity=".2"/>
+            <rect x="100" y="62" width="60" height="10" rx="4" fill="#58CC02" opacity=".15"/>
+            <text x="105" y="39" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#46A302">Новое слово: ADVENTURE</text>
+            <text x="105" y="55" font-family="'Inter',sans-serif" font-size="7" fill="#5A6880">приключение, путешествие</text>
+          </svg>
+        </div>
+        <h3>Игровой формат</h3>
+        <p>Квизы, ролевые игры, квесты и творческие задания — дети учатся через интерес, а не через страх получить плохую оценку.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#C5E0F5"/>
+            <!-- Small group -->
+            <circle cx="60" cy="50" r="25" fill="#4A90D9" opacity=".2"/>
+            <!-- 4 avatars in circle -->
+            <circle cx="60" cy="28" r="12" fill="#FDDBB4"/><circle cx="60" cy="20" r="8" fill="#5D4037"/><ellipse cx="56" cy="26" rx="1.5" ry="1.5" fill="#333"/><ellipse cx="64" cy="26" rx="1.5" ry="1.5" fill="#333"/>
+            <circle cx="82" cy="55" r="12" fill="#FFCC80"/><circle cx="82" cy="47" r="8" fill="#8D6E63"/><ellipse cx="78" cy="53" rx="1.5" ry="1.5" fill="#333"/><ellipse cx="86" cy="53" rx="1.5" ry="1.5" fill="#333"/>
+            <circle cx="60" cy="72" r="12" fill="#FDDBB4"/><circle cx="60" cy="64" r="8" fill="#E91E63" opacity=".6"/><ellipse cx="56" cy="70" rx="1.5" ry="1.5" fill="#333"/><ellipse cx="64" cy="70" rx="1.5" ry="1.5" fill="#333"/>
+            <circle cx="38" cy="55" r="12" fill="#FFCC80"/><circle cx="38" cy="47" r="8" fill="#37474F"/><ellipse cx="34" cy="53" rx="1.5" ry="1.5" fill="#333"/><ellipse cx="42" cy="53" rx="1.5" ry="1.5" fill="#333"/>
+            <text x="150" y="40" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="28" font-weight="900" fill="#2C6FAD">6</text>
+            <text x="150" y="55" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="9" font-weight="700" fill="#5A6880">человек</text>
+            <text x="150" y="67" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7.5" fill="#5A6880">максимум в группе</text>
+          </svg>
+        </div>
+        <h3>Маленькие группы</h3>
+        <p>Не более 6–8 человек. Каждый ребёнок получает внимание педагога и успевает высказаться на каждом уроке.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#EBF7FF"/>
+            <!-- Progress bars -->
+            <text x="20" y="28" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#2C6FAD">Словарный запас</text>
+            <rect x="20" y="32" width="170" height="8" rx="4" fill="#C5E0F5"/>
+            <rect x="20" y="32" width="140" height="8" rx="4" fill="#4A90D9"/>
+            <text x="195" y="39" font-family="'Nunito',sans-serif" font-size="7" font-weight="700" fill="#2C6FAD">82%</text>
+            <text x="20" y="54" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#2C6FAD">Произношение</text>
+            <rect x="20" y="58" width="170" height="8" rx="4" fill="#C5E0F5"/>
+            <rect x="20" y="58" width="120" height="8" rx="4" fill="#58CC02"/>
+            <text x="195" y="65" font-family="'Nunito',sans-serif" font-size="7" font-weight="700" fill="#46A302">70%</text>
+            <text x="20" y="80" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#2C6FAD">Грамматика</text>
+            <rect x="20" y="84" width="170" height="8" rx="4" fill="#C5E0F5"/>
+            <rect x="20" y="84" width="155" height="8" rx="4" fill="#FFB74D"/>
+            <text x="195" y="91" font-family="'Nunito',sans-serif" font-size="7" font-weight="700" fill="#E65100">91%</text>
+          </svg>
+        </div>
+        <h3>Прозрачный прогресс</h3>
+        <p>После каждого занятия родители получают обратную связь: что прошли, что получилось, над чем будем работать.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#D7F5B0"/>
+            <!-- Books -->
+            <rect x="20" y="25" width="35" height="50" rx="4" fill="#42A5F5"/><rect x="20" y="25" width="6" height="50" rx="2" fill="#1565C0"/><text x="27" y="54" font-family="serif" font-size="8" fill="#fff" transform="rotate(-90,27,54)" text-anchor="middle">Cambridge</text>
+            <rect x="58" y="30" width="35" height="45" rx="4" fill="#EF5350"/><rect x="58" y="30" width="6" height="45" rx="2" fill="#B71C1C"/><text x="65" y="56" font-family="serif" font-size="8" fill="#fff" transform="rotate(-90,65,56)" text-anchor="middle">Oxford</text>
+            <rect x="96" y="20" width="35" height="55" rx="4" fill="#66BB6A"/><rect x="96" y="20" width="6" height="55" rx="2" fill="#2E7D32"/>
+            <rect x="134" y="28" width="35" height="47" rx="4" fill="#FFA726"/><rect x="134" y="28" width="6" height="47" rx="2" fill="#E65100"/>
+            <!-- UK Flag small -->
+            <rect x="185" y="30" width="40" height="28" rx="3" fill="#012169"/>
+            <line x1="185" y1="30" x2="225" y2="58" stroke="#fff" stroke-width="3" opacity=".6"/>
+            <line x1="225" y1="30" x2="185" y2="58" stroke="#fff" stroke-width="3" opacity=".6"/>
+            <line x1="205" y1="30" x2="205" y2="58" stroke="#fff" stroke-width="5"/>
+            <line x1="185" y1="44" x2="225" y2="44" stroke="#fff" stroke-width="5"/>
+            <line x1="205" y1="30" x2="205" y2="58" stroke="#C8102E" stroke-width="3"/>
+            <line x1="185" y1="44" x2="225" y2="44" stroke="#C8102E" stroke-width="3"/>
+          </svg>
+        </div>
+        <h3>Аутентичные материалы</h3>
+        <p>Кембриджские учебники, оригинальные книги, песни и видео. Ребёнок слышит настоящий английский с первого дня.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#EBF7FF"/>
+            <!-- Trophy -->
+            <path d="M95 20 L145 20 L145 60 Q145 80 120 85 Q95 80 95 60 Z" fill="#FFD700"/>
+            <rect x="110" y="82" width="20" height="8" rx="2" fill="#FFB300"/>
+            <rect x="103" y="90" width="34" height="6" rx="3" fill="#E65100"/>
+            <path d="M95 25 L75 25 Q68 45 85 55 L95 50 Z" fill="#FFD700" opacity=".7"/>
+            <path d="M145 25 L165 25 Q172 45 155 55 L145 50 Z" fill="#FFD700" opacity=".7"/>
+            <text x="120" y="58" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="20">🏆</text>
+            <text x="195" y="45" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="11" font-weight="900" fill="#2C6FAD">40+</text>
+            <text x="195" y="58" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7.5" fill="#5A6880">победителей</text>
+            <text x="195" y="69" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7.5" fill="#5A6880">олимпиады</text>
+          </svg>
+        </div>
+        <h3>Международные экзамены</h3>
+        <p>Готовим к Cambridge Starters, Movers, Flyers, ОГЭ и ЕГЭ. Наши ученики — победители олимпиады Hippo.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card-illus">
+          <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px">
+            <rect width="240" height="100" fill="#C5E0F5"/>
+            <!-- Party elements -->
+            <!-- Balloons -->
+            <ellipse cx="50" cy="45" rx="18" ry="22" fill="#EF5350" opacity=".85"/>
+            <line x1="50" y1="67" x2="52" y2="85" stroke="#E57373" stroke-width="1.5"/>
+            <ellipse cx="85" cy="38" rx="16" ry="20" fill="#FFD740" opacity=".85"/>
+            <line x1="85" y1="58" x2="84" y2="82" stroke="#FFD740" stroke-width="1.5"/>
+            <ellipse cx="118" cy="43" rx="17" ry="21" fill="#66BB6A" opacity=".85"/>
+            <line x1="118" y1="64" x2="116" y2="85" stroke="#66BB6A" stroke-width="1.5"/>
+            <!-- Streamers -->
+            <path d="M140 10 Q160 30 155 50 Q150 70 170 85" stroke="#CE93D8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M165 15 Q180 35 175 55 Q170 75 190 80" stroke="#FFB74D" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+            <!-- Stars -->
+            <text x="150" y="40" font-size="16">🎉</text>
+            <text x="175" y="65" font-size="12">✨</text>
+            <text x="195" y="35" font-size="14">🎊</text>
+          </svg>
+        </div>
+        <h3>Живые мероприятия</h3>
+        <p>Halloween party, рождественский концерт, летние кэмпы — английский язык живёт за пределами классной комнаты.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COURSES ══ -->
+<section class="section courses" id="courses">
+  <div class="section-inner">
+    <div class="courses-header">
+      <div class="section-label">Направления</div>
+      <h2 class="section-title">Найдите курс для вашего ребёнка</h2>
+      <p class="section-sub">Программы составлены с учётом возраста и уровня. Первый урок — бесплатно.</p>
+    </div>
+    <div class="courses-grid">
+      <!-- Course 1 -->
+      <div class="course-card">
+        <div class="course-img">
+          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7F5B0"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient></defs>
+            <rect width="400" height="140" fill="url(#cg1)"/>
+            <!-- Toys and blocks -->
+            <rect x="30" y="60" width="40" height="40" rx="6" fill="#42A5F5"/><text x="50" y="87" text-anchor="middle" font-size="22">🧸</text>
+            <rect x="80" y="70" width="35" height="30" rx="5" fill="#EF5350" opacity=".85"/><text x="97" y="90" text-anchor="middle" font-size="16">A</text>
+            <rect x="125" y="55" width="35" height="45" rx="5" fill="#FFD740" opacity=".9"/><text x="142" y="82" text-anchor="middle" font-size="20">🎨</text>
+            <rect x="170" y="65" width="35" height="35" rx="5" fill="#CE93D8" opacity=".9"/><text x="187" y="88" text-anchor="middle" font-size="16">B</text>
+            <rect x="215" y="50" width="40" height="50" rx="5" fill="#4A90D9" opacity=".85"/><text x="235" y="80" text-anchor="middle" font-size="20">🎵</text>
+            <!-- Stars -->
+            <text x="280" y="50" font-size="20">⭐</text><text x="310" y="75" font-size="15">✨</text><text x="345" y="55" font-size="18">🌟</text>
+            <!-- Age label -->
+            <rect x="285" y="90" width="95" height="32" rx="8" fill="#fff" opacity=".8"/>
+            <text x="332" y="108" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="11" font-weight="800" fill="#46A302">3 — 6 лет</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <div class="course-top">
+            <div></div>
+            <div class="course-price">от 3 550 ₽ <span>/ мес.</span></div>
+          </div>
+          <h3>Английский для малышей (3–6 лет)</h3>
+          <p>Мультисенсорный подход: игрушки, песни, кинетический песок, аутентичные книги. Дети начинают говорить на английском ещё до школы.</p>
+          <div class="course-tags"><span class="tag">60 мин.</span><span class="tag">до 6 человек</span><span class="tag green">С нуля</span></div>
+          <a href="#trial" class="course-link">Записаться <span>→</span></a>
+        </div>
+      </div>
+      <!-- Course 2 -->
+      <div class="course-card">
+        <div class="course-img">
+          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C5E0F5"/><stop offset="100%" stop-color="#90CAF9"/></linearGradient></defs>
+            <rect width="400" height="140" fill="url(#cg2)"/>
+            <!-- School scene -->
+            <rect x="20" y="30" width="180" height="90" rx="8" fill="#fff" opacity=".5"/>
+            <!-- Mini whiteboard -->
+            <rect x="30" y="38" width="130" height="55" rx="5" fill="#2C6FAD"/>
+            <text x="95" y="58" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="10" fill="#fff" font-weight="700">Present Simple</text>
+            <text x="95" y="72" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#A8D8FF">I go, You go, He goes...</text>
+            <text x="95" y="84" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#A8D8FF">She goes, We go, They go</text>
+            <!-- Students -->
+            <circle cx="45" cy="108" r="10" fill="#FDDBB4"/><circle cx="45" cy="100" r="7" fill="#5D4037"/>
+            <circle cx="70" cy="105" r="10" fill="#FFCC80"/><circle cx="70" cy="97" r="7" fill="#8D6E63"/>
+            <circle cx="95" cy="108" r="10" fill="#FDDBB4"/><circle cx="95" cy="100" r="7" fill="#E91E63" opacity=".5"/>
+            <!-- Books -->
+            <rect x="220" y="40" width="30" height="40" rx="4" fill="#EF5350" opacity=".8"/>
+            <rect x="255" y="35" width="30" height="45" rx="4" fill="#42A5F5" opacity=".8"/>
+            <rect x="290" y="45" width="28" height="38" rx="4" fill="#FFD740" opacity=".8"/>
+            <!-- Diploma -->
+            <rect x="230" y="90" width="130" height="30" rx="6" fill="#fff" opacity=".8"/>
+            <text x="295" y="109" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="10" font-weight="800" fill="#2C6FAD">🎓 7–14 лет</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <div class="course-top">
+            <div></div>
+            <div class="course-price">от 5 000 ₽ <span>/ мес.</span></div>
+          </div>
+          <h3>Английский для школьников (7–14 лет)</h3>
+          <p>Интерактивные занятия полностью на английском. Математика, география, история — на английском. Подготовка к международным экзаменам.</p>
+          <div class="course-tags"><span class="tag">60–90 мин.</span><span class="tag">до 8 человек</span><span class="tag green">Все уровни</span></div>
+          <a href="#trial" class="course-link">Записаться <span>→</span></a>
+        </div>
+      </div>
+      <!-- Course 3 -->
+      <div class="course-card">
+        <div class="course-img">
+          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDE7F6"/><stop offset="100%" stop-color="#CE93D8"/></linearGradient></defs>
+            <rect width="400" height="140" fill="url(#cg3)"/>
+            <!-- Exam paper illustration -->
+            <rect x="30" y="20" width="150" height="100" rx="8" fill="#fff" opacity=".9" transform="rotate(-3 105 70)"/>
+            <rect x="40" y="30" width="130" height="6" rx="3" fill="#C5E0F5" transform="rotate(-3 105 70)"/>
+            <rect x="40" y="42" width="100" height="5" rx="2.5" fill="#E8F4FD" transform="rotate(-3 105 70)"/>
+            <rect x="40" y="52" width="115" height="5" rx="2.5" fill="#E8F4FD" transform="rotate(-3 105 70)"/>
+            <rect x="40" y="62" width="90" height="5" rx="2.5" fill="#E8F4FD" transform="rotate(-3 105 70)"/>
+            <!-- Checkmarks -->
+            <text x="50" y="82" font-size="12" transform="rotate(-3 105 70)">✅</text>
+            <text x="70" y="82" font-size="12" transform="rotate(-3 105 70)">✅</text>
+            <text x="90" y="82" font-size="12" transform="rotate(-3 105 70)">✅</text>
+            <text x="110" y="82" font-size="12" transform="rotate(-3 105 70)">✅</text>
+            <!-- Grade -->
+            <rect x="55" y="95" width="80" height="22" rx="5" fill="#58CC02" transform="rotate(-3 105 70)"/>
+            <text x="95" y="110" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="11" font-weight="900" fill="#fff" transform="rotate(-3 105 70)">ОГЭ: 5 баллов</text>
+            <!-- Right side -->
+            <rect x="215" y="30" width="160" height="80" rx="8" fill="#fff" opacity=".6"/>
+            <text x="295" y="55" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="28" font-weight="900" fill="#7B1FA2">78+</text>
+            <text x="295" y="70" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="9" font-weight="700" fill="#5A6880">средний балл ЕГЭ</text>
+            <text x="295" y="83" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#5A6880">у наших выпускников</text>
+            <text x="295" y="100" text-anchor="middle" font-size="18">📝</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <div class="course-top">
+            <div></div>
+            <div class="course-price">от 8 000 ₽ <span>/ мес.</span></div>
+          </div>
+          <h3>Подготовка к ОГЭ и ЕГЭ</h3>
+          <p>Разбираем все задания формата, отрабатываем устную часть, пишем письма и эссе по шаблону. Регулярные пробники с обратной связью.</p>
+          <div class="course-tags"><span class="tag">60–90 мин.</span><span class="tag">до 6 человек</span><span class="tag green">Целевая подготовка</span></div>
+          <a href="#trial" class="course-link">Записаться <span>→</span></a>
+        </div>
+      </div>
+      <!-- Course 4 -->
+      <div class="course-card">
+        <div class="course-img">
+          <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs><linearGradient id="cg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8F4FD"/><stop offset="100%" stop-color="#B3E5FC"/></linearGradient></defs>
+            <rect width="400" height="140" fill="url(#cg4)"/>
+            <!-- Laptop/screen -->
+            <rect x="80" y="20" width="200" height="130" rx="10" fill="#37474F"/>
+            <rect x="88" y="28" width="184" height="90" rx="6" fill="#263238"/>
+            <!-- Video call grid -->
+            <rect x="92" y="32" width="85" height="60" rx="4" fill="#1565C0"/><circle cx="134" cy="52" r="14" fill="#FDDBB4"/><ellipse cx="134" cy="43" rx="10" ry="6" fill="#5D4037"/>
+            <rect x="183" y="32" width="85" height="60" rx="4" fill="#2E7D32" opacity=".9"/><circle cx="225" cy="52" r="14" fill="#FFCC80"/><ellipse cx="225" cy="43" rx="10" ry="6" fill="#8D6E63"/>
+            <rect x="92" y="98" width="85" height="18" rx="4" fill="#0D47A1" opacity=".7"/>
+            <text x="134" y="110" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#A8D8FF">Anna S. • Teacher</text>
+            <rect x="183" y="98" width="85" height="18" rx="4" fill="#1B5E20" opacity=".7"/>
+            <text x="225" y="110" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#A5D6A7">Masha • Student</text>
+            <!-- Zoom badge -->
+            <rect x="210" y="20" width="60" height="20" rx="10" fill="#2D8CFF"/>
+            <text x="240" y="34" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="9" font-weight="800" fill="#fff">ZOOM</text>
+            <!-- Wifi symbol -->
+            <text x="330" y="70" text-anchor="middle" font-size="28">📡</text>
+            <text x="330" y="100" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="9" font-weight="700" fill="#2C6FAD">Из любой точки</text>
+            <text x="330" y="113" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7.5" fill="#5A6880">мира</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <div class="course-top">
+            <div></div>
+            <div class="course-price">от 3 200 ₽ <span>/ мес.</span></div>
+          </div>
+          <h3>Английский онлайн</h3>
+          <p>Полноценные занятия через Zoom: активные игры, разминки, работа в парах. Подходит для всех возрастов, если неудобно ехать в центр.</p>
+          <div class="course-tags"><span class="tag">60 мин.</span><span class="tag">Zoom</span><span class="tag green">Все возрасты</span></div>
+          <a href="#trial" class="course-link">Записаться <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCHEDULE ══ -->
+<section class="section schedule" id="schedule">
+  <div class="section-inner">
+    <div class="schedule-header">
+      <div class="section-label">Расписание</div>
+      <h2 class="section-title">Занятия каждый день недели</h2>
+      <p class="section-sub">Выберите удобное время. Возможна запись на несколько групп одновременно.</p>
+    </div>
+    <div class="schedule-grid">
+      <div class="day-col">
+        <div class="day-name">Понедельник</div>
+        <div class="lesson-slot green"><div class="lesson-time">09:00</div><div class="lesson-name">Малыши 3–4 лет</div></div>
+        <div class="lesson-slot"><div class="lesson-time">11:00</div><div class="lesson-name">Дошкольники 5–6</div></div>
+        <div class="lesson-slot dark"><div class="lesson-time">16:30</div><div class="lesson-name">Школьники 8–10 лет</div></div>
+        <div class="lesson-slot"><div class="lesson-time">18:00</div><div class="lesson-name">Подготовка к ОГЭ</div></div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Вторник</div>
+        <div class="lesson-slot green"><div class="lesson-time">10:00</div><div class="lesson-name">Малыши онлайн</div></div>
+        <div class="lesson-slot dark"><div class="lesson-time">15:00</div><div class="lesson-name">Школьники 7–9 лет</div></div>
+        <div class="lesson-slot"><div class="lesson-time">17:30</div><div class="lesson-name">Школьники 11–14 лет</div></div>
+        <div class="lesson-slot green"><div class="lesson-time">19:00</div><div class="lesson-name">Взрослые (онлайн)</div></div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Среда</div>
+        <div class="lesson-slot"><div class="lesson-time">09:30</div><div class="lesson-name">Дошкольники 5–6</div></div>
+        <div class="lesson-slot green"><div class="lesson-time">11:00</div><div class="lesson-name">Малыши 3–4 лет</div></div>
+        <div class="lesson-slot dark"><div class="lesson-time">16:00</div><div class="lesson-name">Подготовка ЕГЭ</div></div>
+        <div class="lesson-slot"><div class="lesson-time">18:30</div><div class="lesson-name">Школьники 8–10 лет</div></div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Четверг</div>
+        <div class="lesson-slot green"><div class="lesson-time">10:00</div><div class="lesson-name">Малыши онлайн</div></div>
+        <div class="lesson-slot"><div class="lesson-time">15:30</div><div class="lesson-name">Школьники 7–9 лет</div></div>
+        <div class="lesson-slot dark"><div class="lesson-time">17:00</div><div class="lesson-name">Подготовка к ОГЭ</div></div>
+        <div class="lesson-slot green"><div class="lesson-time">19:00</div><div class="lesson-name">Взрослые (онлайн)</div></div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Пятница</div>
+        <div class="lesson-slot"><div class="lesson-time">09:00</div><div class="lesson-name">Дошкольники 5–6</div></div>
+        <div class="lesson-slot green"><div class="lesson-time">11:00</div><div class="lesson-name">Малыши 3–4 лет</div></div>
+        <div class="lesson-slot dark"><div class="lesson-time">16:30</div><div class="lesson-name">Школьники 11–14</div></div>
+        <div class="lesson-slot"><div class="lesson-time">18:00</div><div class="lesson-name">Подготовка ЕГЭ</div></div>
+      </div>
+    </div>
+    <div class="schedule-note">🗓 Суббота — открытые уроки и мастер-классы. Расписание субботних мероприятий уточняйте у администратора. Возможна запись на индивидуальные занятия в удобное для вас время.</div>
+  </div>
+</section>
+
+<!-- ══ TEACHERS ══ -->
+<section class="section teachers" id="teachers">
+  <div class="section-inner">
+    <div class="teachers-header">
+      <div class="section-label">Команда</div>
+      <h2 class="section-title">Педагоги, которым важны ваши дети</h2>
+      <p class="section-sub">Каждый преподаватель — сертифицированный специалист с опытом работы именно с вашим возрастом.</p>
+    </div>
+    <div class="teachers-grid">
+      <!-- Teacher 1 -->
+      <div class="teacher-card">
+        <div class="teacher-photo">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+            <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7F5B0"/><stop offset="100%" stop-color="#C8E6C9"/></linearGradient></defs>
+            <rect width="320" height="240" fill="url(#bg1)"/>
+            <!-- Bookshelf bg -->
+            <rect x="0" y="160" width="320" height="80" fill="#A5D6A7" opacity=".4"/>
+            <rect x="20" y="165" width="18" height="50" rx="3" fill="#42A5F5" opacity=".8"/>
+            <rect x="42" y="170" width="16" height="45" rx="3" fill="#EF5350" opacity=".8"/>
+            <rect x="62" y="168" width="20" height="47" rx="3" fill="#FFD740" opacity=".8"/>
+            <rect x="86" y="172" width="16" height="43" rx="3" fill="#CE93D8" opacity=".8"/>
+            <rect x="262" y="165" width="18" height="50" rx="3" fill="#26C6DA" opacity=".8"/>
+            <rect x="284" y="170" width="16" height="45" rx="3" fill="#FF7043" opacity=".8"/>
+            <!-- Teacher figure -->
+            <!-- Body -->
+            <rect x="130" y="150" width="60" height="80" rx="10" fill="#4A90D9"/>
+            <rect x="142" y="153" width="22" height="35" rx="5" fill="#2C6FAD" opacity=".3"/>
+            <!-- Neck -->
+            <rect x="152" y="140" width="16" height="18" rx="6" fill="#FDDBB4"/>
+            <!-- Head -->
+            <ellipse cx="160" cy="118" rx="34" ry="36" fill="#FDDBB4"/>
+            <!-- Hair -->
+            <ellipse cx="160" cy="90" rx="34" ry="20" fill="#B71C1C" opacity=".85"/>
+            <ellipse cx="130" cy="108" rx="10" ry="20" fill="#B71C1C" opacity=".85"/>
+            <ellipse cx="190" cy="108" rx="10" ry="20" fill="#B71C1C" opacity=".85"/>
+            <!-- Hair strands -->
+            <path d="M133 118 Q128 130 132 142" stroke="#B71C1C" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M187 118 Q192 130 188 142" stroke="#B71C1C" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+            <!-- Eyes -->
+            <ellipse cx="150" cy="116" rx="4" ry="4" fill="#4A90D9"/>
+            <ellipse cx="170" cy="116" rx="4" ry="4" fill="#4A90D9"/>
+            <ellipse cx="149" cy="115" rx="1.5" ry="1.5" fill="#fff"/>
+            <ellipse cx="169" cy="115" rx="1.5" ry="1.5" fill="#fff"/>
+            <!-- Glasses -->
+            <rect x="143" y="112" width="14" height="10" rx="4" fill="none" stroke="#8D6E63" stroke-width="1.5"/>
+            <rect x="163" y="112" width="14" height="10" rx="4" fill="none" stroke="#8D6E63" stroke-width="1.5"/>
+            <line x1="157" y1="117" x2="163" y2="117" stroke="#8D6E63" stroke-width="1.5"/>
+            <!-- Smile -->
+            <path d="M152 126 Q160 133 168 126" stroke="#E8A87C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Earrings -->
+            <circle cx="127" cy="122" r="3" fill="#FFD740"/>
+            <circle cx="193" cy="122" r="3" fill="#FFD740"/>
+            <!-- Arms -->
+            <rect x="110" y="155" width="22" height="40" rx="8" fill="#4A90D9" transform="rotate(-15 110 155)"/>
+            <ellipse cx="104" cy="192" rx="10" ry="10" fill="#FDDBB4"/>
+            <!-- Book in hand -->
+            <rect x="88" y="180" width="22" height="28" rx="3" fill="#fff" transform="rotate(-15 100 195)"/>
+            <rect x="88" y="180" width="4" height="28" rx="1" fill="#58CC02" transform="rotate(-15 100 195)"/>
+          </svg>
+        </div>
+        <div class="teacher-body">
+          <div class="teacher-name">Анна Соколова</div>
+          <div class="teacher-role">Старший педагог · дошкольники и младшие школьники</div>
+          <div class="teacher-bio">9 лет работает с детьми от 3 лет. Специалист по методике TPR и мультисенсорному обучению. Автор курса для малышей.</div>
+          <div class="teacher-badges"><span class="teacher-badge">CELTA</span><span class="teacher-badge">Cambridge TKT</span><span class="teacher-badge">YL-специалист</span></div>
+        </div>
+      </div>
+      <!-- Teacher 2 -->
+      <div class="teacher-card">
+        <div class="teacher-photo">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+            <defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C5E0F5"/><stop offset="100%" stop-color="#90CAF9"/></linearGradient></defs>
+            <rect width="320" height="240" fill="url(#bg2)"/>
+            <!-- Office bg -->
+            <rect x="0" y="170" width="320" height="70" fill="#B3D7F0" opacity=".5"/>
+            <!-- Whiteboard -->
+            <rect x="180" y="60" width="120" height="90" rx="6" fill="#fff" opacity=".8"/>
+            <rect x="185" y="65" width="110" height="80" rx="4" fill="#E3F2FD"/>
+            <text x="240" y="88" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="9" font-weight="800" fill="#2C6FAD">ОГЭ · ЕГЭ</text>
+            <line x1="190" y1="94" x2="295" y2="94" stroke="#C5E0F5" stroke-width="1"/>
+            <text x="195" y="105" font-family="'Inter',sans-serif" font-size="7" fill="#5A6880">Reading: 20 pts</text>
+            <text x="195" y="116" font-family="'Inter',sans-serif" font-size="7" fill="#5A6880">Writing: 20 pts</text>
+            <text x="195" y="127" font-family="'Inter',sans-serif" font-size="7" fill="#5A6880">Speaking: 20 pts</text>
+            <text x="195" y="138" font-family="'Inter',sans-serif" font-size="7" fill="#5A6880">Listening: 20 pts</text>
+            <!-- Male teacher figure -->
+            <rect x="110" y="155" width="70" height="80" rx="10" fill="#37474F"/>
+            <rect x="140" y="157" width="10" height="30" rx="3" fill="#fff" opacity=".5"/>
+            <!-- Tie -->
+            <polygon points="155,157 161,157 158,190" fill="#EF5350" opacity=".8"/>
+            <!-- Neck -->
+            <rect x="148" y="143" width="18" height="18" rx="6" fill="#FFCC80"/>
+            <!-- Head -->
+            <ellipse cx="157" cy="122" rx="30" ry="32" fill="#FFCC80"/>
+            <!-- Hair male -->
+            <ellipse cx="157" cy="96" rx="30" ry="16" fill="#37474F"/>
+            <!-- Eyes -->
+            <ellipse cx="148" cy="119" rx="3.5" ry="3.5" fill="#2C6FAD"/>
+            <ellipse cx="166" cy="119" rx="3.5" ry="3.5" fill="#2C6FAD"/>
+            <ellipse cx="147" cy="118" rx="1.3" ry="1.3" fill="#fff"/>
+            <ellipse cx="165" cy="118" rx="1.3" ry="1.3" fill="#fff"/>
+            <!-- Stubble -->
+            <ellipse cx="157" cy="136" rx="12" ry="5" fill="#8D6E63" opacity=".25"/>
+            <!-- Smile -->
+            <path d="M150 130 Q157 136 164 130" stroke="#E8A87C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Arms -->
+            <rect x="90" y="158" width="22" height="45" rx="8" fill="#37474F" transform="rotate(-20 90 158)"/>
+            <ellipse cx="82" cy="200" rx="10" ry="10" fill="#FFCC80"/>
+            <!-- Pointer in hand -->
+            <line x1="75" y1="200" x2="175" y2="80" stroke="#8BC34A" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="teacher-body">
+          <div class="teacher-name">Дмитрий Ковалёв</div>
+          <div class="teacher-role">Педагог · школьники и подготовка к экзаменам</div>
+          <div class="teacher-bio">Эксперт по подготовке к ОГЭ и ЕГЭ. 7 лет педагогического стажа. Выпускники набирают в среднем 78+ баллов.</div>
+          <div class="teacher-badges"><span class="teacher-badge">IELTS 8.0</span><span class="teacher-badge">ЕГЭ-эксперт</span><span class="teacher-badge">Cambridge</span></div>
+        </div>
+      </div>
+      <!-- Teacher 3 -->
+      <div class="teacher-card">
+        <div class="teacher-photo">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+            <defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8EAF6"/><stop offset="100%" stop-color="#C5CAE9"/></linearGradient></defs>
+            <rect width="320" height="240" fill="url(#bg3)"/>
+            <!-- Online environment -->
+            <rect x="170" y="40" width="130" height="100" rx="8" fill="#fff" opacity=".8"/>
+            <!-- Monitor screen -->
+            <rect x="178" y="48" width="114" height="70" rx="5" fill="#263238"/>
+            <!-- Video call on screen -->
+            <rect x="182" y="52" width="52" height="38" rx="3" fill="#1565C0"/>
+            <circle cx="208" cy="66" r="10" fill="#FDDBB4"/><ellipse cx="208" cy="59" rx="7" ry="4" fill="#5D4037"/>
+            <rect x="238" y="52" width="50" height="38" rx="3" fill="#2E7D32"/>
+            <circle cx="263" cy="66" r="10" fill="#FFCC80"/><ellipse cx="263" cy="59" rx="7" ry="4" fill="#8D6E63"/>
+            <rect x="182" y="94" width="106" height="20" rx="3" fill="#37474F"/>
+            <text x="235" y="107" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#A8D8FF">📡 Online · Zoom</text>
+            <!-- Monitor stand -->
+            <rect x="225" y="118" width="10" height="14" rx="2" fill="#90A4AE"/>
+            <rect x="210" y="130" width="40" height="6" rx="2" fill="#90A4AE"/>
+            <!-- Teacher figure (online presenter) -->
+            <rect x="110" y="155" width="60" height="80" rx="10" fill="#7E57C2"/>
+            <rect x="122" y="158" width="12" height="25" rx="4" fill="#5E35B1" opacity=".4"/>
+            <!-- Scarf/accessory -->
+            <ellipse cx="140" cy="160" rx="15" ry="4" fill="#CE93D8" opacity=".7"/>
+            <!-- Neck -->
+            <rect x="130" y="142" width="18" height="18" rx="6" fill="#FDDBB4"/>
+            <!-- Head -->
+            <ellipse cx="139" cy="121" rx="30" ry="32" fill="#FDDBB4"/>
+            <!-- Hair -->
+            <ellipse cx="139" cy="97" rx="30" ry="16" fill="#212121"/>
+            <ellipse cx="113" cy="112" rx="8" ry="16" fill="#212121"/>
+            <path d="M139 95 Q150 80 165 85 Q170 100 165 108" fill="#212121"/>
+            <!-- Eyes -->
+            <ellipse cx="130" cy="119" rx="3.5" ry="3.5" fill="#333"/>
+            <ellipse cx="148" cy="119" rx="3.5" ry="3.5" fill="#333"/>
+            <ellipse cx="129" cy="118" rx="1.3" ry="1.3" fill="#fff"/>
+            <ellipse cx="147" cy="118" rx="1.3" ry="1.3" fill="#fff"/>
+            <!-- Smile -->
+            <path d="M133 130 Q139 136 145 130" stroke="#E8A87C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Earrings round -->
+            <circle cx="111" cy="124" r="4" fill="#CE93D8"/>
+            <!-- Tablet in hand -->
+            <rect x="75" y="168" width="38" height="52" rx="5" fill="#fff" opacity=".9" transform="rotate(10 75 168)"/>
+            <rect x="78" y="171" width="32" height="40" rx="3" fill="#E3F2FD" transform="rotate(10 75 168)"/>
+            <text x="84" y="192" font-family="'Inter',sans-serif" font-size="7" fill="#2C6FAD" transform="rotate(10 75 168)">Lesson plan</text>
+          </svg>
+        </div>
+        <div class="teacher-body">
+          <div class="teacher-name">Мария Лазарева</div>
+          <div class="teacher-role">Педагог · онлайн-направление</div>
+          <div class="teacher-bio">Специализируется на онлайн-обучении детей от 4 лет. Создаёт интерактивные материалы и игровые форматы для Zoom-занятий.</div>
+          <div class="teacher-badges"><span class="teacher-badge">DELTA</span><span class="teacher-badge">Online Teaching</span><span class="teacher-badge">Starters/Movers</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section class="section results" id="results">
+  <div class="section-inner">
+    <div class="results-header">
+      <div class="section-label">Результаты</div>
+      <h2 class="section-title">Цифры, которые говорят сами за себя</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">600<span class="acc">+</span></div>
+        <div class="result-desc">учеников прошли обучение с 2018 года</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">78<span class="acc">+</span></div>
+        <div class="result-desc">средний балл ЕГЭ у наших выпускников</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">40<span class="acc">+</span></div>
+        <div class="result-desc">победителей и призёров олимпиады Hippo</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">96<span class="acc">%</span></div>
+        <div class="result-desc">родителей рекомендуют нас друзьям</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Маша ходит с удовольствием — глаза горят! Словарный запас вырос за три месяца так, что мы сами удивились. Вчера в магазине увидела ёлку и сказала «Presents!» — я чуть не расплакалась от радости.</div>
+        <div class="review-author">
+          <div class="review-ava">
+            <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg"><rect width="38" height="38" fill="#D7F5B0" rx="19"/><ellipse cx="19" cy="22" rx="12" ry="10" fill="#58CC02" opacity=".5"/><circle cx="19" cy="14" r="8" fill="#FDDBB4"/><ellipse cx="19" cy="8" rx="8" ry="5" fill="#E91E63" opacity=".7"/></svg>
+          </div>
+          <div><div class="review-name">Елена К.</div><div class="review-meta">мама Маши, 5 лет</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">По английскому в школе теперь одни пятёрки. Занимаемся совсем недавно, но результаты превзошли все ожидания. Педагог объясняет понятно и терпеливо, сын больше не боится говорить на английском.</div>
+        <div class="review-author">
+          <div class="review-ava">
+            <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg"><rect width="38" height="38" fill="#C5E0F5" rx="19"/><ellipse cx="19" cy="22" rx="12" ry="10" fill="#4A90D9" opacity=".5"/><circle cx="19" cy="14" r="8" fill="#FFCC80"/><ellipse cx="19" cy="8" rx="8" ry="5" fill="#37474F"/></svg>
+          </div>
+          <div><div class="review-name">Андрей С.</div><div class="review-meta">папа Артёма, 11 лет</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Здесь узнаёшь всё: историю, химические опыты, строение человека — и всё это на английском! Каждое занятие как маленький праздник. Дочь сама просит не пропускать уроки — это о многом говорит.</div>
+        <div class="review-author">
+          <div class="review-ava">
+            <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg"><rect width="38" height="38" fill="#EDE7F6" rx="19"/><ellipse cx="19" cy="22" rx="12" ry="10" fill="#CE93D8" opacity=".5"/><circle cx="19" cy="14" r="8" fill="#FDDBB4"/><ellipse cx="19" cy="8" rx="8" ry="5" fill="#B71C1C" opacity=".8"/></svg>
+          </div>
+          <div><div class="review-name">Ольга Р.</div><div class="review-meta">мама Вики, 9 лет</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div class="section-label">Жизнь школы</div>
+    <h2 class="section-title">Как проходят наши занятия</h2>
+    <p class="section-sub">Загляните в атмосферу SkyLine English — уютные классы, живые эмоции и настоящий английский каждый день.</p>
+  </div>
+  <div class="gallery-grid">
+    <!-- Big left -->
+    <div class="gallery-item tall" style="grid-row:span 2">
+      <svg viewBox="0 0 300 414" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+        <defs><linearGradient id="gl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C5E0F5"/><stop offset="100%" stop-color="#90CAF9"/></linearGradient></defs>
+        <rect width="300" height="414" fill="url(#gl1)"/>
+        <!-- Classroom full scene -->
+        <rect x="0" y="300" width="300" height="114" fill="#A8CEE8" opacity=".5"/>
+        <!-- Windows -->
+        <rect x="20" y="30" width="80" height="100" rx="6" fill="#fff" opacity=".6"/>
+        <line x1="60" y1="30" x2="60" y2="130" stroke="#C5E0F5" stroke-width="2"/>
+        <line x1="20" y1="80" x2="100" y2="80" stroke="#C5E0F5" stroke-width="2"/>
+        <!-- Sun through window -->
+        <ellipse cx="40" cy="58" rx="18" ry="18" fill="#FFF9C4" opacity=".8"/>
+        <text x="40" y="65" text-anchor="middle" font-size="20">☀️</text>
+        <!-- Board -->
+        <rect x="130" y="40" width="150" height="100" rx="6" fill="#2C6FAD"/>
+        <text x="205" y="75" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="12" fill="#fff" font-weight="800">Hello, Class!</text>
+        <text x="205" y="92" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="#A8D8FF">Today: Animals 🐾</text>
+        <text x="205" y="108" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="#A8D8FF">cat • dog • bird • fish</text>
+        <rect x="130" y="138" width="150" height="6" rx="3" fill="#A8CEE8"/>
+        <!-- Teacher at board -->
+        <rect x="195" y="195" width="40" height="100" rx="8" fill="#E91E63" opacity=".8"/>
+        <ellipse cx="215" cy="184" rx="20" ry="20" fill="#FDDBB4"/>
+        <ellipse cx="215" cy="168" rx="20" ry="12" fill="#B71C1C" opacity=".8"/>
+        <ellipse cx="197" cy="178" rx="6" ry="12" fill="#B71C1C" opacity=".8"/>
+        <ellipse cx="207" cy="181" rx="2.5" ry="2.5" fill="#2C6FAD"/>
+        <ellipse cx="223" cy="181" rx="2.5" ry="2.5" fill="#2C6FAD"/>
+        <path d="M209 190 Q215 196 221 190" stroke="#E8A87C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="230" y1="192" x2="260" y2="168" stroke="#8BC34A" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="261" cy="166" r="4" fill="#58CC02"/>
+        <!-- Desks -->
+        <rect x="20" y="260" width="80" height="8" rx="3" fill="#E0E0E0"/>
+        <rect x="30" y="268" width="8" height="30" rx="2" fill="#BDBDBD"/>
+        <rect x="80" y="268" width="8" height="30" rx="2" fill="#BDBDBD"/>
+        <rect x="110" y="260" width="80" height="8" rx="3" fill="#E0E0E0"/>
+        <rect x="120" y="268" width="8" height="30" rx="2" fill="#BDBDBD"/>
+        <rect x="170" y="268" width="8" height="30" rx="2" fill="#BDBDBD"/>
+        <!-- Kid at desk 1 -->
+        <ellipse cx="60" cy="244" rx="16" ry="16" fill="#FFCC80"/>
+        <ellipse cx="60" cy="231" rx="14" ry="8" fill="#5D4037"/>
+        <ellipse cx="52" cy="241" rx="2" ry="2" fill="#333"/>
+        <ellipse cx="68" cy="241" rx="2" ry="2" fill="#333"/>
+        <rect x="44" y="250" width="32" height="10" rx="5" fill="#42A5F5" opacity=".8"/>
+        <text x="60" y="310" text-anchor="middle" font-size="10">📚</text>
+        <!-- Kid at desk 2 -->
+        <ellipse cx="150" cy="244" rx="16" ry="16" fill="#FDDBB4"/>
+        <ellipse cx="150" cy="231" rx="14" ry="8" fill="#E91E63" opacity=".6"/>
+        <ellipse cx="142" cy="241" rx="2" ry="2" fill="#333"/>
+        <ellipse cx="158" cy="241" rx="2" ry="2" fill="#333"/>
+        <!-- Raised hand kid2 -->
+        <line x1="162" y1="244" x2="172" y2="225" stroke="#FDDBB4" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="174" cy="222" rx="8" ry="8" fill="#FDDBB4"/>
+        <!-- Label overlay -->
+        <rect x="0" y="370" width="300" height="44" fill="rgba(44,111,173,0.85)"/>
+        <text x="150" y="390" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="12" font-weight="800" fill="#fff">Занятие в группе</text>
+        <text x="150" y="406" text-anchor="middle" font-family="'Inter',sans-serif" font-size="10" fill="rgba(255,255,255,.75)">Класс «Школьники 8–10 лет»</text>
+      </svg>
+    </div>
+    <!-- Top right 1 -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+        <defs><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7F5B0"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient></defs>
+        <rect width="300" height="200" fill="url(#gl2)"/>
+        <!-- Craft activity -->
+        <text x="40" y="80" font-size="40">🎨</text>
+        <text x="100" y="80" font-size="35">🖍️</text>
+        <text x="160" y="75" font-size="38">📝</text>
+        <!-- Paper with drawing -->
+        <rect x="30" y="100" width="90" height="70" rx="5" fill="#fff" opacity=".9" transform="rotate(-8 75 135)"/>
+        <ellipse cx="60" cy="122" rx="15" ry="12" fill="#FFD740" opacity=".8" transform="rotate(-8 75 135)"/>
+        <text x="62" y="130" text-anchor="middle" font-size="14" transform="rotate(-8 75 135)">🐱</text>
+        <text x="62" y="148" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#42A5F5" transform="rotate(-8 75 135)">cat</text>
+        <rect x="130" y="110" width="90" height="70" rx="5" fill="#fff" opacity=".9" transform="rotate(5 175 145)"/>
+        <text x="175" y="145" text-anchor="middle" font-size="14" transform="rotate(5 175 145)">🐶</text>
+        <text x="175" y="162" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#42A5F5" transform="rotate(5 175 145)">dog</text>
+        <!-- Pencil scattered -->
+        <rect x="220" y="100" width="60" height="8" rx="4" fill="#EF5350" transform="rotate(30 250 104)"/>
+        <polygon points="275,80 280,90 285,80" fill="#FFD740" transform="rotate(30 250 104)"/>
+        <!-- Label -->
+        <rect x="0" y="166" width="300" height="34" fill="rgba(70,163,2,0.8)"/>
+        <text x="150" y="186" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="11" font-weight="800" fill="#fff">Творческий мастер-класс</text>
+      </svg>
+    </div>
+    <!-- Top right 2 -->
+    <div class="gallery-item">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+        <defs><linearGradient id="gl3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDE7F6"/><stop offset="100%" stop-color="#CE93D8"/></linearGradient></defs>
+        <rect width="300" height="200" fill="url(#gl3)"/>
+        <!-- Online lesson -->
+        <rect x="30" y="20" width="240" height="150" rx="12" fill="#fff" opacity=".7"/>
+        <rect x="40" y="30" width="220" height="100" rx="8" fill="#263238"/>
+        <!-- 4 video tiles -->
+        <rect x="44" y="34" width="102" height="62" rx="4" fill="#1565C0"/>
+        <circle cx="95" cy="58" r="16" fill="#FDDBB4"/><ellipse cx="95" cy="47" rx="12" ry="7" fill="#B71C1C" opacity=".8"/>
+        <ellipse cx="88" cy="55" rx="2" ry="2" fill="#fff"/><ellipse cx="102" cy="55" rx="2" ry="2" fill="#fff"/>
+        <rect x="150" y="34" width="102" height="62" rx="4" fill="#2E7D32"/>
+        <circle cx="201" cy="58" r="16" fill="#FFCC80"/><ellipse cx="201" cy="47" rx="12" ry="7" fill="#5D4037"/>
+        <ellipse cx="194" cy="55" rx="2" ry="2" fill="#fff"/><ellipse cx="208" cy="55" rx="2" ry="2" fill="#fff"/>
+        <path d="M196 65 Q201 70 206 65" stroke="#E8A87C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Chat panel -->
+        <rect x="40" y="100" width="102" height="26" rx="4" fill="#37474F"/>
+        <text x="91" y="116" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#A8D8FF">Маша: 🙋 I know!</text>
+        <rect x="150" y="100" width="102" height="26" rx="4" fill="#37474F"/>
+        <text x="201" y="116" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#A5D6A7">Teacher: Great! 🌟</text>
+        <!-- Bottom bar -->
+        <rect x="40" y="130" width="220" height="20" rx="0" fill="#212121"/>
+        <text x="130" y="143" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="8" font-weight="700" fill="#A8D8FF">📡 Unit 3 · My Family</text>
+        <!-- Label -->
+        <rect x="0" y="166" width="300" height="34" fill="rgba(126,87,194,0.85)"/>
+        <text x="150" y="186" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="11" font-weight="800" fill="#fff">Онлайн-занятие через Zoom</text>
+      </svg>
+    </div>
+    <!-- Bottom right wide -->
+    <div class="gallery-item wide">
+      <svg viewBox="0 0 614 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+        <defs><linearGradient id="gl4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C5E0F5"/><stop offset="50%" stop-color="#E8F4FD"/><stop offset="100%" stop-color="#D7F5B0"/></linearGradient></defs>
+        <rect width="614" height="200" fill="url(#gl4)"/>
+        <!-- Halloween party scene -->
+        <!-- Pumpkins -->
+        <ellipse cx="60" cy="120" rx="35" ry="30" fill="#FF6F00"/>
+        <text x="60" y="130" text-anchor="middle" font-size="28">🎃</text>
+        <!-- Ghost -->
+        <text x="140" y="100" font-size="40">👻</text>
+        <!-- Witch hat -->
+        <text x="210" y="95" font-size="38">🧙‍♀️</text>
+        <!-- Spider web -->
+        <text x="290" y="80" font-size="30">🕸️</text>
+        <!-- Kids in costumes -->
+        <ellipse cx="380" cy="100" rx="20" ry="20" fill="#FDDBB4"/>
+        <ellipse cx="380" cy="85" rx="18" ry="10" fill="#212121"/>
+        <!-- Bat wings as costume -->
+        <path d="M362 95 Q345 80 348 65 Q360 72 368 90 Z" fill="#212121" opacity=".8"/>
+        <path d="M398 95 Q415 80 412 65 Q400 72 392 90 Z" fill="#212121" opacity=".8"/>
+        <ellipse cx="375" cy="98" rx="2" ry="2" fill="#212121"/>
+        <ellipse cx="385" cy="98" rx="2" ry="2" fill="#212121"/>
+        <rect x="362" y="118" width="36" height="60" rx="8" fill="#212121"/>
+        <!-- Kid 2 as witch -->
+        <ellipse cx="470" cy="98" rx="20" ry="20" fill="#FFCC80"/>
+        <ellipse cx="470" cy="78" rx="18" ry="12" fill="#4A148C"/>
+        <!-- Pointy hat -->
+        <polygon points="470,48 455,78 485,78" fill="#4A148C"/>
+        <ellipse cx="474" cy="96" rx="2" ry="2" fill="#212121"/>
+        <ellipse cx="466" cy="96" rx="2" ry="2" fill="#212121"/>
+        <rect x="452" y="116" width="36" height="60" rx="8" fill="#6A1B9A" opacity=".9"/>
+        <!-- Candy -->
+        <text x="550" y="80" font-size="30">🍬</text>
+        <text x="560" y="120" font-size="22">🍭</text>
+        <text x="530" y="110" font-size="18">🍫</text>
+        <!-- Bats flying -->
+        <text x="330" y="45" font-size="16">🦇</text>
+        <text x="440" y="40" font-size="14">🦇</text>
+        <!-- Label -->
+        <rect x="0" y="166" width="614" height="34" fill="rgba(230,81,0,0.85)"/>
+        <text x="307" y="186" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="12" font-weight="800" fill="#fff">🎃 Halloween Party — самое ожидаемое событие года!</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EVENTS ══ -->
+<section class="section events" id="events">
+  <div class="section-inner">
+    <div class="events-header">
+      <div class="section-label">Мероприятия</div>
+      <h2 class="section-title">Английский за пределами урока</h2>
+      <p class="section-sub">Несколько раз в месяц — языковые события. Каждый год — большой рождественский концерт и WOW-выпускной.</p>
+    </div>
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date" style="background:var(--blue)"><div class="event-day">12</div><div class="event-month">ЯНВ</div></div>
+        <div class="event-info"><div class="event-name">Открытые уроки во всех группах</div><div class="event-desc">Родители могут посетить занятие и увидеть прогресс ребёнка своими глазами</div></div>
+        <div class="event-age">Все возрасты</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:var(--green)"><div class="event-day">22</div><div class="event-month">ФЕВ</div></div>
+        <div class="event-info"><div class="event-name">🎊 Вечеринка «Китайский Новый год»</div><div class="event-desc">Игры, конкурсы и мастер-классы на английском в тематическом формате</div></div>
+        <div class="event-age">8–14 лет</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:var(--blue-dark)"><div class="event-day">21</div><div class="event-month">МАР</div></div>
+        <div class="event-info"><div class="event-name">🏆 Международная олимпиада Hippo</div><div class="event-desc">Крупнейшая международная олимпиада по английскому. Готовим участников отдельно</div></div>
+        <div class="event-age">7–19 лет</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:var(--green)"><div class="event-day">26</div><div class="event-month">АПР</div></div>
+        <div class="event-info"><div class="event-name">🐬 Экскурсия в океанариум</div><div class="event-desc">Выездное мероприятие на английском: узнаём о морских обитателях и рассказываем о них</div></div>
+        <div class="event-age">5–12 лет</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:var(--blue)"><div class="event-day">24</div><div class="event-month">МАЙ</div></div>
+        <div class="event-info"><div class="event-name">🎓 WOW-выпускной всех групп</div><div class="event-desc">Большой праздник окончания учебного года: выступления, награждения и подарки</div></div>
+        <div class="event-age">Все группы</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:#E8720C"><div class="event-day">02</div><div class="event-month">НОЯ</div></div>
+        <div class="event-info"><div class="event-name">🎃 Halloween Party</div><div class="event-desc">Костюмы, конкурсы, квест на английском. Самое ожидаемое событие года!</div></div>
+        <div class="event-age">5–12 лет</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date" style="background:#1565C0"><div class="event-day">20</div><div class="event-month">ДЕК</div></div>
+        <div class="event-info"><div class="event-name">🎄 Рождественский концерт во Дворце Культуры</div><div class="event-desc">Масштабное ежегодное событие: выступления всех групп, подарки и незабываемая атмосфера</div></div>
+        <div class="event-age">Все возрасты</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRIAL ══ -->
+<section class="trial" id="trial">
+  <div class="trial-inner">
+    <h2>Первый урок — бесплатно</h2>
+    <p class="trial-lead">Запишитесь на пробное занятие. Мы определим уровень, подберём группу и ответим на все вопросы. Без обязательств.</p>
+    <form class="trial-form" onsubmit="handleSubmit(event)">
+      <input class="trial-input" type="text" placeholder="Имя ребёнка" required>
+      <input class="trial-input" type="tel" placeholder="Ваш телефон" required>
+      <button class="trial-submit" type="submit">Записаться</button>
+    </form>
+    <div class="trial-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных · +7 (473) 000–00–00</div>
+    <div class="trial-features">
+      <div class="trial-feature"><span>✅</span> Диагностика уровня</div>
+      <div class="trial-feature"><span>✅</span> Знакомство с педагогом</div>
+      <div class="trial-feature"><span>✅</span> Подбор группы</div>
+      <div class="trial-feature"><span>✅</span> Без оплаты</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="10" fill="#4A90D9"/><path d="M8 20 C8 20 10 10 16 10 C22 10 24 20 24 20" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="16" cy="20" r="3" fill="#58CC02"/><circle cx="9" cy="20" r="2" fill="#fff" opacity=".7"/><circle cx="23" cy="20" r="2" fill="#fff" opacity=".7"/></svg>
+          SkyLine<span class="dot">.</span>English
+        </div>
+        <div class="footer-desc">Лицензированная школа английского языка для детей от 3 лет и взрослых. Маленькие группы, живые педагоги, измеримый результат с 2018 года.</div>
+        <div class="footer-phone">+7 (473) 000–00–00</div>
+        <div class="footer-addr">г. Воронеж, ул. Красноармейская, 17</div>
+        <div class="footer-license">Образовательная лицензия № Л035-01244-36-04864504</div>
+      </div>
+      <div class="footer-col">
+        <h4>Курсы</h4>
+        <ul>
+          <li><a href="#courses">Малыши 3–6 лет</a></li>
+          <li><a href="#courses">Школьники 7–14 лет</a></li>
+          <li><a href="#courses">Подготовка к ОГЭ/ЕГЭ</a></li>
+          <li><a href="#courses">Онлайн-занятия</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Школа</h4>
+        <ul>
+          <li><a href="#teachers">Педагоги</a></li>
+          <li><a href="#schedule">Расписание</a></li>
+          <li><a href="#events">Мероприятия</a></li>
+          <li><a href="#results">Результаты</a></li>
+          <li><a href="#gallery">Жизнь школы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#trial">Пробный урок</a></li>
+          <li><a href="https://vk.com" target="_blank">ВКонтакте</a></li>
+          <li><a href="https://t.me" target="_blank">Telegram</a></li>
+          <li><a href="mailto:hello@skyline-english.ru">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SkyLine English. Все права защищены.</span>
+      <div class="footer-legal">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Оферта</a>
+        <a href="#">Сведения об организации</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.trial-submit');
+  const orig=btn.textContent;
+  btn.textContent='✓ Заявка принята!';
+  btn.style.background='#46A302';
+  btn.disabled=true;
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.disabled=false;e.target.reset();},3000);
+}
+// Smooth active nav highlight
+const sections=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a[href^="#"]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
+  links.forEach(l=>{l.style.color=l.getAttribute('href')==='#'+cur?'var(--blue-dark)':'';});
+},{passive:true});
+</script>
+</body>
+</html>

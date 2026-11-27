@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="BREAK FORCE — школа брейк-данса в Москве. Тренировки для детей и взрослых с нуля. Первое занятие бесплатно.">
+<title>BREAK FORCE — Школа брейк-данса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#FF1A1A;--red-dim:#CC0000;--red-glow:rgba(255,26,26,.45);
+  --black:#080808;--off:#101010;--panel:#181818;--panel2:#1e1e1e;
+  --white:#fff;--grey:#666;--lgrey:#bbb;--border:rgba(255,255,255,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.bb{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;line-height:.93}
+
+/* ─── NAV ─── */
+nav{position:fixed;inset:0 0 auto;z-index:999;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(8,8,8,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.12em}.nav-logo b{color:var(--red)}
+.nav-ul{display:flex;gap:32px;list-style:none}
+.nav-ul a{font-size:13px;font-weight:500;color:var(--lgrey);transition:color .2s}.nav-ul a:hover{color:var(--red)}
+.nav-btn{background:var(--red);color:var(--white)!important;padding:10px 24px;font-weight:700!important;transition:background .2s!important}.nav-btn:hover{background:var(--red-dim)!important}
+
+/* ─── HERO ─── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.55) contrast(1.15)}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,8,8,.92) 38%,rgba(8,8,8,.2) 100%)}
+.hero-overlay2{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,8,8,1) 0%,transparent 55%)}
+.hero-inner{position:relative;z-index:2;padding:0 60px 100px;max-width:820px}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:28px}
+.hero-pill span{width:30px;height:2px;background:var(--red)}
+h1.hero-h{font-size:clamp(88px,13vw,190px);color:var(--white);margin-bottom:8px}
+h1.hero-h .r{color:var(--red)}
+.hero-sub{font-size:17px;color:var(--lgrey);max-width:440px;margin-bottom:48px;line-height:1.68}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-r{display:inline-block;background:var(--red);color:#fff;padding:16px 38px;font-weight:700;font-size:15px;transition:background .2s,box-shadow .2s;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn-r:hover{background:var(--red-dim);box-shadow:0 0 40px var(--red-glow)}
+.btn-g{display:inline-block;border:1px solid rgba(255,255,255,.25);color:#fff;padding:16px 38px;font-weight:500;font-size:15px;transition:border-color .2s,color .2s}
+.btn-g:hover{border-color:var(--red);color:var(--red)}
+.hero-stats{position:absolute;right:60px;bottom:100px;z-index:2;display:flex;flex-direction:column;gap:28px;text-align:right}
+.hs-n{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1;color:#fff}.hs-n em{color:var(--red);font-style:normal}
+.hs-l{font-size:11px;color:var(--grey);letter-spacing:.1em;text-transform:uppercase}
+
+/* ─── SECTION BASE ─── */
+.sec{padding:110px 60px}
+.ey{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.st{font-size:clamp(44px,5.5vw,80px);margin-bottom:14px}
+.sd{color:var(--lgrey);max-width:520px;line-height:1.72;font-size:15px}
+.rl{width:50px;height:3px;background:var(--red);margin:16px 0 32px}
+
+/* ─── ABOUT ─── */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;padding:110px 60px}
+.ab-img-wrap{position:relative;flex-shrink:0}
+.ab-img-wrap img{height:640px;object-position:top center;filter:contrast(1.1)grayscale(10%)}
+.ab-badge{position:absolute;right:-22px;bottom:60px;background:var(--red);padding:26px 30px;text-align:center;min-width:120px}
+.ab-badge .n{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1}
+.ab-badge .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:2px}
+.ab-facts{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:44px}
+.ab-fact{background:var(--panel);padding:26px 22px;border-left:3px solid var(--red)}
+.ab-fact .n{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--red);line-height:1}
+.ab-fact .l{font-size:12px;color:var(--grey);margin-top:4px}
+
+/* ─── DIRECTIONS ─── */
+#directions{background:var(--off);padding:110px 60px}
+.dir-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px}
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.dc{background:var(--panel);overflow:hidden;position:relative;cursor:default}
+.dc-img{height:240px;overflow:hidden}
+.dc-img img{height:100%;transition:transform .5s,filter .4s;filter:grayscale(30%)brightness(.85)}
+.dc:hover .dc-img img{transform:scale(1.06);filter:grayscale(0%)brightness(.95)}
+.dc-body{padding:26px 26px 30px;border-left:3px solid transparent;transition:border-color .3s}
+.dc:hover .dc-body{border-left-color:var(--red)}
+.dc-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;margin-bottom:8px}
+.dc-desc{font-size:13px;color:var(--grey);line-height:1.65;margin-bottom:14px}
+.dc-age{font-size:11px;font-weight:700;color:var(--red);border:1px solid rgba(255,26,26,.35);padding:3px 10px;display:inline-block;letter-spacing:.05em}
+
+/* ─── SCHEDULE ─── */
+#schedule{padding:110px 60px}
+.sch-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:20px}
+.tabs{display:flex;gap:3px;margin-bottom:32px;flex-wrap:wrap}
+.tab{background:var(--panel);color:var(--grey);border:none;padding:12px 24px;font:600 13px/1 'Inter',sans-serif;cursor:pointer;letter-spacing:.04em;transition:background .2s,color .2s}
+.tab.on,.tab:hover{background:var(--red);color:#fff}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding:12px 18px;border-bottom:1px solid var(--border)}
+td{padding:17px 18px;font-size:14px;color:var(--lgrey);border-bottom:1px solid var(--border);vertical-align:middle}
+tr:hover td{background:rgba(255,26,26,.04)}
+.tc{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:.04em}
+.lv{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;letter-spacing:.04em}
+.ls{background:rgba(255,26,26,.14);color:var(--red)}
+.lm{background:rgba(255,180,0,.12);color:#FFB400}
+.la{background:rgba(255,255,255,.1);color:#fff}
+.lk{background:rgba(100,210,100,.12);color:#82DE82}
+.sch-note{margin-top:22px;font-size:13px;color:var(--grey);border-left:2px solid var(--red);padding-left:14px;line-height:1.6}
+
+/* ─── TRAINERS ─── */
+#trainers{background:var(--off);padding:110px 60px}
+.tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:56px}
+.tc-card{position:relative;overflow:hidden}
+.tc-card img{height:540px;object-position:top center;filter:grayscale(45%)contrast(1.1);transition:filter .4s,transform .5s}
+.tc-card:hover img{filter:grayscale(0%)contrast(1.05);transform:scale(1.04)}
+.tc-info{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(8,8,8,.98) 0%,rgba(8,8,8,.55) 55%,transparent 100%);padding:60px 26px 28px}
+.tc-name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;line-height:1}
+.tc-role{font-size:12px;color:var(--red);font-weight:700;margin:4px 0 8px;letter-spacing:.04em;text-transform:uppercase}
+.tc-ach{font-size:13px;color:var(--lgrey);line-height:1.5;margin-bottom:10px}
+.tc-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tc-tag{font-size:11px;color:var(--grey);border:1px solid var(--border);padding:3px 8px}
+
+/* ─── GALLERY ─── */
+#gallery{padding:3px 0 0;line-height:0}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:380px 280px;gap:3px}
+.gi{overflow:hidden;position:relative}
+.gi img{width:100%;height:100%;object-fit:cover;filter:brightness(.8)contrast(1.1);transition:filter .4s,transform .5s}
+.gi:hover img{filter:brightness(1)contrast(1.05);transform:scale(1.04)}
+.gi.tall{grid-row:span 2}
+.gi-label{background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.08em;text-align:center;padding:16px;line-height:1.2}
+
+/* ─── PRICING ─── */
+#pricing{padding:110px 60px}
+.pr-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:56px}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.pc{background:var(--panel);padding:46px 34px;border-top:3px solid transparent;transition:border-color .2s;position:relative}
+.pc:hover{border-top-color:var(--red)}
+.pc.hot{background:var(--red);border-top-color:#fff}
+.pc-badge{position:absolute;top:-13px;right:22px;background:#fff;color:var(--red);font-size:11px;font-weight:800;padding:5px 12px;letter-spacing:.08em;text-transform:uppercase}
+.pc-plan{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:18px}
+.pc.hot .pc-plan{color:rgba(255,255,255,.65)}
+.pc-price{font-family:'Bebas Neue',sans-serif;font-size:78px;line-height:1;color:#fff;margin-bottom:4px}
+.pc-price sup{font-family:'Inter',sans-serif;font-size:28px;vertical-align:super}
+.pc-per{font-size:13px;color:var(--grey);margin-bottom:34px}
+.pc.hot .pc-per{color:rgba(255,255,255,.65)}
+.pc-ul{list-style:none;margin-bottom:38px}
+.pc-ul li{font-size:14px;color:var(--lgrey);padding:11px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.pc-ul li::before{content:'✓';color:var(--red);font-weight:800;flex-shrink:0;margin-top:1px}
+.pc.hot .pc-ul li{color:rgba(255,255,255,.88);border-bottom-color:rgba(255,255,255,.15)}
+.pc.hot .pc-ul li::before{color:#fff}
+.pc-btn{display:block;text-align:center;padding:14px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .2s,border-color .2s;cursor:pointer;background:none;width:100%;font-family:'Inter',sans-serif}
+.pc-btn:hover{background:var(--red);border-color:var(--red)}
+.pc.hot .pc-btn{background:#fff;color:var(--red);border-color:#fff}
+.pc.hot .pc-btn:hover{background:var(--black);color:#fff;border-color:var(--black)}
+
+/* ─── REVIEWS ─── */
+#reviews{background:var(--off);padding:110px 60px}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:56px}
+.rv{background:var(--panel);padding:34px 30px}
+.rv-stars{color:var(--red);font-size:18px;letter-spacing:3px;margin-bottom:18px}
+.rv-text{font-size:15px;color:var(--lgrey);line-height:1.72;margin-bottom:26px;font-style:italic}
+.rv-auth{display:flex;align-items:center;gap:14px}
+.rv-av{width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;flex-shrink:0}
+.rv-name{font-weight:700;font-size:14px}
+.rv-meta{font-size:12px;color:var(--grey);margin-top:2px}
+
+/* ─── FAQ ─── */
+#faq{padding:110px 60px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:56px}
+.fq{background:var(--panel);padding:30px 30px;border-left:3px solid transparent;transition:border-color .2s;cursor:default}
+.fq:hover{border-left-color:var(--red)}
+.fq-q{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.04em;margin-bottom:12px}
+.fq-a{font-size:14px;color:var(--grey);line-height:1.7}
+
+/* ─── SIGNUP ─── */
+#trial{padding:110px 60px;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
+.trial-h{font-size:clamp(44px,5vw,72px);margin-bottom:14px}.trial-h .r{color:var(--red)}
+.trial-desc{color:var(--lgrey);line-height:1.72;margin-bottom:26px;font-size:15px}
+.trial-perks{list-style:none;margin-bottom:36px}
+.trial-perks li{padding:11px 0;border-bottom:1px solid var(--border);color:var(--lgrey);font-size:14px;display:flex;align-items:center;gap:14px}
+.trial-perks li::before{content:'';width:7px;height:7px;background:var(--red);flex-shrink:0;transform:rotate(45deg)}
+.trial-contacts{font-size:14px;color:var(--grey);line-height:1.8}
+.trial-contacts strong{color:#fff}
+.form-box{background:var(--panel);padding:46px 42px;display:flex;flex-direction:column;gap:14px}
+.form-ttl{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.04em;margin-bottom:4px}
+.form-sub{font-size:13px;color:var(--grey);margin-bottom:4px}
+.ff{display:flex;flex-direction:column;gap:7px}
+.ff label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.ff input,.ff select,.ff textarea{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff;padding:13px 15px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none;resize:none}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--red)}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--grey)}
+.ff select option{background:var(--panel)}
+.form-btn{background:var(--red);color:#fff;border:none;padding:17px;font-size:15px;font-weight:800;font-family:'Inter',sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s;margin-top:6px;letter-spacing:.05em;text-transform:uppercase}
+.form-btn:hover{background:var(--red-dim);box-shadow:0 0 48px var(--red-glow)}
+.form-note{font-size:11px;color:var(--grey);text-align:center;line-height:1.5}
+
+/* ─── CONTACTS ─── */
+#contacts{background:var(--off);padding:100px 60px 0}
+.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:56px}
+.cb{background:var(--panel);padding:34px 30px}
+.cb-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.cb-val{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;color:#fff;display:block;margin-bottom:6px;line-height:1.1;transition:color .2s}
+.cb-val:hover{color:var(--red)}
+.cb-sub{font-size:13px;color:var(--grey);line-height:1.65}
+.ct-map{margin-top:3px;height:360px;position:relative;overflow:hidden}
+.ct-map img{width:100%;height:100%;object-fit:cover;filter:grayscale(80%)brightness(.5)contrast(1.3)}
+.ct-pin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.ct-pin-dot{width:18px;height:18px;background:var(--red);border-radius:50%;box-shadow:0 0 0 8px rgba(255,26,26,.25),0 0 32px var(--red-glow);margin-bottom:10px}
+.ct-pin-lbl{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;background:rgba(8,8,8,.92);padding:9px 20px;border:1px solid var(--border)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);border-top:1px solid var(--border);padding:38px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:22px}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em}.f-logo b{color:var(--red)}
+.f-ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+.f-ul a{font-size:13px;color:var(--grey);transition:color .2s}.f-ul a:hover{color:#fff}
+.f-socs{display:flex;gap:10px}
+.f-soc{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--grey);transition:border-color .2s,color .2s}
+.f-soc:hover{border-color:var(--red);color:var(--red)}
+.f-copy{font-size:12px;color:var(--grey)}
+
+/* STICKY */
+.sc{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;padding:17px;font-size:15px;font-weight:800;z-index:999;letter-spacing:.04em}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  nav,.sec,#about,#directions,#schedule,#trainers,#gallery,#pricing,#reviews,#faq,#trial,#contacts{padding-left:24px;padding-right:24px}
+  nav{padding-top:0;padding-bottom:0}
+  .hero-inner{padding-left:24px;padding-right:24px;padding-bottom:70px}
+  .hero-stats{right:24px;bottom:70px}
+  #about,#trial{grid-template-columns:1fr;gap:52px}
+  .dir-grid,.tr-grid,.pr-grid,.rv-grid,.faq-grid,.ct-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gi.tall{grid-row:span 1}
+  footer{padding:28px 24px}
+  .form-box{padding:32px 26px}
+}
+@media(max-width:768px){
+  .nav-ul{display:none}
+  h1.hero-h{font-size:72px}
+  .hero-stats{position:relative;right:unset;bottom:unset;flex-direction:row;flex-wrap:wrap;margin-top:36px;text-align:left}
+  .sc{display:block}
+  body{padding-bottom:58px}
+  footer{flex-direction:column;align-items:flex-start}
+  .gal{grid-template-columns:1fr;grid-template-rows:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BREAK<b>FORCE</b></a>
+  <ul class="nav-ul">
+    <li><a href="#about">О школе</a></li>
+    <li><a href="#directions">Направления</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#trainers">Тренеры</a></li>
+    <li><a href="#pricing">Цены</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="#trial" class="nav-btn">Записаться</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-photo">
+    <!-- Динамичный брейкер в прыжке, реальное фото -->
+    <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=1920&q=90&fit=crop" alt="Брейк-данс">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay2"></div>
+  <div class="hero-inner">
+    <p class="hero-pill"><span></span>Школа брейк-данса · Москва · с 2012 года</p>
+    <h1 class="hero-h bb">РВЁМ<br><span class="r">ПРАВИЛА</span></h1>
+    <p class="hero-sub">Тренируем детей и взрослых с нуля. Брейкинг, хип-хоп, фристайл и пауэр-муви — выбери свой путь и начни двигаться сегодня.</p>
+    <div class="hero-btns">
+      <a href="#trial" class="btn-r">Пробное занятие — бесплатно</a>
+      <a href="#directions" class="btn-g">Смотреть направления</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hs-n">12<em>+</em></div><div class="hs-l">лет работы</div></div>
+    <div><div class="hs-n">800<em>+</em></div><div class="hs-l">учеников</div></div>
+    <div><div class="hs-n">47<em>+</em></div><div class="hs-l">наград на батлах</div></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="ab-img-wrap">
+    <!-- Брейкер выполняет фриз у стены — граффити фон -->
+    <img src="https://images.unsplash.com/photo-1570993492881-25240ce854f4?w=900&q=85&fit=crop&crop=top" alt="Тренировка по брейк-дансу">
+    <div class="ab-badge"><div class="n">12</div><div class="l">лет<br>работы</div></div>
+  </div>
+  <div>
+    <p class="ey">О школе</p>
+    <h2 class="st bb">МЫ ГОТОВИМ ТЕХ, КТО НЕ СТОИТ НА МЕСТЕ</h2>
+    <div class="rl"></div>
+    <p class="sd">BREAK FORCE — это не просто школа танцев. Это место, где рождается характер. С 2012 года мы учим двигаться честно: без лишних слов, только движение, музыка и работа.</p>
+    <p class="sd" style="margin-top:14px">Наши ученики выигрывают батлы, выступают на фестивалях в России и за рубежом. Мы берём всех — с нуля, без отбора. Единственное требование — желание двигаться вперёд.</p>
+    <p class="sd" style="margin-top:14px">Три зала, шесть тренеров, шесть направлений. Утром, вечером, в выходные — мы всегда открыты.</p>
+    <div class="ab-facts">
+      <div class="ab-fact"><div class="n">12</div><div class="l">лет на рынке</div></div>
+      <div class="ab-fact"><div class="n">6</div><div class="l">тренеров в команде</div></div>
+      <div class="ab-fact"><div class="n">3</div><div class="l">зала для тренировок</div></div>
+      <div class="ab-fact"><div class="n">47</div><div class="l">наград на соревнованиях</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DIRECTIONS ═══ -->
+<section id="directions">
+  <div class="dir-hd">
+    <div>
+      <p class="ey">Направления</p>
+      <h2 class="st bb">ЧТО МЫ ТАНЦУЕМ</h2>
+    </div>
+    <a href="#trial" class="btn-g">Записаться на пробное →</a>
+  </div>
+  <div class="dir-grid">
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Брейкер в флоур-муви, тёмный фон, красный свет -->
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&q=80&fit=crop&crop=entropy" alt="Breaking">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Breaking</div>
+        <p class="dc-desc">Классика уличного танца — фризы, флоурок, топ-рок и пауэр-муви. Строим технику с нуля до продвинутого уровня шаг за шагом.</p>
+        <span class="dc-age">От 7 лет · Начинающие и опытные</span>
+      </div>
+    </div>
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Хип-хоп танцор в движении, городская среда -->
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=700&q=80&fit=crop&crop=top" alt="Hip-Hop">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Hip-Hop</div>
+        <p class="dc-desc">Грув, свэг, хореография. Учим слышать ритм и двигаться в нём органично. Grooves, tutting, поппинг — разбираем всё по деталям.</p>
+        <span class="dc-age">От 8 лет · Все уровни</span>
+      </div>
+    </div>
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Танцор в фристайл-позиции, городской фон -->
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=700&q=80&fit=crop&crop=top" alt="Freestyle">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Freestyle</div>
+        <p class="dc-desc">Импровизация под любую музыку. Развиваем реакцию, слух и способность создавать движение здесь и сейчас — без заготовок.</p>
+        <span class="dc-age">От 12 лет · Средний+</span>
+      </div>
+    </div>
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Брейкер выполняет виндмилл, динамичный кадр -->
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=700&q=80&fit=crop&crop=entropy" alt="Power Moves">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Power Moves</div>
+        <p class="dc-desc">Хедспины, виндмиллы, фликки и томбстоны. Серьёзная физподготовка плюс пошаговая техника дают результат быстро.</p>
+        <span class="dc-age">От 10 лет · Любой уровень</span>
+      </div>
+    </div>
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Дети на танцевальном занятии, радость, движение -->
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80&fit=crop&crop=top" alt="Breaking Kids">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Breaking Kids</div>
+        <p class="dc-desc">Программа для детей 5–12 лет. Игровой формат, безопасные упражнения, развитие координации, памяти и уверенности в себе.</p>
+        <span class="dc-age">5–12 лет · С нуля</span>
+      </div>
+    </div>
+
+    <div class="dc">
+      <div class="dc-img">
+        <!-- Брейкер на батле, зрители, атмосфера соревнований -->
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80&fit=crop&crop=top" alt="Battle Prep">
+      </div>
+      <div class="dc-body">
+        <div class="dc-name">Battle Prep</div>
+        <p class="dc-desc">Подготовка к соревнованиям — психология батла, тактика, отработка связок под давление. Для тех, кто хочет побеждать.</p>
+        <span class="dc-age">От 14 лет · Продвинутый</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SCHEDULE ═══ -->
+<section id="schedule">
+  <div class="sch-hd">
+    <div>
+      <p class="ey">Расписание</p>
+      <h2 class="st bb">КОГДА ТРЕНИРУЕМСЯ</h2>
+    </div>
+    <a href="#trial" class="btn-r">Записаться</a>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="tab(this,'mon')">Пн / Ср / Пт</button>
+    <button class="tab" onclick="tab(this,'tue')">Вт / Чт</button>
+    <button class="tab" onclick="tab(this,'sat')">Суббота</button>
+    <button class="tab" onclick="tab(this,'sun')">Воскресенье</button>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Время</th><th>Направление</th><th>Тренер</th><th>Зал</th><th>Уровень</th><th>Мест</th></tr></thead>
+      <tbody id="sb"></tbody>
+    </table>
+  </div>
+  <p class="sch-note">Расписание актуально. Персональные тренировки и корпоративные группы — по договорённости. Запись через форму ниже или по телефону.</p>
+</section>
+
+<!-- ═══ TRAINERS ═══ -->
+<section id="trainers">
+  <p class="ey">Команда</p>
+  <h2 class="st bb">НАШИ ТРЕНЕРЫ</h2>
+  <p class="sd">Каждый тренер — действующий танцор с историей побед. Они не читают лекции — они показывают на себе.</p>
+  <div class="tr-grid">
+
+    <div class="tc-card">
+      <!-- Мужчина-танцор, профессиональный вид, городской фон -->
+      <img src="https://images.unsplash.com/photo-1546961342-ea5f60b193b3?w=700&q=85&fit=crop&crop=top" alt="Антон Карпов">
+      <div class="tc-info">
+        <div class="tc-name">Антон «Freeze» Карпов</div>
+        <div class="tc-role">Основатель / Breaking & Power Moves</div>
+        <div class="tc-ach">Финалист Red Bull BC One Russia 2019<br>Чемпион Outbreak Europe 2021</div>
+        <div class="tc-tags">
+          <span class="tc-tag">12 лет практики</span>
+          <span class="tc-tag">Breaking</span>
+          <span class="tc-tag">Power Moves</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-card">
+      <!-- Мужчина в движении, хип-хоп стиль, стадион -->
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=85&fit=crop&crop=top" alt="Дмитрий Лебедев">
+      <div class="tc-info">
+        <div class="tc-name">Дмитрий «Stroke» Лебедев</div>
+        <div class="tc-role">Тренер / Hip-Hop & Freestyle</div>
+        <div class="tc-ach">Финалист Juste Debout Russia 2020<br>Участник шоу в Токио и Берлине</div>
+        <div class="tc-tags">
+          <span class="tc-tag">9 лет практики</span>
+          <span class="tc-tag">Hip-Hop</span>
+          <span class="tc-tag">Freestyle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-card">
+      <!-- Женщина-танцор, профессиональный портрет, студия -->
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=85&fit=crop&crop=top" alt="Мария Соколова">
+      <div class="tc-info">
+        <div class="tc-name">Мария «Bird» Соколова</div>
+        <div class="tc-role">Тренер / Kids & Junior Breaking</div>
+        <div class="tc-ach">Педагог высшей категории<br>7 лет работы с детьми от 5 лет</div>
+        <div class="tc-tags">
+          <span class="tc-tag">7 лет практики</span>
+          <span class="tc-tag">Breaking Kids</span>
+          <span class="tc-tag">Hip-Hop Junior</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery">
+  <div class="gal">
+    <!-- Большое фото: батл, накал страстей -->
+    <div class="gi tall">
+      <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=1000&q=85&fit=crop" alt="Battle">
+    </div>
+    <!-- Флоур-муви крупно -->
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1570993492881-25240ce854f4?w=600&q=85&fit=crop&crop=top" alt="Floor">
+    </div>
+    <!-- Хип-хоп движение -->
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600&q=85&fit=crop&crop=top" alt="Hip-Hop">
+    </div>
+    <!-- Дети на занятии -->
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=600&q=85&fit=crop&crop=top" alt="Kids">
+    </div>
+    <!-- Плашка с надписью -->
+    <div class="gi gi-label">НАШИ<br>ЗАЛЫ<br>И БАТЛЫ</div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="pr-hd">
+    <div>
+      <p class="ey">Цены и абонементы</p>
+      <h2 class="st bb">ВЫБЕРИ ФОРМАТ</h2>
+    </div>
+    <p style="font-size:14px;color:var(--grey);max-width:300px;line-height:1.65">Первое занятие — бесплатно.<br>При покупке абонемента в тот же день — пробное засчитывается.</p>
+  </div>
+  <div class="pr-grid">
+
+    <div class="pc">
+      <div class="pc-plan">Старт</div>
+      <div class="pc-price"><sup>₽</sup>2 500</div>
+      <div class="pc-per">/ 4 занятия в месяц</div>
+      <ul class="pc-ul">
+        <li>Групповые тренировки</li>
+        <li>Любое из 6 направлений</li>
+        <li>Раздевалка и душ</li>
+        <li>Видеозаписи занятий</li>
+        <li>Перенос занятий за 24 ч</li>
+      </ul>
+      <button class="pc-btn" onclick="go()">Записаться</button>
+    </div>
+
+    <div class="pc hot">
+      <div class="pc-badge">Топ выбор</div>
+      <div class="pc-plan">Оптимальный</div>
+      <div class="pc-price"><sup>₽</sup>5 500</div>
+      <div class="pc-per">/ 8 занятий в месяц</div>
+      <ul class="pc-ul">
+        <li>Все направления без ограничений</li>
+        <li>Раздевалка и душ</li>
+        <li>Видеозаписи занятий</li>
+        <li>Участие во внутренних showcase</li>
+        <li>Перенос занятий за 12 ч</li>
+        <li>Скидка 10% на мерч школы</li>
+      </ul>
+      <button class="pc-btn" onclick="go()">Записаться</button>
+    </div>
+
+    <div class="pc">
+      <div class="pc-plan">Безлимит</div>
+      <div class="pc-price"><sup>₽</sup>8 900</div>
+      <div class="pc-per">/ неограниченно в месяц</div>
+      <ul class="pc-ul">
+        <li>Все направления без ограничений</li>
+        <li>Раздевалка и душ</li>
+        <li>Видеозаписи всех занятий</li>
+        <li>Участие во всех showcase и событиях</li>
+        <li>Персональный план тренировок</li>
+        <li>Приоритетная запись на батлы</li>
+        <li>Мерч школы в подарок</li>
+      </ul>
+      <button class="pc-btn" onclick="go()">Записаться</button>
+    </div>
+
+  </div>
+  <p style="margin-top:22px;font-size:13px;color:var(--grey)">* Скидка 10% для студентов и школьников. Скидка 15% в день рождения ± 2 дня. Разовое занятие — 900 ₽. Персональная тренировка от 2 500 ₽/час.</p>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <p class="ey">Отзывы учеников</p>
+  <h2 class="st bb">ЧТО ГОВОРЯТ О НАС</h2>
+  <div class="rv-grid">
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Пришла вообще без опыта — даже ритм не чувствовала. Через три месяца выступила на внутреннем шоу перед зрителями. Тренеры не давят, не смеются — просто работают рядом с тобой.»</p>
+      <div class="rv-auth"><div class="rv-av">К</div><div><div class="rv-name">Кристина М.</div><div class="rv-meta">Breaking · 8 месяцев в школе</div></div></div>
+    </div>
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Отдал сына в 7 лет — думал, что не приживётся. Сейчас он сам просит приехать раньше. Мария — лучший детский тренер из тех, кого я видел. Терпение, юмор и реальный результат.»</p>
+      <div class="rv-auth"><div class="rv-av">А</div><div><div class="rv-name">Андрей Т.</div><div class="rv-meta">Breaking Kids · отец ученика</div></div></div>
+    </div>
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Тренировался в трёх разных местах — здесь самый серьёзный подход к технике. Флоур у меня был слабым, за два месяца на Power Moves подтянулся до соревновательного уровня.»</p>
+      <div class="rv-auth"><div class="rv-av">С</div><div><div class="rv-name">Слава Р.</div><div class="rv-meta">Power Moves · 1,5 года в школе</div></div></div>
+    </div>
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Занимаюсь хип-хопом у Димы уже год. До этого думала, что у меня нет слуха и координации. Оказалось — просто не было правильного тренера. Теперь хожу три раза в неделю.»</p>
+      <div class="rv-auth"><div class="rv-av">Н</div><div><div class="rv-name">Настя В.</div><div class="rv-meta">Hip-Hop · 1 год в школе</div></div></div>
+    </div>
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Взяли безлимит всей семьёй — я на фристайл, дочь на kids. Оба довольны. Удобное расписание, нет текучки тренеров, зал всегда чистый. Это важно, когда ходишь постоянно.»</p>
+      <div class="rv-auth"><div class="rv-av">Р</div><div><div class="rv-name">Роман Е.</div><div class="rv-meta">Freestyle + Kids · 10 месяцев</div></div></div>
+    </div>
+
+    <div class="rv">
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">«Готовился к Red Bull BC One отбору вместе с Антоном. Battle Prep — это отдельный уровень. Работаем не только над движением, но и над тем, как держаться на батле. Прошёл городской отбор.»</p>
+      <div class="rv-auth"><div class="rv-av">М</div><div><div class="rv-name">Максим Д.</div><div class="rv-meta">Battle Prep · 2 года в школе</div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <p class="ey">Частые вопросы</p>
+  <h2 class="st bb">ЕСТЬ ВОПРОСЫ?</h2>
+  <div class="faq-grid">
+    <div class="fq"><div class="fq-q">С какого возраста можно записаться?</div><div class="fq-a">Детские группы — с 5 лет. Взрослые — с 14 лет. Верхней планки нет: в группах занимаются люди от 14 до 45 лет и старше. Возраст — не помеха, желание — главное.</div></div>
+    <div class="fq"><div class="fq-q">Нужна ли физическая подготовка?</div><div class="fq-a">Нет. Мы берём всех с нуля — специально для этого у нас есть группы начинающих. Единственное требование — прийти и начать. Всё остальное нарастёт само в процессе.</div></div>
+    <div class="fq"><div class="fq-q">Что взять с собой на первое занятие?</div><div class="fq-a">Удобную спортивную одежду, сменную обувь с нескользящей подошвой и воду. Коврик и инвентарь предоставляем. Снаряжение для Power Moves тоже есть в зале.</div></div>
+    <div class="fq"><div class="fq-q">Как проходит пробное занятие?</div><div class="fq-a">Тренер знакомится с тобой, смотрит уровень и подбирает подходящую группу. Занятие длится 90 минут и ничем не отличается от обычного — ты просто тренируешься с группой.</div></div>
+    <div class="fq"><div class="fq-q">Можно ли заморозить абонемент?</div><div class="fq-a">Да. Абонемент можно заморозить на срок до 30 дней в месяц при болезни, отпуске или командировке. Нужно предупредить администратора за 24 часа.</div></div>
+    <div class="fq"><div class="fq-q">Проводите ли вы соревнования и выступления?</div><div class="fq-a">Да — ежеквартальные внутренние showcase для всех учеников, отбор на внешние батлы для продвинутых. Участие не обязательно, но мы всегда рады тем, кто хочет выступать.</div></div>
+  </div>
+</section>
+
+<!-- ═══ TRIAL / SIGNUP ═══ -->
+<section id="trial">
+  <div>
+    <p class="ey">Запись на занятие</p>
+    <h2 class="trial-h bb">ПЕРВЫЙ ШАГ — <span class="r">БЕСПЛАТНО</span></h2>
+    <div class="rl"></div>
+    <p class="trial-desc">Запишись на пробное занятие — придёшь, потренируешься, сам всё поймёшь. Мы не продаём — мы показываем. Никакого давления и навязывания.</p>
+    <ul class="trial-perks">
+      <li>Занятие в любом направлении на выбор</li>
+      <li>Тренер подберёт группу под твой уровень лично</li>
+      <li>При покупке абонемента в тот же день — пробное засчитывается</li>
+      <li>Можно прийти с другом — ему тоже первое занятие бесплатно</li>
+      <li>Работаем с 09:00 до 22:00 в будни, до 18:00 в выходные</li>
+    </ul>
+    <div class="trial-contacts">
+      Звони: <strong>+7 (495) 000-00-00</strong><br>
+      Telegram: <strong>@breakforce_msk</strong><br>
+      WhatsApp: <strong>+7 (495) 000-00-00</strong>
+    </div>
+  </div>
+  <div class="form-box">
+    <div class="form-ttl">ЗАПИСАТЬСЯ</div>
+    <p class="form-sub">Оставь контакты — мы свяжемся в течение часа и подберём удобное время.</p>
+    <div class="ff"><label>Имя</label><input type="text" placeholder="Как тебя зовут?"></div>
+    <div class="ff"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+    <div class="ff"><label>Направление</label>
+      <select>
+        <option value="">Выбери направление</option>
+        <option>Breaking</option><option>Hip-Hop</option><option>Freestyle</option>
+        <option>Power Moves</option><option>Breaking Kids (5–12 лет)</option>
+        <option>Battle Prep</option><option>Не знаю — помогите выбрать</option>
+      </select>
+    </div>
+    <div class="ff"><label>Возраст участника</label>
+      <select>
+        <option value="">Выбери возраст</option>
+        <option>5–7 лет</option><option>8–12 лет</option><option>13–17 лет</option>
+        <option>18–25 лет</option><option>26+ лет</option>
+      </select>
+    </div>
+    <div class="ff"><label>Удобное время</label>
+      <select>
+        <option value="">Когда удобно?</option>
+        <option>Утро (09:00–12:00)</option><option>День (12:00–16:00)</option>
+        <option>Вечер (16:00–22:00)</option><option>Выходные</option><option>Любое время</option>
+      </select>
+    </div>
+    <div class="ff"><label>Комментарий (необязательно)</label><textarea rows="3" placeholder="Расскажи немного о себе или задай вопрос"></textarea></div>
+    <button class="form-btn" id="fbtn" onclick="send()">Отправить заявку</button>
+    <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных в соответствии с Политикой конфиденциальности</p>
+  </div>
+</section>
+
+<!-- ═══ CONTACTS ═══ -->
+<section id="contacts">
+  <p class="ey">Контакты</p>
+  <h2 class="st bb">ГДЕ НАС НАЙТИ</h2>
+  <div class="ct-grid">
+    <div class="cb">
+      <div class="cb-label">Адрес</div>
+      <a class="cb-val" href="#">Москва, ул. Пролетарская, 42</a>
+      <div class="cb-sub">м. Пролетарская, 5 мин пешком<br>Пн–Пт 09:00–22:00<br>Сб–Вс 10:00–18:00</div>
+    </div>
+    <div class="cb">
+      <div class="cb-label">Телефон</div>
+      <a class="cb-val" href="tel:+74950000000">+7 (495) 000-00-00</a>
+      <div class="cb-sub">Telegram: @breakforce_msk<br>ВКонтакте: vk.com/breakforce<br>WhatsApp: +7 (495) 000-00-00</div>
+    </div>
+    <div class="cb">
+      <div class="cb-label">Почта</div>
+      <a class="cb-val" href="mailto:info@breakforce.ru">info@breakforce.ru</a>
+      <div class="cb-sub">По вопросам аренды зала,<br>корпоративных групп и партнёрства</div>
+    </div>
+  </div>
+  <!-- Карта: реальное фото города с наложенным пином -->
+  <div class="ct-map">
+    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1800&q=75&fit=crop" alt="Москва — карта">
+    <div class="ct-pin">
+      <div class="ct-pin-dot"></div>
+      <div class="ct-pin-lbl">BREAKFORCE · Пролетарская, 42</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="f-logo">BREAK<b>FORCE</b></div>
+  <ul class="f-ul">
+    <li><a href="#about">О школе</a></li>
+    <li><a href="#directions">Направления</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#pricing">Цены</a></li>
+    <li><a href="#trainers">Тренеры</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#">Политика конфиденциальности</a></li>
+  </ul>
+  <div class="f-socs">
+    <a href="#" class="f-soc">ВК</a>
+    <a href="#" class="f-soc">TG</a>
+    <a href="#" class="f-soc">IG</a>
+    <a href="#" class="f-soc">YT</a>
+  </div>
+  <div class="f-copy">© 2024 BREAKFORCE — Школа брейк-данса в Москве</div>
+</footer>
+
+<a href="#trial" class="sc">Записаться на бесплатное занятие</a>
+
+<script>
+/* ── SCHEDULE ── */
+const SD={
+  mon:[
+    {t:'09:00–10:30',d:'Breaking Kids',c:'Мария «Bird» Соколова',r:'Зал А',lc:'lk',ln:'Дети',s:12},
+    {t:'11:00–12:30',d:'Hip-Hop',c:'Дмитрий «Stroke» Лебедев',r:'Зал Б',lc:'ls',ln:'Начинающие',s:15},
+    {t:'14:00–15:30',d:'Breaking',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'lm',ln:'Средний',s:12},
+    {t:'16:00–17:30',d:'Breaking Kids',c:'Мария «Bird» Соколова',r:'Зал А',lc:'lk',ln:'Дети',s:12},
+    {t:'18:00–19:30',d:'Power Moves',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'la',ln:'Продвинутый',s:8},
+    {t:'18:30–20:00',d:'Hip-Hop',c:'Дмитрий «Stroke» Лебедев',r:'Зал Б',lc:'lm',ln:'Средний',s:15},
+    {t:'20:00–21:30',d:'Freestyle',c:'Николай «Niko» Власов',r:'Зал В',lc:'la',ln:'Открытый',s:20},
+    {t:'20:30–22:00',d:'Battle Prep',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'la',ln:'Продвинутый',s:8},
+  ],
+  tue:[
+    {t:'10:00–11:30',d:'Breaking',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'ls',ln:'Начинающие',s:15},
+    {t:'12:00–13:30',d:'Hip-Hop',c:'Дмитрий «Stroke» Лебедев',r:'Зал Б',lc:'ls',ln:'Начинающие',s:15},
+    {t:'15:00–16:30',d:'Breaking Kids',c:'Мария «Bird» Соколова',r:'Зал А',lc:'lk',ln:'Дети',s:12},
+    {t:'17:00–18:30',d:'Freestyle',c:'Николай «Niko» Власов',r:'Зал В',lc:'lm',ln:'Средний',s:16},
+    {t:'19:00–20:30',d:'Breaking',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'la',ln:'Продвинутый',s:10},
+    {t:'19:30–21:00',d:'Power Moves',c:'Антон «Freeze» Карпов',r:'Зал В',lc:'lm',ln:'Средний',s:10},
+  ],
+  sat:[
+    {t:'10:00–11:30',d:'Breaking Kids',c:'Мария «Bird» Соколова',r:'Зал А',lc:'lk',ln:'Дети',s:14},
+    {t:'11:00–12:30',d:'Breaking',c:'Антон «Freeze» Карпов',r:'Зал В',lc:'ls',ln:'Начинающие',s:15},
+    {t:'12:00–13:30',d:'Hip-Hop',c:'Дмитрий «Stroke» Лебедев',r:'Зал Б',lc:'lm',ln:'Средний',s:15},
+    {t:'14:00–15:30',d:'Power Moves',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'la',ln:'Продвинутый',s:8},
+    {t:'15:00–16:30',d:'Battle Prep',c:'Антон «Freeze» Карпов',r:'Зал В',lc:'la',ln:'Продвинутый',s:8},
+  ],
+  sun:[
+    {t:'10:00–11:30',d:'Hip-Hop',c:'Дмитрий «Stroke» Лебедев',r:'Зал Б',lc:'ls',ln:'Начинающие',s:15},
+    {t:'11:00–12:30',d:'Breaking Kids',c:'Мария «Bird» Соколова',r:'Зал А',lc:'lk',ln:'Дети',s:12},
+    {t:'13:00–14:30',d:'Freestyle',c:'Николай «Niko» Власов',r:'Зал В',lc:'la',ln:'Открытый',s:20},
+    {t:'15:00–16:30',d:'Breaking',c:'Антон «Freeze» Карпов',r:'Зал А',lc:'lm',ln:'Средний',s:12},
+  ]
+};
+
+function render(k){
+  document.getElementById('sb').innerHTML=SD[k].map(r=>`<tr>
+    <td><span class="tc">${r.t}</span></td>
+    <td><strong style="color:#fff">${r.d}</strong></td>
+    <td>${r.c}</td><td>${r.r}</td>
+    <td><span class="lv ${r.lc}">${r.ln}</span></td>
+    <td>${r.s}</td></tr>`).join('');
+}
+function tab(el,k){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on'); render(k);
+}
+render('mon');
+
+function go(){document.getElementById('trial').scrollIntoView({behavior:'smooth'});}
+
+function send(){
+  const b=document.getElementById('fbtn');
+  b.textContent='Заявка отправлена ✓';
+  b.style.background='#1a7a1a';b.disabled=true;
+}
+
+/* active nav */
+const ss=document.querySelectorAll('section[id]');
+const nas=document.querySelectorAll('.nav-ul a');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    const id=e.target.id;
+    nas.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+id?'var(--red)':'';});
+  }});
+},{threshold:.35}).observe && ss.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    nas.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+s.id?'var(--red)':'';});
+  }});
+},{threshold:.35}).observe(s));
+</script>
+</body>
+</html>
