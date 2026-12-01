@@ -565,8 +565,10 @@
             .container { padding: 100px 16px 120px; }
 
             /* navbar */
+            .logo span { display: none; }
             .nav-links { display: none; }
             .navbar-container { padding: 0 16px; }
+            .resume-download-btn { padding: 6px 10px; font-size: 12px; }
 
             /* hero */
             .page-hero { margin-bottom: 40px; }
@@ -605,6 +607,10 @@
             .stat-value { font-size: 22px; }
             .modal-actions { flex-direction: column; }
             .modal-btn-primary, .modal-btn-secondary { justify-content: center; }
+        }
+
+        @media (max-width: 375px) {
+            .navbar-actions { gap: 8px; }
         }
 
         /* Navbar animation */
