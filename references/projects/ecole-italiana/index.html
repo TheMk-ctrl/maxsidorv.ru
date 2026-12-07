@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="École — онлайн-школа итальянского языка. Учитесь говорить по-итальянски с удовольствием.">
+<title>École — Итальянский с удовольствием</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#D9A6A7;--pink-light:#F3E4E1;--cream:#FAF7F1;--beige:#EDE3D7;--brown:#514039;--muted:#96847A;--white:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--brown);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,89%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.93);backdrop-filter:blur(15px);border-bottom:1px solid #e8ded5}
+nav{min-height:83px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:500 29px 'Playfair Display',serif;letter-spacing:1px}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none;font-size:13px}
+.nav-links a:hover{color:#b57d7e}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 27px;background:var(--pink);color:white;border:1px solid var(--pink);border-radius:2px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--brown);border-color:var(--brown);transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:none;font-size:25px;cursor:pointer;color:var(--brown)}
+.hero{padding:72px 0 90px;background:var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#B68180;margin-bottom:26px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}
+h1{font-size:clamp(48px,6vw,78px);line-height:1.09;letter-spacing:-2px;margin-bottom:26px}
+h1 em,h2 em{color:#C58F91;font-weight:400}
+.hero-description{max-width:430px;font-size:14px;color:var(--muted);line-height:2;margin-bottom:35px}
+.hero-bottom{display:flex;align-items:center;gap:23px;margin-top:37px}
+.students{font-size:11px;line-height:1.7;color:var(--muted)}
+.hero-photo{position:relative;height:550px;background:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1100&q=85') center/cover}
+.hero-photo:after{content:'';position:absolute;inset:14px;border:1px solid rgba(255,255,255,.6);pointer-events:none}
+.photo-note{position:absolute;bottom:-25px;left:-40px;background:var(--white);padding:22px 27px;box-shadow:0 10px 40px #51403912;font-family:'Playfair Display',serif;font-style:italic;font-size:19px}
+.photo-note small{display:block;font:10px 'DM Sans';color:var(--muted);margin-top:8px;letter-spacing:1px}
+.intro{padding:105px 0;text-align:center;background:var(--pink-light)}
+.intro h2{font-size:clamp(35px,5vw,53px);line-height:1.25;max-width:760px;margin:0 auto 25px}
+.intro p{max-width:550px;margin:auto;color:var(--muted);font-size:13px;line-height:2}
+.section{padding:105px 0}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading h2{font-size:clamp(35px,5vw,49px);margin-bottom:17px}
+.section-heading p{color:var(--muted);font-size:13px;line-height:1.8}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.course-card{background:var(--white);transition:.35s}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px #51403912}
+.course-img{height:240px;overflow:hidden}
+.course-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.course-card:hover img{transform:scale(1.06)}
+.course-content{padding:29px}
+.course-label{color:#B68180;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.course-content h3{font-size:27px;margin:14px 0}
+.course-content p{color:var(--muted);font-size:12px;line-height:1.9;min-height:70px}
+.course-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--beige);padding-top:19px;margin-top:22px}
+.course-footer strong{font:20px 'Playfair Display'}
+.course-footer a{font-size:11px;color:#B68180}
+.method{background:var(--beige)}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.method-photo{height:490px;background:url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85') center/cover}
+.method-text h2{font-size:47px;line-height:1.2;margin-bottom:25px}
+.method-text>p{color:var(--muted);font-size:13px;line-height:2;margin-bottom:30px}
+.method-item{display:flex;gap:20px;padding:19px 0;border-top:1px solid #d8cbbd}
+.method-number{font:italic 22px 'Playfair Display';color:#B68180}
+.method-item h3{font-size:19px;margin-bottom:6px}
+.method-item p{color:var(--muted);font-size:12px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center;padding:75px 0}
+.stat strong{display:block;font:45px 'Playfair Display';color:#BD898B;margin-bottom:10px}
+.stat span{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}
+.reviews{background:var(--pink-light)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--white);padding:33px}
+.review-stars{color:#C58F91;letter-spacing:4px;margin-bottom:22px}
+.review p{font:italic 17px/1.8 'Playfair Display';color:#74635A;margin-bottom:25px}
+.review strong{font-size:11px;letter-spacing:1px}
+.contact{padding:100px 0}
+.contact-box{background:var(--pink-light);padding:75px 25px;text-align:center}
+.contact-box h2{font-size:clamp(37px,5vw,55px);margin-bottom:18px}
+.contact-box>p{font-size:13px;color:var(--muted);margin-bottom:30px}
+form{display:flex;flex-direction:column;gap:13px;width:min(400px,100%);margin:auto}
+input{width:100%;padding:17px;border:1px solid #e5d4ce;background:var(--white);outline:none;font-family:inherit;font-size:13px}
+input:focus{border-color:var(--pink)}
+form button{width:100%}
+#message{margin-top:18px;color:#8b6565;font-size:13px}
+footer{padding:35px 0;border-top:1px solid var(--beige);text-align:center}
+footer .logo{margin-bottom:12px}
+footer p{color:var(--muted);font-size:10px;letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+.nav-links{display:none;position:absolute;top:83px;left:0;width:100%;padding:30px;background:var(--cream);flex-direction:column;gap:25px}
+.nav-links.active{display:flex}.menu-btn{display:block}nav>.btn{display:none}
+.hero{padding:55px 0 80px}.hero-grid,.method-grid{grid-template-columns:1fr;gap:45px}
+.hero-photo{height:420px;margin-left:15px}.photo-note{left:-15px}
+.course-grid,.review-grid{grid-template-columns:1fr}.course-img{height:260px}
+.method-photo{height:350px}.method-text h2{font-size:39px}
+.stats{gap:12px;padding:55px 0}.stat strong{font-size:33px}.stat span{font-size:8px;letter-spacing:1px}
+.section{padding:70px 0}.intro{padding:75px 0}.contact{padding:65px 0}
+}
+@media(max-width:400px){
+h1{font-size:45px}.hero-photo{height:350px}
+.hero-bottom{align-items:flex-start;flex-direction:column}
+.stats{grid-template-columns:1fr;gap:30px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header><div class="container"><nav>
+<a class="logo" href="#">École<span>.</span></a>
+<ul class="nav-links" id="nav">
+<li><a href="#about">О школе</a></li><li><a href="#courses">Программы</a></li><li><a href="#method">Методика</a></li><li><a href="#reviews">Отзывы</a></li>
+</ul>
+<a href="#contact" class="btn">Начать обучение</a>
+<button class="menu-btn" aria-label="Открыть меню" aria-expanded="false" onclick="toggleMenu()">☰</button>
+</nav></div></header>
+<main>
+<section class="hero"><div class="container hero-grid">
+<div class="reveal">
+<div class="eyebrow">Benvenuti nella nostra scuola ♡</div>
+<h1>Почувствуй<br>Италию.<br><em>Говори свободно.</em></h1>
+<p class="hero-description">Итальянский язык — это больше, чем слова. Это культура, красота, эмоции и особенный взгляд на жизнь. Давай откроем её вместе.</p>
+<a href="#courses" class="btn">Выбрать программу →</a>
+<div class="hero-bottom"><div class="students">♡ Индивидуальный подход<br>и обучение с удовольствием</div></div>
+</div>
+<div class="hero-photo reveal"><div class="photo-note">La dolce vita.<small>ИСКУССТВО ЖИТЬ КРАСИВО</small></div></div>
+</div></section>
+<section class="intro" id="about"><div class="container reveal">
+<div class="eyebrow">La nostra filosofia</div>
+<h2>Итальянский может стать <em>частью твоей жизни.</em></h2>
+<p>Мы создали пространство для тех, кто хочет не просто изучать грамматику, а понимать итальянцев, чувствовать культуру и уверенно говорить на красивом языке.</p>
+</div></section>
+<section class="section" id="courses"><div class="container">
+<div class="section-heading reveal"><div class="eyebrow">I nostri corsi</div><h2>Твоя история начинается здесь</h2><p>Выбери формат, который подходит именно тебе.</p></div>
+<div class="course-grid">
+<article class="course-card reveal"><div class="course-img"><img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=85" alt="Итальянский пейзаж" loading="lazy"></div><div class="course-content"><div class="course-label">Для начинающих</div><h3>Italiano A1–A2</h3><p>Начни говорить с нуля, освой базовую грамматику и повседневное общение.</p><div class="course-footer"><strong>от 4 900 ₽</strong><a href="#contact">Подробнее ↗</a></div></div></article>
+<article class="course-card reveal"><div class="course-img"><img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=900&q=85" alt="Улица итальянского города" loading="lazy"></div><div class="course-content"><div class="course-label">Средний уровень</div><h3>Italiano B1–B2</h3><p>Преодолей языковой барьер, расширь словарный запас и говори увереннее.</p><div class="course-footer"><strong>от 5 900 ₽</strong><a href="#contact">Подробнее ↗</a></div></div></article>
+<article class="course-card reveal"><div class="course-img"><img src="https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=85" alt="Архитектура Флоренции" loading="lazy"></div><div class="course-content"><div class="course-label">Индивидуально</div><h3>Private lessons</h3><p>Персональная программа с преподавателем под твои цели и ритм жизни.</p><div class="course-footer"><strong>от 2 000 ₽</strong><a href="#contact">Подробнее ↗</a></div></div></article>
+</div></div></section>
+<section class="method" id="method"><div class="container method-grid">
+<div class="method-photo reveal" role="img" aria-label="Улица европейского города"></div>
+<div class="method-text reveal"><div class="eyebrow">Il nostro metodo</div><h2>Не просто учить.<br><em>Начать говорить.</em></h2><p>Мы верим, что язык лучше всего раскрывается через общение, интересные темы и настоящие эмоции.</p>
+<div class="method-item"><div class="method-number">01</div><div><h3>Живое общение</h3><p>Практика разговорного итальянского на каждом занятии.</p></div></div>
+<div class="method-item"><div class="method-number">02</div><div><h3>Культура Италии</h3><p>Знакомство с традициями, искусством и повседневной жизнью.</p></div></div>
+<div class="method-item"><div class="method-number">03</div><div><h3>Твой собственный темп</h3><p>Комфортный график и программа с учётом твоих целей.</p></div></div>
+</div></div></section>
+<section class="container"><div class="stats">
+<div class="stat reveal"><strong>100%</strong><span>Онлайн-формат</span></div>
+<div class="stat reveal"><strong>1:1</strong><span>Внимание к ученику</span></div>
+<div class="stat reveal"><strong>∞</strong><span>Возможности общения</span></div>
+</div></section>
+<section class="reviews section" id="reviews"><div class="container">
+<div class="section-heading reveal"><div class="eyebrow">Le vostre parole</div><h2>Истории наших учеников</h2><p>Каждый новый язык открывает новую главу жизни.</p></div>
+<div class="review-grid">
+<div class="review reveal"><div class="review-stars">★★★★★</div><p>«Наконец-то я перестала бояться говорить! Уроки проходят легко, а итальянский стал моим любимым хобби».</p><strong>АННА · A2</strong></div>
+<div class="review reveal"><div class="review-stars">★★★★★</div><p>«Всегда мечтала понимать итальянскую речь. Теперь могу смотреть фильмы и общаться во время путешествий».</p><strong>МАРИЯ · B1</strong></div>
+<div class="review reveal"><div class="review-stars">★★★★★</div><p>«Очень приятная атмосфера и понятная система обучения. Каждое занятие жду с удовольствием!».</p><strong>ЕЛЕНА · A1</strong></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="container"><div class="contact-box reveal">
+<div class="eyebrow">Il tuo viaggio inizia oggi</div><h2>Andiamo in Italia?</h2><p>Оставь заявку на знакомство со школой и подбор программы.</p>
+<form id="form"><input type="text" name="name" placeholder="Как тебя зовут?" autocomplete="name" required><input type="email" name="email" placeholder="Твой e-mail" autocomplete="email" required><button class="btn" type="submit">Хочу изучать итальянский ♡</button></form>
+<div id="message" role="status" aria-live="polite"></div>
+</div></div></section>
+</main>
+<footer><div class="container"><div class="logo">École<span>.</span></div><p>LA BELLEZZA DELLA LINGUA ITALIANA · © 2026</p></div></footer>
+<script>
+function toggleMenu(){
+ const nav=document.getElementById('nav');
+ const button=document.querySelector('.menu-btn');
+ const isOpen=nav.classList.toggle('active');
+ button.setAttribute('aria-expanded',String(isOpen));
+}
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
+ document.getElementById('nav').classList.remove('active');
+ document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
+}));
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  });
+ },{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ document.getElementById('message').textContent='Grazie! Спасибо за интерес к нашей школе ♡';
+ this.reset();
+});
+</script>
+</body>
+</html>

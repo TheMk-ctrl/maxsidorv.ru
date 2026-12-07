@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Максим Сидоров | Работы</title>
+    <title>Max Sidorov | Portfolio</title>
 
     <script src="https://unpkg.com/lucide@latest" defer></script>
 
-    <meta name="description" content="Выполненные проекты Максима Сидорова — реальные сайты и приложения, сданные заказчикам.">
+    <meta name="description" content="Max Sidorov portfolio — websites and applications delivered to clients.">
     <meta name="theme-color" content="#0d1117">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,6 +252,24 @@
             margin-left: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
         }
         .browser-content { background: var(--bg-color); }
+        /* Live website preview inside the TandemStroy project card */
+        .live-preview-viewport {
+            width: 100%; height: 140px; overflow: hidden;
+            position: relative; background: #fff;
+        }
+        .live-preview-shot {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            object-position: top center; background: #fff;
+        }
+        .modal-preview-shot {
+            display: block; width: 100%; height: 340px; object-fit: cover;
+            object-position: top center; background: #fff;
+        }
+        .preview-static-note {
+            padding: 8px 12px; text-align: center; font-size: 11px;
+            color: var(--text-secondary); background: var(--accents-1);
+            border-top: 1px solid var(--border-color);
+        }
 
         .ref-card-body { padding: 20px; }
         .ref-card-category {
@@ -854,24 +872,15 @@
                         <span class="browser-dot" style="background:#27c93f"></span>
                         <span class="browser-url">tandemstroy-vrn.ru</span>
                     </div>
-                    <div class="site-art">
-                        <div class="art-nav"></div>
-                        <div class="art-hero" style="background:linear-gradient(135deg,#f7f7f7,#ecd68b)">
-                            <div class="art-line w-70" style="background:#8a795a"></div>
-                            <div class="art-line w-50" style="background:#b8a38a"></div>
-                        </div>
-                        <div class="art-cards">
-                            <div class="art-card"></div>
-                            <div class="art-card"></div>
-                            <div class="art-card"></div>
-                        </div>
+                    <div class="live-preview-viewport">
+                        <img class="live-preview-shot" src="img/tandemstroy.png" alt="Предпросмотр сайта ТандемСтрой" loading="lazy">
                     </div>
                 </div>
             </div>
             <div class="ref-card-body">
                 <div class="ref-card-category" data-ru="ЛЕНДИНГ" data-en="LANDING PAGE">ЛЕНДИНГ</div>
                 <div class="ref-card-title">ТандемСтрой</div>
-                <div class="ref-card-client" data-ru="Грузоперевозки, Воронеж" data-en="Floristry studio, Novosibirsk">Грузоперевозки, Воронеж</div>
+                <div class="ref-card-client" data-ru="Грузоперевозки, Воронеж" data-en="Freight company, Voronezh">Грузоперевозки, Воронеж</div>
                 <div class="ref-card-footer">
                     <span class="ref-card-price">₽120 000</span>
                     <div class="ref-card-tags">
@@ -1137,6 +1146,50 @@
             </div>
         </div>
 
+        <!-- Demo 3 — СтройДом -->
+        <div class="ref-card cat-web" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <img src="projects/stroydom/img/demo.jpg" alt="СтройДом preview" style="width:100%;height:100%;object-fit:cover;object-position:left;">
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ДЕМО-САЙТ • ЛЕНДИНГ" data-en="DEMO • LANDING PAGE">ДЕМО-САЙТ • ЛЕНДИНГ</div>
+                <div class="ref-card-title">СтройДом</div>
+                <div class="ref-card-client" data-ru="Строительство домов — классический доверительный стиль" data-en="Home construction — classic trustworthy style">Строительство домов — классический доверительный стиль</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <a href="stroydom/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo 5 — École Italiana -->
+        <div class="ref-card cat-web" style="cursor:default;">
+            <div class="ref-card-thumb">
+                <img src="projects/ecole-italiana/img/demo.jpg" alt="École Italiana preview" style="width:100%;height:100%;object-fit:cover;object-position:left;">
+            </div>
+            <div class="ref-card-body">
+                <div class="ref-card-category" data-ru="ДЕМО-САЙТ • ЛЕНДИНГ" data-en="DEMO • LANDING PAGE">ДЕМО-САЙТ • ЛЕНДИНГ</div>
+                <div class="ref-card-title">École Italiana</div>
+                <div class="ref-card-client" data-ru="Школа итальянского — элегантный романтичный стиль" data-en="Italian language school — elegant romantic style">Школа итальянского — элегантный романтичный стиль</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <a href="ecole-italiana/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Template 3 -->
         <div class="ref-card cat-web" data-template="3" style="cursor:default;">
             <div class="ref-card-thumb">
@@ -1291,6 +1344,75 @@
 
     </div><!-- /templates-grid -->
 
+
+    <!-- ══ WEBSITE DEVELOPMENT PRICING ══ -->
+    <section class="pricing-section" aria-labelledby="pricing-title" style="margin-top:48px;">
+        <div class="page-hero" style="margin-bottom:28px;">
+            <div class="page-hero-label" data-ru="ПРОЗРАЧНАЯ СТОИМОСТЬ" data-en="TRANSPARENT PRICING">ПРОЗРАЧНАЯ СТОИМОСТЬ</div>
+            <h3 id="pricing-title" style="font-size:32px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;margin-bottom:12px;" data-ru="Сколько стоит создание сайта" data-en="Website development pricing">Сколько стоит создание сайта</h3>
+            <p style="font-size:15px;color:var(--text-secondary);line-height:1.65;max-width:680px;" data-ru="Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки." data-en="The price depends on your goals and required features. Below is an estimate for a custom landing page, from structure and design to launch and basic SEO setup.">Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки.</p>
+        </div>
+
+        <div class="pricing-layout" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:20px;align-items:start;">
+            <div style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;">
+                <div style="padding:20px 22px;border-bottom:1px solid var(--border-color);background:var(--accents-1);">
+                    <div style="font-size:17px;font-weight:700;" data-ru="Разработка лендинга — по этапам" data-en="Landing page — itemized estimate">Разработка лендинга — по этапам</div>
+                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-ru="Индивидуальный сайт до 7 основных блоков" data-en="Custom website with up to 7 main sections">Индивидуальный сайт до 7 основных блоков</div>
+                </div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="6000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong>6 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="12000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong>12 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="22000"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong>22 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong>8 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong>8 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong>4 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong>4 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="5000"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong>5 000 ₽</strong></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);">
+                    <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
+                    <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">69 000 ₽</span></strong>
+                </div>
+            </div>
+
+            <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
+                <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ПОД КЛЮЧ" data-en="ALL-IN">ПОД КЛЮЧ</div>
+                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;"><span class="pricing-total-value">69 000 ₽</span></div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Готовый адаптивный сайт с формами заявок, базовой SEO-настройкой, аналитикой и публикацией." data-en="A ready-to-launch responsive website with lead forms, basic SEO, analytics and deployment.">Готовый адаптивный сайт с формами заявок, базовой SEO-настройкой, аналитикой и публикацией.</p>
+                <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Дополнительно по запросу" data-en="Optional add-ons">Дополнительно по запросу</div>
+                <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong>от 8 000 ₽</strong></div>
+                <div class="pricing-extra"><span data-ru="Наполнение и подготовка текстов" data-en="Copywriting and content entry">Наполнение и подготовка текстов</span><strong>по оценке</strong></div>
+                <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong>по оценке</strong></div>
+                <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong>по оценке</strong></div>
+                <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary" style="display:flex;justify-content:center;margin-top:20px;" data-ru="Рассчитать мой проект" data-en="Get a project estimate">Рассчитать мой проект</a>
+            </div>
+        </div>
+
+        <div style="margin-top:16px;padding:16px 18px;border:1px solid var(--border-color);border-radius:10px;font-size:13px;color:var(--text-secondary);line-height:1.65;">
+            <strong style="color:var(--text-primary);" data-ru="Важно про домен и хостинг." data-en="Domain and hosting note.">Важно про домен и хостинг.</strong>
+            <span data-ru="В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки." data-en="The price includes setup and connection. Domain registration and hosting/server fees are recurring third-party costs paid separately by the client. Basic SEO covers technical foundations (meta tags, headings, sitemap/robots where applicable and basic indexing), but does not guarantee search rankings. Advertising and campaign management are not included in development.">В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки.</span>
+        </div>
+    </section>
+    <style>
+        .pricing-row,.pricing-extra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 22px;border-bottom:1px solid var(--border-color);font-size:14px;line-height:1.5}
+        .pricing-row:last-of-type{border-bottom:0}
+        .pricing-row span,.pricing-extra span{color:var(--text-secondary)}
+        .pricing-row strong,.pricing-extra strong{white-space:nowrap;font-weight:650}
+        .pricing-option{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer;flex:1}
+        .pricing-option>span{color:var(--text-secondary);transition:color .2s ease}
+        .pricing-check{appearance:none;-webkit-appearance:none;flex:0 0 17px;width:17px;height:17px;margin:0;border:1.5px solid var(--text-secondary);border-radius:5px;background:transparent;display:grid;place-content:center;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+        .pricing-check::before{content:"";width:8px;height:4px;border:2px solid white;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .16s ease;margin-top:-2px}
+        .pricing-check:checked{background:var(--text-primary);border-color:var(--text-primary)}
+        .pricing-check:checked::before{transform:rotate(-45deg) scale(1)}
+        .pricing-check:focus-visible{outline:3px solid var(--text-secondary);outline-offset:3px}
+        .pricing-option:has(.pricing-check:checked)>span{color:var(--text-primary)}
+        .pricing-total-value{display:inline-block;min-width:105px;text-align:right;font-variant-numeric:tabular-nums;filter:blur(0);opacity:1;transform:translateY(0);transition:filter .28s ease,opacity .28s ease,transform .28s ease}
+        .pricing-total.is-loading .pricing-total-value,.pricing-side-total.is-loading .pricing-total-value{font-size:0!important;color:transparent;border-radius:6px;background:linear-gradient(90deg,var(--accents-2) 25%,var(--accents-1) 37%,var(--accents-2) 63%);background-size:400% 100%;height:1.15em;min-width:105px;vertical-align:middle;filter:blur(5px);opacity:.35;transform:translateY(2px);animation:pricingShimmer 1.15s ease infinite}
+        @keyframes pricingShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+        @media(prefers-reduced-motion:reduce){.pricing-total.is-loading .pricing-total-value,.pricing-side-total.is-loading .pricing-total-value{animation:none}}
+        .pricing-extra{padding:10px 0;font-size:13px}
+        @media(max-width:768px){.pricing-layout{grid-template-columns:1fr!important}.pricing-row{padding:12px 16px;font-size:13px}.pricing-row strong{font-size:13px}.pricing-layout>div:first-child>div:first-child{padding:18px 16px!important}}
+        @media(max-width:480px){.pricing-row{gap:10px}.pricing-row span{max-width:68%}.pricing-extra{gap:8px}.pricing-extra strong{font-size:12px}}
+    </style>
+
     <!-- CTA under templates -->
     <div style="margin-top:32px;padding:28px;border:1px solid var(--border-color);border-radius:12px;background:var(--accents-1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
         <div>
@@ -1317,6 +1439,10 @@
             <a href="mailto:m76655892@gmail.com" class="modal-btn-secondary">
                 <i data-lucide="mail" style="width:16px;height:16px;"></i>
                 <span data-ru="Отправить письмо" data-en="Send an email">Отправить письмо</span>
+            </a>
+            <a href="tel:+79805334988" class="modal-btn-secondary">
+                <i data-lucide="phone" style="width:16px;height:16px;"></i>
+                <span data-ru="Позвонить: +7 (980) 533-49-88" data-en="Call: +7 (980) 533-49-88">Позвонить: +7 (980) 533-49-88</span>
             </a>
         </div>
     </div>
@@ -1352,15 +1478,12 @@
                 <span class="browser-dot" style="background:#ffbd2e;width:10px;height:10px;border-radius:50%;display:inline-block;margin:0 2px;"></span>
                 <span class="browser-dot" style="background:#27c93f;width:10px;height:10px;border-radius:50%;display:inline-block;"></span>
                 <span class="modal-preview-url" id="modal-url">example.ru</span>
-                <a class="modal-preview-open" id="modal-visit-link" href="#" target="_blank" rel="noopener">
-                    <i data-lucide="external-link" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:3px;"></i>
-                    Открыть сайт
-                </a>
+                <span class="modal-preview-open" style="cursor:default;" data-ru="Предпросмотр" data-en="Preview">Предпросмотр</span>
             </div>
             <div id="modal-screenshot-wrap">
                 <div class="modal-screenshot-placeholder">
                     <i data-lucide="monitor" style="width:40px;height:40px;opacity:0.2;"></i>
-                    <span>Скриншот недоступен в моке</span>
+                    <span data-ru="Скриншот недоступен в моке" data-en="Screenshot unavailable in preview">Скриншот недоступен в моке</span>
                 </div>
             </div>
         </div>
@@ -1419,12 +1542,15 @@
 
 <!-- ══ SCRIPTS ══ -->
 <script>
+    (() => { const root=document.querySelector('.pricing-section'); if(!root)return; const c=[...root.querySelectorAll('.pricing-check')], t=[...root.querySelectorAll('.pricing-total,.pricing-side-total')], f=new Intl.NumberFormat('ru-RU'); let timer; function calc(){const n=c.reduce((a,x)=>a+(x.checked?+x.dataset.price:0),0);t.forEach(e=>e.classList.add('is-loading'));clearTimeout(timer);timer=setTimeout(()=>t.forEach(e=>{e.querySelector('.pricing-total-value').textContent=f.format(n)+' ₽';e.classList.remove('is-loading')}),520)} c.forEach(x=>x.addEventListener('change',calc));})();
+    </script>
+    <script>
 // ── DATA ──────────────────────────────────────────────────────────────────
 const projects = {
     1: {
         category: { ru: "ЛЕНДИНГ", en: "LANDING PAGE" },
         title: "ТандемСтрой",
-        client: { ru: "Грузоперевозки", en: "Floristry Studio" },
+        client: { ru: "Грузоперевозки", en: "Freight & Logistics Company" },
         price: "₽120 000",
         timeline: { ru: "10 дней", en: "10 days" },
         year: "2026",
@@ -1432,13 +1558,13 @@ const projects = {
         stars: 5,
         desc: {
             ru: "Одностраничный промо-сайт для компании, занимающийся грузоперевозками. Адаптивный дизайн с анимированной галереей работ, формой заказа и интеграцией с Email-рассылками. Сайт загружается менее чем за 1 секунду и показывает конверсию ~8%.",
-            en: "A single-page promo site for a floristry studio. Responsive design with an animated portfolio gallery, bouquet order form, and Telegram channel integration. Loads in under 1 second with ~8% conversion rate."
+            en: "A single-page promotional website for a freight company. Responsive design with an animated project gallery, order form, and email campaign integration. Loads in under 1 second and achieves approximately 8% conversion."
         },
-        services: { ru: ["Верстка HTML/CSS", "JavaScript-анимации", "Форма заказа", "Resend (Рассылки)", "SEO-оптимизация"], en: ["Design (Figma)", "HTML/CSS Layout", "JavaScript Animations", "Order Form", "SEO Optimization"] },
+        services: { ru: ["Верстка HTML/CSS", "JavaScript-анимации", "Форма заказа", "Resend (Рассылки)", "SEO-оптимизация"], en: ["HTML/CSS Development", "JavaScript Animations", "Freight Request Form", "Email Campaign Integration", "SEO Optimization"] },
         testimonial: {
-            text: { ru: "Максим сделал всё быстро и именно так, как я хотел. Сайт красивый и функциональный.", en: "Max delivered everything quickly and exactly as I wanted. The site looks beautiful — all my florist neighbours are jealous!" },
+            text: { ru: "Максим сделал всё быстро и именно так, как я хотел. Сайт красивый и функциональный.", en: "Max delivered everything quickly and exactly as I wanted. The website looks great and works perfectly." },
             name: "Алексей Князев",
-            role: { ru: "Владелец компании ТандемСтрой", en: "Owner, FloraНова Studio" },
+            role: { ru: "Владелец компании ТандемСтрой", en: "Owner, TandemStroy" },
             avatar: "АВ"
         }
     },
@@ -1554,8 +1680,10 @@ let currentLang = 'ru';
 const langBtn = document.getElementById('lang-toggle');
 
 function applyLang(lang) {
+    document.documentElement.lang = lang;
     document.querySelectorAll('[data-ru]').forEach(el => {
-        el.textContent = lang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+        const translated = el.getAttribute(lang === 'ru' ? 'data-ru' : 'data-en');
+        if (translated !== null && translated.trim() !== '') el.textContent = translated;
     });
 }
 
@@ -1565,7 +1693,8 @@ if (langBtn) {
         langBtn.textContent = currentLang === 'ru' ? 'EN' : 'RU';
         applyLang(currentLang);
         // Update back button text
-        document.querySelector('.back-btn').textContent = currentLang === 'ru' ? '← Назад' : '← Back';
+        const backBtn = document.querySelector('.back-btn');
+        if (backBtn) backBtn.textContent = currentLang === 'ru' ? '← Назад' : '← Back';
     });
 }
 
@@ -1598,7 +1727,12 @@ function openModal(id) {
     document.getElementById('modal-timeline').textContent = p.timeline[L];
     document.getElementById('modal-year').textContent = p.year;
     document.getElementById('modal-url').textContent = p.url;
-    document.getElementById('modal-visit-link').href = 'https://' + p.url;
+    const screenshotWrap = document.getElementById('modal-screenshot-wrap');
+    if (Number(id) === 1) {
+        screenshotWrap.innerHTML = `<img class="modal-preview-shot" src="img/tandemstroy.png" alt="Предпросмотр сайта ТандемСтрой" loading="lazy"><div class="preview-static-note" data-ru="Предпросмотр проекта" data-en="Project preview">${L === 'ru' ? 'Предпросмотр проекта' : 'Project preview'}</div>`;
+    } else {
+        screenshotWrap.innerHTML = `<div class="modal-screenshot-placeholder"><i data-lucide="monitor" style="width:40px;height:40px;opacity:0.2;"></i><span data-ru="Скриншот недоступен в моке" data-en="Screenshot unavailable in preview">${L === 'ru' ? 'Скриншот недоступен в моке' : 'Screenshot unavailable in preview'}</span></div>`;
+    }
     document.getElementById('modal-desc').textContent = p.desc[L];
 
     // Stars
