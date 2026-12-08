@@ -209,19 +209,208 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-item {
+    position: relative;
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     color: var(--text-secondary);
     text-decoration: none;
     font-size: 14px;
     font-weight: 400;
-    transition: color 0.15s ease;
+    font-family: inherit;
+    background: none;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-link:hover {
     color: var(--text-primary);
+    background: var(--accents-1);
+}
+
+.nav-trigger {
+    position: relative;
+}
+
+.nav-caret {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.2s var(--transition-smooth);
+}
+
+.nav-item.nav-open .nav-caret,
+.nav-item:hover .nav-caret {
+    transform: rotate(180deg);
+}
+
+/* --- Выпадающие панели навигации (блюр, как у шапки) --- */
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    width: 300px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth), visibility 0.18s;
+    z-index: 200;
+}
+
+@media (prefers-color-scheme: light) {
+    .nav-dropdown { background: rgba(255, 255, 255, 0.92); }
+}
+@media (prefers-color-scheme: dark) {
+    .nav-dropdown { background: rgba(10, 10, 10, 0.85); }
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item.nav-open .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* небольшой "мостик", чтобы наведение не прерывалось между кнопкой и панелью */
+.nav-has-dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+}
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease;
+}
+
+.nav-dropdown-item:hover {
+    background: var(--accents-2);
+}
+
+.nav-dd-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--accents-1);
+    color: var(--text-secondary);
+}
+
+.nav-dd-icon i {
+    width: 15px;
+    height: 15px;
+}
+
+.nav-dd-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.nav-dd-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-dd-sub {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.nav-dropdown-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.nav-dropdown-footer:hover {
+    background: var(--accents-2);
+}
+
+.nav-dropdown-footer-secondary {
+    border-top: none;
+    margin-top: 0;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Кнопка-гамбургер (видна только на мобильных) */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.nav-toggle-icon-close { display: none; }
+.nav-toggle.active .nav-toggle-icon-open { display: none; }
+.nav-toggle.active .nav-toggle-icon-close { display: block; }
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.nav-backdrop.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* Кнопки действий */
@@ -1299,10 +1488,9 @@ html, body {
         display: none;
     }
 
-    /* На маленьких экранах скрываем навигационные ссылки в шапке, */
-    /* чтобы они не наезжали на кнопки */
-    .nav-links {
-        display: none;
+    /* На мобильных меню открывается по кнопке-гамбургеру, см. ниже */
+    .nav-toggle {
+        display: flex;
     }
 
     /* Уменьшаем отступы в шапке, чтобы кнопки влезли без проблем */
@@ -1626,16 +1814,96 @@ html, body {
         display: none !important;
     }
 
-    /* Полностью скрываем ссылки, чтобы освободить место */
-    .nav-links, .navbar nav {
-        display: none !important;
-    }
-
     /* Выравниваем оставшиеся элементы */
     .navbar-container {
         padding: 0 16px !important;
         justify-content: space-between !important;
     }
+
+    /* Мобильное меню: гамбургер открывает блюр-панель со всеми ссылками */
+    .nav-toggle {
+        display: flex !important;
+        order: 3;
+    }
+
+    .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+
+        position: fixed !important;
+        top: 76px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+
+        padding: 10px;
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.22s var(--transition-smooth), transform 0.22s var(--transition-smooth), visibility 0.22s;
+        z-index: 150;
+    }
+
+    @media (prefers-color-scheme: light) {
+        .nav-links { background: rgba(255, 255, 255, 0.92); }
+    }
+    @media (prefers-color-scheme: dark) {
+        .nav-links { background: rgba(10, 10, 10, 0.88); }
+    }
+
+    .nav-links.mobile-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-item { width: 100%; }
+
+    .nav-link, .nav-trigger {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px 12px;
+        font-size: 15px;
+    }
+
+    /* На мобильных дропдауны — это разворачивающиеся блоки внутри меню, а не всплывающие панели */
+    .nav-dropdown {
+        position: static;
+        width: auto;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 0 0 0 10px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease, padding 0.25s ease;
+    }
+
+    .nav-item.nav-open .nav-dropdown {
+        max-height: 600px;
+        padding: 4px 0 6px 10px;
+    }
+
+    .nav-has-dropdown::after { content: none; }
 }
 
 /* ==========================================================================
@@ -1963,12 +2231,126 @@ main > section:not(#hero) {
                 </a>
                 <span data-ru="Максим Сидоров" data-en="Max Sidorov">Максим Сидоров</span>
             </div>
-            <nav class="nav-links">
-                <a href="#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
-                <a href="#experience" class="nav-link" data-ru="Опыт" data-en="Experience">Опыт</a>
-                <a href="/references" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
-                <a href="#certificates" class="nav-link" data-ru="Достижения" data-en="Achievements">Достижения</a>
+            <nav class="nav-links" id="site-nav">
+                <div class="nav-item">
+                    <a href="#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" data-ru="Опыт" data-en="Experience" aria-expanded="false">
+                        <span data-ru="Опыт" data-en="Experience">Опыт</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="#experience" class="nav-dropdown-item" data-job-index="0">
+                            <span class="nav-dd-icon"><i data-lucide="terminal"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Backend Python Разработчик" data-en="Backend Python Developer">Backend Python Разработчик</span>
+                                <span class="nav-dd-sub" data-ru="Фриланс · сент. 2025 – н.в." data-en="Freelance · Sep 2025 – present">Фриланс · сент. 2025 – н.в.</span>
+                            </span>
+                        </a>
+                        <a href="#experience" class="nav-dropdown-item" data-job-index="1">
+                            <span class="nav-dd-icon"><i data-lucide="server"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Backend Стажер-разработчик" data-en="Backend Developer Intern">Backend Стажер-разработчик</span>
+                                <span class="nav-dd-sub" data-ru="ВГКП №4 · июн. – авг. 2025" data-en="Voronezh Clinic №4 · Jun – Aug 2025">ВГКП №4 · июн. – авг. 2025</span>
+                            </span>
+                        </a>
+                        <a href="#experience" class="nav-dropdown-item" data-job-index="2">
+                            <span class="nav-dd-icon"><i data-lucide="gamepad-2"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Unity-разработчик" data-en="Unity Game Developer">Unity-разработчик</span>
+                                <span class="nav-dd-sub" data-ru="Фриланс · май 2024 – дек. 2025" data-en="Freelance · May 2024 – Dec 2025">Фриланс · май 2024 – дек. 2025</span>
+                            </span>
+                        </a>
+                        <a href="#experience" class="nav-dropdown-footer" data-ru="Весь опыт работы →" data-en="Full work history →">Весь опыт работы →</a>
+                    </div>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" aria-expanded="false">
+                        <span data-ru="Проекты" data-en="Projects">Проекты</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="bot"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Telegram-бот для майнинг-ферм" data-en="Mining-farm Telegram bot">Telegram-бот для майнинг-ферм</span>
+                                <span class="nav-dd-sub" data-ru="Python · REST API" data-en="Python · REST API">Python · REST API</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="message-circle"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Система отзывов для поликлиники" data-en="Clinic feedback system">Система отзывов для поликлиники</span>
+                                <span class="nav-dd-sub" data-ru="Python · Telegram · 2000+ отзывов" data-en="Python · Telegram · 2,000+ reviews">Python · Telegram · 2000+ отзывов</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="shield"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Собственный VPN-сервис" data-en="Self-built VPN service">Собственный VPN-сервис</span>
+                                <span class="nav-dd-sub" data-ru="Продан за $1000" data-en="Sold for $1,000">Продан за $1000</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="swords"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Tower Defence на Unity" data-en="Tower Defence in Unity">Tower Defence на Unity</span>
+                                <span class="nav-dd-sub" data-ru="Инди-игра · команда 10 чел." data-en="Indie game · team of 10">Инди-игра · команда 10 чел.</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-footer" data-ru="Все проекты →" data-en="All projects →">Все проекты →</a>
+                        <a href="https://github.com/themk-ctrl" target="_blank" rel="noopener" class="nav-dropdown-footer nav-dropdown-footer-secondary">
+                            <i data-lucide="github" style="width:13px;height:13px;"></i>
+                            <span data-ru="Открыть GitHub" data-en="Open GitHub">Открыть GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" aria-expanded="false">
+                        <span data-ru="Достижения" data-en="Achievements">Достижения</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="#certificates" class="nav-dropdown-item" data-cert-filter-target="python">
+                            <span class="nav-dd-icon"><i data-lucide="code-2"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Сертификаты Python" data-en="Python Certificates">Сертификаты Python</span>
+                                <span class="nav-dd-sub" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</span>
+                            </span>
+                        </a>
+                        <a href="#certificates" class="nav-dropdown-item" data-cert-filter-target="frontend">
+                            <span class="nav-dd-icon"><i data-lucide="layout-panel-left"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Frontend-сертификаты" data-en="Frontend Certificates">Frontend-сертификаты</span>
+                                <span class="nav-dd-sub" data-ru="HTML/CSS · JavaScript" data-en="HTML/CSS · JavaScript">HTML/CSS · JavaScript</span>
+                            </span>
+                        </a>
+                        <a href="#certificates" class="nav-dropdown-item" data-cert-filter-target="award">
+                            <span class="nav-dd-icon"><i data-lucide="award"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Дипломы и награды" data-en="Diplomas & Awards">Дипломы и награды</span>
+                                <span class="nav-dd-sub" data-ru="Fullstack-разработчик, призер" data-en="Fullstack Developer, runner-up">Fullstack-разработчик, призер</span>
+                            </span>
+                        </a>
+                        <a href="#certificates" class="nav-dropdown-item" data-cert-filter-target="language">
+                            <span class="nav-dd-icon"><i data-lucide="languages"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Английский B1+" data-en="English B1+">Английский B1+</span>
+                                <span class="nav-dd-sub" data-ru="Языковая школа «Мариоль»" data-en="Mariol Language School">Языковая школа «Мариоль»</span>
+                            </span>
+                        </a>
+                        <a href="#certificates" class="nav-dropdown-footer" data-cert-filter-target="all" data-ru="Все сертификаты →" data-en="All certificates →">Все сертификаты →</a>
+                    </div>
+                </div>
             </nav>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+                <i data-lucide="menu" class="nav-toggle-icon-open"></i>
+                <i data-lucide="x" class="nav-toggle-icon-close"></i>
+            </button>
             <div class="navbar-actions">
                 <button id="lang-toggle" class="lang-btn">EN</button>
                 <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="resume-download-btn" data-ru="Резюме PDF" data-en="CV PDF">
@@ -1977,6 +2359,7 @@ main > section:not(#hero) {
             </div>
         </div>
     </header>
+    <div class="nav-backdrop" id="nav-backdrop"></div>
 
     <main class="container">
         <section id="about" class="hero-section">
@@ -2073,20 +2456,21 @@ main > section:not(#hero) {
         <section id="certificates" class="certificates-section">
             <h2 class="section-title" data-ru="Сертификаты и образование" data-en="Certificates & Education">Сертификаты и образование</h2>
 
+            <!-- Фильтры сертификатов -->
+            <div class="cert-filters" role="group" aria-label="Фильтр сертификатов">
+                <button type="button" class="cert-filter-btn active" data-cert-filter="all" data-ru="Все" data-en="All">Все</button>
+                <button type="button" class="cert-filter-btn" data-cert-filter="python" data-ru="Python" data-en="Python">Python</button>
+                <button type="button" class="cert-filter-btn" data-cert-filter="frontend" data-ru="Frontend" data-en="Frontend">Frontend</button>
+                <button type="button" class="cert-filter-btn" data-cert-filter="language" data-ru="Английский" data-en="English">Английский</button>
+                <button type="button" class="cert-filter-btn" data-cert-filter="award" data-ru="Дипломы и награды" data-en="Diplomas & Awards">Дипломы и награды</button>
+            </div>
+
             <!-- Главная карточка: Яндекс Лицей -->
-            <div class="cert-featured">
+            <div class="cert-featured" data-cert-tags="python">
                 <div class="cert-featured-left">
                     <div class="cert-pdf-preview">
                         <div class="cert-pdf-inner">
-                            <!-- <div class="cert-pdf-header">Сертификат</div> -->
-                            <!-- <div class="cert-pdf-number">2601342001</div> -->
-                            <!-- <div class="cert-pdf-name">Максим Артемович<br>Сидоров</div> -->
-                            <!-- <div class="cert-pdf-desc">освоил(а) дополнительную образовательную программу «Основы программирования на языке Python» в рамках проекта «Яндекс Лицей»</div> -->
-                            <!-- <div class="cert-pdf-footer"> -->
-                                <!-- <span>06.10.2025 — 19.05.2026</span> -->
-                                <!-- <span class="cert-pdf-logo">Яндекс Лицей</span> -->
-                                <img width="100%" height="100%" src="certificate-1.png" style="object-fit: cover; ">
-                            <!-- </div> -->
+                            <img width="100%" height="100%" src="certificate-1.png" style="object-fit: cover; ">
                         </div>
                     </div>
                     <a href="certificate.pdf" target="_blank" class="cert-view-btn">
@@ -2122,7 +2506,7 @@ main > section:not(#hero) {
             </div>
 
             <!-- Диплом: Новосибирская академия -->
-            <div class="cert-featured">
+            <div class="cert-featured" data-cert-tags="award python">
                 <div class="cert-featured-left">
                     <div class="cert-pdf-preview">
                         <div class="cert-pdf-inner" style="padding:0;">
@@ -2159,7 +2543,7 @@ main > section:not(#hero) {
             </div>
 
              <!-- Призер: Диплом призера Открытого конкурса (Яндекс Лицей) -->
-            <div class="cert-featured">
+            <div class="cert-featured" data-cert-tags="award python">
                 <div class="cert-featured-left">
                     <div class="cert-pdf-preview">
                         <div class="cert-pdf-inner" style="padding:0;">
@@ -2198,48 +2582,192 @@ main > section:not(#hero) {
                 </div>
             </div>
 
-            <!-- Сертификат: Python шаг за шагом (Яндекс Лицей) -->
-            <div class="cert-featured">
+            <!-- Сертификат: Python шаг за шагом + Python продолжение (Яндекс Лицей, с перелистыванием частей) -->
+            <div class="cert-featured cert-slider" data-cert-slider data-cert-tags="python">
                 <div class="cert-featured-left">
                     <div class="cert-pdf-preview">
-                        <div class="cert-pdf-inner" style="padding:0;">
-                            <img width="100%" height="100%" src="certificate-python-steps.png" style="object-fit: cover; display:block;">
+                        <div class="cert-slides-track">
+                            <div class="cert-slide-img active">
+                                <div class="cert-pdf-inner" style="padding:0;">
+                                    <img width="100%" height="100%" src="certificate-python-steps.png" style="object-fit: cover; display:block;">
+                                </div>
+                            </div>
+                            <div class="cert-slide-img">
+                                <div class="cert-pdf-inner" style="padding:0;">
+                                    <img width="100%" height="100%" src="certificate-python-continuous.png" style="object-fit: cover; display:block;">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <a href="certificate-python-steps.pdf" target="_blank" class="cert-view-btn">
+                    <div class="cert-slide-controls">
+                        <button type="button" class="cert-slide-arrow cert-slide-prev" aria-label="Previous part">
+                            <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+                        </button>
+                        <span class="cert-slide-dots">
+                            <span class="cert-dot active"></span>
+                            <span class="cert-dot"></span>
+                        </span>
+                        <button type="button" class="cert-slide-arrow cert-slide-next" aria-label="Next part">
+                            <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                        </button>
+                    </div>
+                    <a href="certificate-python-steps.pdf" target="_blank" class="cert-view-btn cert-view-link active" data-slide="0">
+                        <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        <span data-ru="Открыть PDF" data-en="Open PDF">Открыть PDF</span>
+                    </a>
+                    <a href="certificate-python-continuous.pdf" target="_blank" class="cert-view-btn cert-view-link" data-slide="1" style="display:none;">
                         <i data-lucide="external-link" style="width:14px;height:14px;"></i>
                         <span data-ru="Открыть PDF" data-en="Open PDF">Открыть PDF</span>
                     </a>
                 </div>
                 <div class="cert-featured-right">
-                    <span class="cert-featured-badge" data-ru="Сертификат" data-en="Certificate">Сертификат</span>
-                    <h3 class="cert-featured-title" data-ru="«Python: шаг за шагом»" data-en="'Python: Step by Step'">&laquo;Python: шаг за шагом&raquo;</h3>
-                    <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
-                    <p class="cert-featured-desc" data-ru="Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи." data-en="Yandex Lyceum self-paced course covering basic and advanced Python concepts: data handling, functions, modules, and hands-on tasks.">Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи.</p>
-                    <div class="cert-featured-meta">
-                        <div class="cert-featured-meta-item">
-                            <span class="cert-meta-label" data-ru="Период" data-en="Period">Период</span>
-                            <span class="cert-meta-value" data-ru="Апрель 2025 - Июнь 2026" data-en="April 2025 - June 2026">Апр. 2025 — Июнь 2026</span>
+                    <div class="cert-text-slide active">
+                        <span class="cert-featured-badge" data-ru="Сертификат · Часть 1" data-en="Certificate · Part 1">Сертификат · Часть 1</span>
+                        <h3 class="cert-featured-title" data-ru="«Python: шаг за шагом»" data-en="'Python: Step by Step'">&laquo;Python: шаг за шагом&raquo;</h3>
+                        <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
+                        <p class="cert-featured-desc" data-ru="Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи." data-en="Yandex Lyceum self-paced course covering basic and advanced Python concepts: data handling, functions, modules, and hands-on tasks.">Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи.</p>
+                        <div class="cert-featured-meta">
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Период" data-en="Period">Период</span>
+                                <span class="cert-meta-value" data-ru="Апрель 2025 - Июнь 2026" data-en="April 2025 - June 2026">Апр. 2025 — Июнь 2026</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
+                                <span class="cert-meta-value">№ 2621342001</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
+                                <span class="cert-meta-value">17.06.2026</span>
+                            </div>
                         </div>
-                        <div class="cert-featured-meta-item">
-                            <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
-                            <span class="cert-meta-value">№ 2621342001</span>
-                        </div>
-                        <div class="cert-featured-meta-item">
-                            <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
-                            <span class="cert-meta-value">17.06.2026</span>
+                        <div class="cert-featured-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Алгоритмы</span>
+                            <span class="tag">Яндекс EdTech</span>
                         </div>
                     </div>
-                    <div class="cert-featured-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Алгоритмы</span>
-                        <span class="tag">Яндекс EdTech</span>
+                    <div class="cert-text-slide">
+                        <span class="cert-featured-badge" data-ru="Сертификат · Часть 2" data-en="Certificate · Part 2">Сертификат · Часть 2</span>
+                        <h3 class="cert-featured-title" data-ru="«Python: продолжение»" data-en="'Python: Continuation'">&laquo;Python: продолжение&raquo;</h3>
+                        <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
+                        <p class="cert-featured-desc" data-ru="Продолжение self-paced курса Яндекс Лицея: более глубокое погружение в язык — структуры данных, обработка исключений, объектно-ориентированное программирование и функциональные возможности Python. Курс закрепляет базу и готовит к практическим проектам." data-en="Continuation of the Yandex Lyceum self-paced Python course: a deeper dive into the language — data structures, exception handling, object-oriented programming and functional features of Python. It reinforces the fundamentals and prepares for hands-on projects.">Продолжение self-paced курса Яндекс Лицея: более глубокое погружение в язык — структуры данных, обработка исключений, объектно-ориентированное программирование и функциональные возможности Python. Курс закрепляет базу и готовит к практическим проектам.</p>
+                        <div class="cert-featured-meta">
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Формат" data-en="Format">Формат</span>
+                                <span class="cert-meta-value" data-ru="Self-paced" data-en="Self-paced">Self-paced</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
+                                <span class="cert-meta-value">№ 2636342001</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
+                                <span class="cert-meta-value">02.12.2026</span>
+                            </div>
+                        </div>
+                        <div class="cert-featured-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">ООП</span>
+                            <span class="tag">Исключения</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сертификаты: Frontend шаг за шагом (HTML/CSS + JavaScript, с перелистыванием частей) -->
+            <div class="cert-featured cert-slider" data-cert-slider data-cert-tags="frontend">
+                <div class="cert-featured-left">
+                    <div class="cert-pdf-preview">
+                        <div class="cert-slides-track">
+                            <div class="cert-slide-img active">
+                                <div class="cert-pdf-inner" style="padding:0;">
+                                    <img width="100%" height="100%" src="certificate-frontend-html-css.png" style="object-fit: cover; display:block;">
+                                </div>
+                            </div>
+                            <div class="cert-slide-img">
+                                <div class="cert-pdf-inner" style="padding:0;">
+                                    <img width="100%" height="100%" src="certificate-frontend-js.png" style="object-fit: cover; display:block;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cert-slide-controls">
+                        <button type="button" class="cert-slide-arrow cert-slide-prev" aria-label="Previous part">
+                            <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+                        </button>
+                        <span class="cert-slide-dots">
+                            <span class="cert-dot active"></span>
+                            <span class="cert-dot"></span>
+                        </span>
+                        <button type="button" class="cert-slide-arrow cert-slide-next" aria-label="Next part">
+                            <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                        </button>
+                    </div>
+                    <a href="certificate-frontend-html-css.pdf" target="_blank" class="cert-view-btn cert-view-link active" data-slide="0">
+                        <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        <span data-ru="Открыть PDF" data-en="Open PDF">Открыть PDF</span>
+                    </a>
+                    <a href="certificate-frontend-js.pdf" target="_blank" class="cert-view-btn cert-view-link" data-slide="1" style="display:none;">
+                        <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                        <span data-ru="Открыть PDF" data-en="Open PDF">Открыть PDF</span>
+                    </a>
+                </div>
+                <div class="cert-featured-right">
+                    <div class="cert-text-slide active">
+                        <span class="cert-featured-badge" data-ru="Сертификат · Часть 1" data-en="Certificate · Part 1">Сертификат · Часть 1</span>
+                        <h3 class="cert-featured-title" data-ru="«HTML и CSS: шаг за шагом»" data-en="'HTML & CSS: Step by Step'">&laquo;HTML и CSS: шаг за шагом&raquo;</h3>
+                        <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
+                        <p class="cert-featured-desc" data-ru="Self-paced курс Яндекс Лицея по основам вёрстки: семантическая разметка HTML5, блочная модель, флексбоксы и сетки CSS, адаптивный дизайн и базовые принципы доступности интерфейсов." data-en="Yandex Lyceum self-paced course on markup fundamentals: semantic HTML5, the box model, CSS Flexbox and Grid, responsive design and basic interface accessibility.">Self-paced курс Яндекс Лицея по основам вёрстки: семантическая разметка HTML5, блочная модель, флексбоксы и сетки CSS, адаптивный дизайн и базовые принципы доступности интерфейсов.</p>
+                        <div class="cert-featured-meta">
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Формат" data-en="Format">Формат</span>
+                                <span class="cert-meta-value" data-ru="Self-paced" data-en="Self-paced">Self-paced</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
+                                <span class="cert-meta-value">№ 2624342001</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
+                                <span class="cert-meta-value">08.12.2026</span>
+                            </div>
+                        </div>
+                        <div class="cert-featured-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">Адаптивная верстка</span>
+                        </div>
+                    </div>
+                    <div class="cert-text-slide">
+                        <span class="cert-featured-badge" data-ru="Сертификат · Часть 2" data-en="Certificate · Part 2">Сертификат · Часть 2</span>
+                        <h3 class="cert-featured-title" data-ru="«JavaScript: шаг за шагом»" data-en="'JavaScript: Step by Step'">&laquo;JavaScript: шаг за шагом&raquo;</h3>
+                        <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
+                        <p class="cert-featured-desc" data-ru="Self-paced курс Яндекс Лицея по JavaScript: синтаксис языка, работа с DOM и событиями, асинхронность (промисы, async/await) и взаимодействие с REST API на практических примерах." data-en="Yandex Lyceum self-paced course on JavaScript: language syntax, DOM and event handling, asynchronous programming (promises, async/await), and working with REST APIs through hands-on examples.">Self-paced курс Яндекс Лицея по JavaScript: синтаксис языка, работа с DOM и событиями, асинхронность (промисы, async/await) и взаимодействие с REST API на практических примерах.</p>
+                        <div class="cert-featured-meta">
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Формат" data-en="Format">Формат</span>
+                                <span class="cert-meta-value" data-ru="Self-paced" data-en="Self-paced">Self-paced</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
+                                <span class="cert-meta-value">№ 2629342001</span>
+                            </div>
+                            <div class="cert-featured-meta-item">
+                                <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
+                                <span class="cert-meta-value">04.12.2026</span>
+                            </div>
+                        </div>
+                        <div class="cert-featured-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">DOM</span>
+                            <span class="tag">REST API</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Сертификат: Английский B1+ (Мариоль) -->
-            <div class="cert-featured">
+            <div class="cert-featured" data-cert-tags="language">
                 <div class="cert-featured-left">
                     <div class="cert-pdf-preview">
                         <div class="cert-pdf-inner" style="padding:0;">
@@ -2347,6 +2875,120 @@ main > section:not(#hero) {
                 .cert-featured-left { border-right: none; border-bottom: 1px solid var(--border-color); }
                 .cert-featured-right { padding: 24px; }
             }
+
+            /* --- Перелистывание частей сертификата (слайдер) --- */
+            .cert-slides-track {
+                position: relative;
+                width: 100%;
+            }
+            .cert-slide-img {
+                display: none;
+                animation: certFadeIn 0.3s ease;
+            }
+            .cert-slide-img.active {
+                display: block;
+            }
+            @keyframes certFadeIn {
+                from { opacity: 0; transform: translateX(6px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            .cert-slide-controls {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                margin-top: 4px;
+            }
+            .cert-slide-arrow {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                border: 1px solid var(--border-color);
+                background: var(--bg-color);
+                color: var(--text-secondary);
+                cursor: pointer;
+                transition: all 0.15s ease;
+                flex-shrink: 0;
+            }
+            .cert-slide-arrow:hover {
+                border-color: var(--text-primary);
+                color: var(--text-primary);
+                transform: scale(1.06);
+            }
+            .cert-slide-dots {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .cert-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--border-color);
+                transition: all 0.2s ease;
+            }
+            .cert-dot.active {
+                background: var(--text-primary);
+                width: 16px;
+                border-radius: 4px;
+            }
+            .cert-text-slide {
+                display: none;
+                flex-direction: column;
+                gap: 14px;
+                animation: certFadeIn 0.3s ease;
+            }
+            .cert-text-slide.active {
+                display: flex;
+            }
+
+            /* --- Фильтры сертификатов --- */
+            .cert-filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 28px;
+            }
+            .cert-filter-btn {
+                background: transparent;
+                border: 1px solid var(--border-color);
+                color: var(--text-secondary);
+                padding: 7px 16px;
+                border-radius: 20px;
+                font-size: 13px;
+                font-weight: 500;
+                font-family: inherit;
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+            .cert-filter-btn:hover {
+                border-color: var(--text-primary);
+                color: var(--text-primary);
+            }
+            .cert-filter-btn.active {
+                background: var(--btn-bg);
+                color: var(--btn-text);
+                border-color: var(--btn-bg);
+            }
+            .cert-featured.cert-hidden {
+                display: none !important;
+            }
+        </style>
+
+        <style>
+            /* Подсветка пункта опыта при переходе из выпадающего меню */
+            @keyframes navFlashPulse {
+                0%   { box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.0); }
+                20%  { box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.18); }
+                100% { box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.0); }
+            }
+            .timeline-item.nav-flash .timeline-content h3 {
+                border-radius: 8px;
+                animation: navFlashPulse 1.4s ease;
+            }
         </style>
     </main>
 
@@ -2434,6 +3076,188 @@ main > section:not(#hero) {
             window.addEventListener('resize', checkOverlap, { passive: true });
             // Run after page fully rendered
             window.addEventListener('load', checkOverlap);
+        })();
+    </script>
+
+    <script>
+        // --- Навигация: выпадающие меню + мобильная панель ---
+        (function() {
+            var nav = document.getElementById('site-nav');
+            var toggle = document.getElementById('nav-toggle');
+            var backdrop = document.getElementById('nav-backdrop');
+            if (!nav || !toggle) return;
+
+            var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-has-dropdown'));
+
+            function isMobile() {
+                return window.matchMedia('(max-width: 768px)').matches;
+            }
+
+            function closeAllDropdowns() {
+                dropdownItems.forEach(function(item) {
+                    item.classList.remove('nav-open');
+                    var trigger = item.querySelector('.nav-trigger');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            function closeMobileMenu() {
+                nav.classList.remove('mobile-open');
+                toggle.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+                if (backdrop) backdrop.classList.remove('active');
+                document.body.style.overflow = '';
+                closeAllDropdowns();
+            }
+
+            function openMobileMenu() {
+                nav.classList.add('mobile-open');
+                toggle.classList.add('active');
+                toggle.setAttribute('aria-expanded', 'true');
+                if (backdrop) backdrop.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            toggle.addEventListener('click', function() {
+                if (nav.classList.contains('mobile-open')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+
+            if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+
+            // Клик по триггеру: на мобильных — аккордеон, на десктопе — доп. способ открыть/закрыть (клавиатура, тач)
+            dropdownItems.forEach(function(item) {
+                var trigger = item.querySelector('.nav-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var willOpen = !item.classList.contains('nav-open');
+                    if (isMobile()) {
+                        dropdownItems.forEach(function(other) {
+                            if (other !== item) other.classList.remove('nav-open');
+                        });
+                    } else {
+                        closeAllDropdowns();
+                    }
+                    item.classList.toggle('nav-open', willOpen);
+                    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                });
+            });
+
+            // Закрытие по клику вне меню
+            document.addEventListener('click', function(e) {
+                if (!nav.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+                    closeAllDropdowns();
+                    if (isMobile()) closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllDropdowns();
+                    closeMobileMenu();
+                }
+            });
+
+            window.addEventListener('resize', function() {
+                if (!isMobile()) closeMobileMenu();
+            });
+
+            // Переход к конкретному пункту опыта с подсветкой
+            nav.querySelectorAll('[data-job-index]').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeMobileMenu();
+                    var idx = parseInt(link.getAttribute('data-job-index'), 10);
+                    var items = document.querySelectorAll('#experience .timeline-item');
+                    var target = items[idx];
+                    if (!target) return;
+                    setTimeout(function() {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        target.classList.add('nav-flash');
+                        setTimeout(function() { target.classList.remove('nav-flash'); }, 1500);
+                    }, isMobile() ? 250 : 0);
+                });
+            });
+
+            // Переход к сертификатам с применением нужного фильтра
+            nav.querySelectorAll('[data-cert-filter-target]').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeMobileMenu();
+                    var filter = link.getAttribute('data-cert-filter-target');
+                    var btn = document.querySelector('.cert-filter-btn[data-cert-filter="' + filter + '"]');
+                    if (btn) btn.click();
+                });
+            });
+
+            // Любой другой пункт меню (без спец. поведения) просто закрывает мобильное меню после клика
+            nav.querySelectorAll('.nav-dropdown-item, .nav-dropdown-footer, .nav-item > .nav-link:not(.nav-trigger)').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (!link.hasAttribute('data-job-index') && !link.hasAttribute('data-cert-filter-target')) {
+                        closeMobileMenu();
+                    }
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        // --- Фильтрация сертификатов по категории ---
+        (function() {
+            var buttons = document.querySelectorAll('.cert-filter-btn');
+            var cards = document.querySelectorAll('#certificates .cert-featured');
+            if (!buttons.length || !cards.length) return;
+
+            buttons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    buttons.forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+
+                    var filter = btn.getAttribute('data-cert-filter');
+                    cards.forEach(function(card) {
+                        var tags = (card.getAttribute('data-cert-tags') || '').split(/\s+/);
+                        var show = filter === 'all' || tags.indexOf(filter) !== -1;
+                        card.classList.toggle('cert-hidden', !show);
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        // --- Перелистывание "частей" объединенных сертификатов ---
+        (function() {
+            document.querySelectorAll('[data-cert-slider]').forEach(function(slider) {
+                var imgs = slider.querySelectorAll('.cert-slide-img');
+                var texts = slider.querySelectorAll('.cert-text-slide');
+                var dots = slider.querySelectorAll('.cert-dot');
+                var links = slider.querySelectorAll('.cert-view-link');
+                var prevBtn = slider.querySelector('.cert-slide-prev');
+                var nextBtn = slider.querySelector('.cert-slide-next');
+                var total = imgs.length;
+                var index = 0;
+
+                function render() {
+                    imgs.forEach(function(el, i) { el.classList.toggle('active', i === index); });
+                    texts.forEach(function(el, i) { el.classList.toggle('active', i === index); });
+                    dots.forEach(function(el, i) { el.classList.toggle('active', i === index); });
+                    links.forEach(function(el) {
+                        var isActive = parseInt(el.getAttribute('data-slide'), 10) === index;
+                        el.classList.toggle('active', isActive);
+                        el.style.display = isActive ? 'inline-flex' : 'none';
+                    });
+                }
+
+                function go(delta) {
+                    index = (index + delta + total) % total;
+                    render();
+                }
+
+                if (prevBtn) prevBtn.addEventListener('click', function() { go(-1); });
+                if (nextBtn) nextBtn.addEventListener('click', function() { go(1); });
+            });
         })();
     </script>
 </body>
