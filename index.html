@@ -1507,12 +1507,15 @@ html, body {
 
 /* На совсем крошечных экранах (менее 375px) */
 @media (max-width: 375px) {
-    .navbar-actions {
-        gap: 8px;
-    }
-    
     .dock {
         gap: 12px; /* Чуть сужаем расстояние между иконками в доке */
+    }
+}
+
+/* На мобильных скрываем кнопки EN и Резюме из шапки — они переезжают в меню */
+@media (max-width: 768px) {
+    .navbar-actions {
+        display: none !important;
     }
 }
 
@@ -1904,6 +1907,67 @@ html, body {
     }
 
     .nav-has-dropdown::after { content: none; }
+
+    /* Мобильная секция кнопок языка и резюме */
+    .nav-mobile-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 10px 2px 4px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .nav-mobile-lang-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--accents-1);
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        text-align: left;
+    }
+
+    .nav-mobile-lang-btn:hover {
+        background: var(--accents-2);
+    }
+
+    .nav-mobile-lang-label {
+        flex: 1;
+    }
+
+    .nav-mobile-resume-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px;
+        border-radius: 10px;
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 15px;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+    }
+
+    .nav-mobile-resume-btn:hover {
+        opacity: 0.85;
+    }
+}
+
+/* Скрываем мобильные кнопки на десктопе */
+@media (min-width: 769px) {
+    .nav-mobile-actions {
+        display: none;
+    }
 }
 
 /* ==========================================================================
@@ -2302,9 +2366,13 @@ main > section:not(#hero) {
                             </span>
                         </a>
                         <a href="/references" class="nav-dropdown-footer" data-ru="Все проекты →" data-en="All projects →">Все проекты →</a>
-                        <a href="https://github.com/themk-ctrl" target="_blank" rel="noopener" class="nav-dropdown-footer nav-dropdown-footer-secondary">
+                        <a href="https://github.com/themk-ctrl" target="_blank" rel="noopener" class="nav-dropdown-footer nav-dropdown-footer-secondary" style="justify-content:center;">
                             <i data-lucide="github" style="width:13px;height:13px;"></i>
                             <span data-ru="Открыть GitHub" data-en="Open GitHub">Открыть GitHub</span>
+                        </a>
+                        <a href="references/index.html" class="nav-dropdown-footer nav-dropdown-footer-secondary" style="justify-content:center;">
+                            <i data-lucide="briefcase" style="width:13px;height:13px;"></i>
+                            <span data-ru="Работы для клиентов" data-en="Client Work">Работы для клиентов</span>
                         </a>
                     </div>
                 </div>
@@ -2346,11 +2414,24 @@ main > section:not(#hero) {
                         <a href="#certificates" class="nav-dropdown-footer" data-cert-filter-target="all" data-ru="Все сертификаты →" data-en="All certificates →">Все сертификаты →</a>
                     </div>
                 </div>
+
+                <!-- Мобильная секция: язык и резюме (видна только в мобильном меню) -->
+                <div class="nav-mobile-actions">
+                    <button id="lang-toggle-mobile" class="nav-mobile-lang-btn">
+                        <i data-lucide="languages" style="width:15px;height:15px;"></i>
+                        <span class="nav-mobile-lang-label">EN</span>
+                    </button>
+                    <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="nav-mobile-resume-btn">
+                        <i data-lucide="download" style="width:15px;height:15px;"></i>
+                        <span data-ru="Скачать резюме PDF" data-en="Download CV PDF">Скачать резюме PDF</span>
+                    </a>
+                </div>
             </nav>
             <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
                 <i data-lucide="menu" class="nav-toggle-icon-open"></i>
                 <i data-lucide="x" class="nav-toggle-icon-close"></i>
             </button>
+            <!-- Кнопки в шапке (десктоп) -->
             <div class="navbar-actions">
                 <button id="lang-toggle" class="lang-btn">EN</button>
                 <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="resume-download-btn" data-ru="Резюме PDF" data-en="CV PDF">
@@ -3087,6 +3168,9 @@ main > section:not(#hero) {
             var backdrop = document.getElementById('nav-backdrop');
             if (!nav || !toggle) return;
 
+            // nav-links — сама панель ссылок (получает класс mobile-open)
+            var navLinks = nav;
+
             var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-has-dropdown'));
 
             function isMobile() {
@@ -3102,7 +3186,7 @@ main > section:not(#hero) {
             }
 
             function closeMobileMenu() {
-                nav.classList.remove('mobile-open');
+                navLinks.classList.remove('mobile-open');
                 toggle.classList.remove('active');
                 toggle.setAttribute('aria-expanded', 'false');
                 if (backdrop) backdrop.classList.remove('active');
@@ -3111,7 +3195,7 @@ main > section:not(#hero) {
             }
 
             function openMobileMenu() {
-                nav.classList.add('mobile-open');
+                navLinks.classList.add('mobile-open');
                 toggle.classList.add('active');
                 toggle.setAttribute('aria-expanded', 'true');
                 if (backdrop) backdrop.classList.add('active');
@@ -3200,6 +3284,38 @@ main > section:not(#hero) {
                     }
                 });
             });
+        })();
+    </script>
+
+    <script>
+        // --- Мобильный переключатель языка (синхронизируется с основным) ---
+        (function() {
+            var mobileLangBtn = document.getElementById('lang-toggle-mobile');
+            var desktopLangBtn = document.getElementById('lang-toggle');
+            if (!mobileLangBtn) return;
+
+            // Обновить метку мобильной кнопки
+            function syncMobileLabel() {
+                var label = mobileLangBtn.querySelector('.nav-mobile-lang-label');
+                if (label && desktopLangBtn) {
+                    label.textContent = desktopLangBtn.textContent.trim();
+                }
+            }
+            syncMobileLabel();
+
+            mobileLangBtn.addEventListener('click', function() {
+                // Триггерим основную кнопку, чтобы не дублировать логику переключения
+                if (desktopLangBtn) {
+                    desktopLangBtn.click();
+                    syncMobileLabel();
+                }
+            });
+
+            // Если основная кнопка меняется — обновляем метку мобильной
+            if (desktopLangBtn) {
+                var observer = new MutationObserver(syncMobileLabel);
+                observer.observe(desktopLangBtn, { childList: true, subtree: true, characterData: true });
+            }
         })();
     </script>
 

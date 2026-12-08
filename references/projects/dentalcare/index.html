@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>DentalCare+ — Стоматологическая клиника</title>
+<meta name="claude:search" content="Сайт-визитка стоматологической клиники DentalCare+ в редакционном стиле: крупный засечечный заголовок, асимметричный hero с иллюстративной панелью и плавающей карточкой-показателем, услуги, цены, врачи, график и карта проезда. Белый фон, сдержанный синий акцент, адаптивная вёрстка.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16232c; --ink-soft:#5f6d74; --line:#e1e5e6; --paper:#ffffff; --tint:#f5f7f7;
+  --blue:#0d5f99; --blue-deep:#0a2c42; --blue-pale:#eaf2f7;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:74px;}
+body{margin:0; font-family:'Manrope',sans-serif; color:var(--ink); background:var(--paper); line-height:1.55;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+h1,h2,h3{font-family:'Unbounded',sans-serif; font-weight:700; margin:0; color:var(--ink); letter-spacing:-.01em; line-height:1.15;}
+p{margin:0;}
+a{color:inherit;}
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+section{padding:88px 0;}
+
+/* ---------- HEADER ---------- */
+header{position:sticky; top:0; z-index:50; background:#ffffff; border-bottom:1px solid var(--line);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#fff;}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+.logo{display:flex; align-items:center; gap:9px; font-family:'Unbounded',sans-serif; font-weight:600; font-size:19px; color:var(--ink); text-decoration:none;}
+.logo .mark{width:26px; height:26px; flex:none;}
+.navlinks{display:flex; gap:30px; list-style:none; margin:0; padding:0;}
+.navlinks a{text-decoration:none; color:var(--ink-soft); font-weight:500; font-size:14.5px;}
+.navlinks a:hover{color:var(--blue);}
+.navcta{background:var(--ink); color:#fff; padding:11px 22px; text-decoration:none; font-weight:600; font-size:14px; white-space:nowrap;}
+.navcta:hover{background:var(--blue-deep);}
+.burger{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+
+/* ---------- HERO : editorial asymmetric ---------- */
+.hero{padding:0; border-bottom:1px solid var(--line);}
+.hero-grid{display:grid; grid-template-columns:1fr .92fr; align-items:stretch; min-height:620px;}
+.hero-text{padding:76px 56px 56px 0; display:flex; flex-direction:column; justify-content:center;}
+.eyebrow{display:flex; align-items:center; gap:12px; margin-bottom:26px;}
+.eyebrow .ln{width:28px; height:1px; background:var(--ink-soft);}
+.eyebrow span{font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
+.hero h1{font-size:clamp(30px,3.9vw,48px); line-height:1.12; max-width:13ch; letter-spacing:-.015em;}
+.hero h1 em{font-style:normal; color:var(--blue);}
+.hero .lead{font-size:17.5px; color:var(--ink-soft); max-width:42ch; margin-top:24px;}
+.hero-cta{display:flex; gap:0; margin-top:34px; flex-wrap:wrap;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:15px 28px; font-weight:600; text-decoration:none; font-size:14.5px; border:1.5px solid var(--ink); cursor:pointer; font-family:inherit;}
+.btn-primary{background:var(--ink); color:#fff; border-color:var(--ink);}
+.btn-primary:hover{background:var(--blue-deep); border-color:var(--blue-deep);}
+.btn-outline{color:var(--ink); background:transparent; border-left:none; margin-left:-1.5px;}
+.btn-outline:hover{background:var(--tint);}
+.hero-stats{display:flex; gap:44px; margin-top:52px; padding-top:28px; border-top:1px solid var(--line); flex-wrap:wrap;}
+.stat b{display:block; font-family:'Unbounded',sans-serif; font-size:27px; font-weight:600;}
+.stat span{font-size:12.5px; color:var(--ink-soft);}
+
+.hero-visual{position:relative; background:var(--blue-deep); overflow:hidden;}
+.hero-visual .grid-overlay{position:absolute; inset:0; background-image:
+  linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:48px 48px;}
+.hero-visual .art{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+.hero-visual .art svg{width:46%; max-width:300px;}
+.hero-float{position:absolute; right:28px; bottom:28px; background:#fff; padding:20px 26px; border:1px solid var(--line); max-width:200px;}
+.hero-float b{display:block; font-family:'Unbounded',sans-serif; font-size:26px; color:var(--ink);}
+.hero-float span{font-size:12.5px; color:var(--ink-soft);}
+
+/* ---------- SECTION HEADS : left aligned editorial ---------- */
+.sec-head{display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:52px; border-bottom:1px solid var(--line); padding-bottom:24px; flex-wrap:wrap;}
+.sec-head .htext h2{font-size:clamp(26px,3vw,38px);}
+.sec-head .htext .eyebrow{margin-bottom:16px;}
+.sec-head .hnote{color:var(--ink-soft); font-size:14.5px; max-width:34ch;}
+
+/* ---------- TRUST STRIP ---------- */
+.trust{padding:26px 0; border-bottom:1px solid var(--line);}
+.trust .wrap{display:flex; gap:40px; flex-wrap:wrap; justify-content:space-between;}
+.trust-item{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--ink-soft); font-weight:500;}
+.trust-item svg{flex:none; color:var(--blue);}
+
+/* ---------- SERVICES : numbered list, no card shadows ---------- */
+.services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);}
+.card{border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:34px; display:flex; flex-direction:column; height:100%;}
+.card .num{font-family:'Unbounded',sans-serif; font-size:14px; color:var(--blue); margin-bottom:18px;}
+.card h3{font-size:18px; margin-bottom:10px; font-weight:600;}
+.card p{color:var(--ink-soft); font-size:14.5px; flex:1;}
+
+/* ---------- PHOTO BAND ---------- */
+.photo-band{position:relative; aspect-ratio:21/7; background:var(--blue-deep); overflow:hidden;}
+.photo-band .grid-overlay{position:absolute; inset:0; background-image:
+  linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:52px 52px;}
+.photo-band svg{position:absolute; right:4%; bottom:-4%; height:120%; opacity:.9;}
+.photo-band .cap{position:absolute; left:0; bottom:0; padding:28px 40px; max-width:460px;}
+.photo-band .cap b{display:block; font-family:'Unbounded',sans-serif; font-size:clamp(18px,2.2vw,26px); color:#fff; font-weight:700; line-height:1.2;}
+.photo-band .cap span{display:block; font-size:13px; color:#8fb0c6; margin-top:10px;}
+
+/* ---------- PRICES ---------- */
+.price-tabs{display:flex; flex-wrap:wrap; gap:0; margin-bottom:0; border:1px solid var(--ink); width:fit-content;}
+.price-tab{border:none; border-right:1px solid var(--ink); background:#fff; padding:12px 20px; font-weight:600; font-size:13.5px; cursor:pointer; color:var(--ink-soft);}
+.price-tab:last-child{border-right:none;}
+.price-tab.active{background:var(--ink); color:#fff;}
+.price-table{width:100%; border-collapse:collapse; overflow-x:auto; display:none; margin-top:28px;}
+.price-table.active{display:table;}
+.price-table th{text-align:left; font-size:12.5px; color:var(--ink-soft); font-weight:600; padding:12px 14px; border-bottom:1.5px solid var(--ink); text-transform:uppercase; letter-spacing:.04em;}
+.price-table td{padding:16px 14px; border-bottom:1px solid var(--line); font-size:15px;}
+.price-table td.cost{font-weight:700; color:var(--ink); white-space:nowrap; text-align:right; font-family:'Unbounded',sans-serif;}
+.price-scroll{overflow-x:auto; border:1px solid var(--line);}
+.price-scroll table{margin:0;}
+.price-note{font-size:13px; color:var(--ink-soft); margin-top:18px;}
+
+/* ---------- DOCTORS ---------- */
+.doctors-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);}
+.doc-card{border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:28px 26px 30px;}
+.doc-photo{aspect-ratio:3/4; background:var(--blue-deep); border-bottom:2px solid var(--ink); position:relative; overflow:hidden; margin-bottom:18px; color:#fff;}
+.doc-photo svg{position:absolute; left:50%; bottom:-6%; transform:translateX(-50%); width:82%;}
+.doc-photo .tag{position:absolute; left:10px; top:10px; font-family:'Unbounded',sans-serif; font-size:10px; background:#fff; color:var(--blue-deep); padding:3px 8px;}
+.doc-card h3{font-size:16.5px; margin-bottom:3px;}
+.doc-card .role{color:var(--blue); font-size:12.5px; font-weight:700; margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em;}
+.doc-card p{color:var(--ink-soft); font-size:13.5px;}
+
+/* ---------- PROCESS ---------- */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:2px solid var(--ink);}
+.step{padding:24px 24px 0 0; border-right:1px solid var(--line);}
+.step:last-child{border-right:none;}
+.step .snum{font-family:'Unbounded',sans-serif; font-size:30px; color:var(--blue); display:block; margin-bottom:14px;}
+.step h3{font-size:16px; margin-bottom:8px;}
+.step p{font-size:14px; color:var(--ink-soft);}
+
+/* ---------- SCHEDULE + LOCATION ---------- */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line);}
+.split > div{padding:0 48px 0 0;}
+.split > div:last-child{padding:0 0 0 48px; border-left:1px solid var(--line);}
+.hours-table{width:100%; border-collapse:collapse; margin-top:24px;}
+.hours-table td{padding:12px 0; border-bottom:1px solid var(--line); font-size:15px;}
+.hours-table td:last-child{text-align:right; font-weight:700; font-family:'Unbounded',sans-serif;}
+.hours-table tr.today td{color:var(--blue);}
+.badge-open{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--ink); color:var(--ink); padding:9px 18px; font-weight:600; font-size:13px; margin-top:28px;}
+.badge-open::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--blue);}
+.map-box{border:1px solid var(--line); aspect-ratio:4/3; margin-top:24px;}
+.map-box iframe{width:100%; height:100%; border:0; display:block; filter:grayscale(.2);}
+.addr-list{list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:16px;}
+.addr-list li{display:flex; gap:14px; font-size:14.5px;}
+.addr-list svg{flex:none; color:var(--blue); margin-top:2px;}
+.addr-list b{display:block; font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; font-weight:600;}
+
+/* ---------- REVIEWS ---------- */
+.reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);}
+.review{border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:30px;}
+.review .stars{color:var(--blue); font-size:13px; margin-bottom:14px; letter-spacing:.08em;}
+.review p{font-size:14.5px; color:var(--ink); margin-bottom:18px;}
+.review .who{display:flex; align-items:center; gap:12px; font-weight:700; font-size:14px;}
+.review .who .av{width:38px; height:38px; flex:none; border-radius:50%; background:var(--blue-deep); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Unbounded',sans-serif; font-size:13px;}
+.review .who-text span{font-weight:500; color:var(--ink-soft); display:block; font-size:12.5px; margin-top:2px;}
+
+/* ---------- FAQ ---------- */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item:first-of-type{border-top:1px solid var(--ink);}
+.faq-item summary{padding:22px 4px; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-size:16px;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:"+"; font-size:22px; color:var(--blue); font-weight:400;}
+.faq-item[open] summary::after{content:"–";}
+.faq-item p{padding:0 4px 22px; color:var(--ink-soft); font-size:14.5px; max-width:60ch;}
+
+/* ---------- BOOKING ---------- */
+.cta-band{background:var(--blue-deep); color:#fff; padding:60px; display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+.cta-band h2{color:#fff;}
+.cta-band p{color:#aac6d8;}
+.form-grid{display:grid; gap:14px;}
+.form-grid input, .form-grid select{width:100%; padding:14px 16px; border:1px solid #2c5774; background:transparent; color:#fff; font-family:inherit; font-size:15px;}
+.form-grid input::placeholder{color:#8fb0c6;}
+.form-grid select option{color:#000;}
+.form-grid button{background:#fff; color:var(--blue-deep); border:none; padding:15px; font-weight:700; font-size:15px; cursor:pointer; font-family:inherit;}
+.form-grid button:hover{background:var(--blue-pale);}
+.form-note{font-size:12.5px; color:#7fa3bb; margin-top:4px;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink); color:#aebac0; padding:56px 0 calc(28px + env(safe-area-inset-bottom,0px));}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:34px;}
+.foot-grid h4{color:#fff; font-size:13px; margin-bottom:14px; font-family:'Manrope',sans-serif; text-transform:uppercase; letter-spacing:.04em; font-weight:600;}
+.foot-grid ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:14px;}
+.foot-grid a{text-decoration:none; color:#aebac0;}
+.foot-grid a:hover{color:#fff;}
+.foot-bottom{border-top:1px solid #2a3942; padding-top:20px; font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:#7c8991;}
+
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ } }
+
+@media (max-width:900px){
+  .navlinks, .navcta{display:none;}
+  .burger{display:block;}
+  .hero-grid{grid-template-columns:1fr; min-height:0;}
+  .hero-text{padding:48px 24px 40px;}
+  .hero-visual{min-height:360px;}
+  .services-grid, .doctors-grid, .reviews{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .step{border-bottom:1px solid var(--line); padding-bottom:24px;}
+  .split{grid-template-columns:1fr;}
+  .split > div:last-child{padding:40px 0 0; border-left:none; border-top:1px solid var(--line); margin-top:40px;}
+  .cta-band{grid-template-columns:1fr; padding:40px 24px;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  section{padding:56px 0;}
+}
+@media (max-width:560px){
+  .services-grid, .doctors-grid, .reviews, .steps{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:26px;}
+  .price-table{font-size:13.5px;}
+  .trust .wrap{justify-content:center; text-align:center;}
+  .hero-float{position:static; margin-top:20px; max-width:none;}
+}
+
+#navdrawer{position:fixed; inset:0; background:#fff; z-index:70; display:none; flex-direction:column; padding:20px 24px; padding-top:calc(20px + env(safe-area-inset-top,0px));}
+#navdrawer.open{display:flex;}
+#navdrawer .dtop{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;}
+#navdrawer a{padding:16px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink); font-size:18px; font-weight:600;}
+#navdrawer .navcta{display:inline-block; margin-top:20px; text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg class="mark" viewBox="0 0 30 30" fill="none"><path d="M15 2C8 2 4 7 4 13c0 4 1.5 5.5 2 9 .5 3.5 1.5 6 3 6 1.8 0 2-4 2.5-7 .3-2 1.2-3 3.5-3s3.2 1 3.5 3c.5 3 .7 7 2.5 7 1.5 0 2.5-2.5 3-6 .5-3.5 2-5 2-9 0-6-4-11-11-11Z" fill="#0d5f99"/><path d="M15 9.5v6M12 12.5h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      DentalCare+
+    </a>
+    <ul class="navlinks">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#prices">Цены</a></li>
+      <li><a href="#doctors">Врачи</a></li>
+      <li><a href="#schedule">График</a></li>
+      <li><a href="#location">Контакты</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <a class="navcta" href="#booking">Записаться</a>
+    <button class="burger" onclick="document.getElementById('navdrawer').classList.add('open')" aria-label="Меню">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16232c" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="navdrawer">
+  <div class="dtop">
+    <span class="logo" style="font-size:18px;">DentalCare+</span>
+    <button class="burger" onclick="document.getElementById('navdrawer').classList.remove('open')" aria-label="Закрыть">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16232c" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a href="#services" onclick="document.getElementById('navdrawer').classList.remove('open')">Услуги</a>
+  <a href="#prices" onclick="document.getElementById('navdrawer').classList.remove('open')">Цены</a>
+  <a href="#doctors" onclick="document.getElementById('navdrawer').classList.remove('open')">Врачи</a>
+  <a href="#schedule" onclick="document.getElementById('navdrawer').classList.remove('open')">График работы</a>
+  <a href="#location" onclick="document.getElementById('navdrawer').classList.remove('open')">Контакты и адрес</a>
+  <a href="#faq" onclick="document.getElementById('navdrawer').classList.remove('open')">Вопросы</a>
+  <a class="navcta btn btn-primary" href="#booking" onclick="document.getElementById('navdrawer').classList.remove('open')">Записаться на приём</a>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text wrap" style="padding-right:0;">
+      <div class="eyebrow"><span class="ln"></span><span>Стоматология полного цикла · Москва, центр</span></div>
+      <h1>Зубы, за которые <em>отвечает один врач</em></h1>
+      <p class="lead">От первого осмотра до снятия швов — ведёт один специалист, без передачи между кабинетами. План лечения и цена фиксируются письменно до начала работы.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#booking">Записаться на приём</a>
+        <a class="btn btn-outline" href="#prices">Смотреть цены</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>14 лет</b><span>на рынке</span></div>
+        <div class="stat"><b>22 480</b><span>карт пациентов</span></div>
+        <div class="stat"><b>5 лет</b><span>гарантии на лечение</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="grid-overlay"></div>
+      <div class="art">
+        <svg viewBox="0 0 200 200" fill="none"><path d="M100 20c-42 0-66 28-66 62 0 22 9 32 12 52 3 19 9 34 18 34 11 0 12-23 15-40 2-11 7-17 21-17s19 6 21 17c3 17 4 40 15 40 9 0 15-15 18-34 3-20 12-30 12-52 0-34-24-62-66-62Z" fill="#fff" fill-opacity=".93"/><path d="M100 68v38M82 87h36" stroke="#0a2c42" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="hero-float"><b>21:00</b><span>приём работает ежедневно, без выходных</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4Z"/></svg>Лицензия №ЛО-77-01-098765</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Стерилизация по стандарту ISO 13485</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.3-9.5-9C.8 8 2.3 4 6 4c2 0 3.5 1.2 4 2.2.5-1 2-2.2 4-2.2 3.7 0 5.2 4 3.5 8-2.5 4.7-9.5 9-9.5 9Z"/></svg>Гарантия на все виды лечения</div>
+    <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Запись онлайн и по телефону</div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Услуги</span></div>
+        <h2>Направления работы клиники</h2>
+      </div>
+      <p class="hnote">Полный спектр стоматологической помощи для взрослых и детей — от диагностики до сложных реконструкций.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card"><span class="num">01</span><h3>Терапия и лечение кариеса</h3><p>Диагностика, лечение кариеса и пульпита, художественная реставрация зубов композитными материалами.</p></div>
+      <div class="card"><span class="num">02</span><h3>Имплантация</h3><p>Одноэтапная и классическая имплантация, протезирование на имплантах, костная пластика.</p></div>
+      <div class="card"><span class="num">03</span><h3>Ортодонтия</h3><p>Брекет-системы, элайнеры, исправление прикуса у детей и взрослых.</p></div>
+      <div class="card"><span class="num">04</span><h3>Протезирование</h3><p>Коронки, виниры, съёмные и несъёмные протезы, керамика и диоксид циркония.</p></div>
+      <div class="card"><span class="num">05</span><h3>Хирургия и удаление</h3><p>Сложное удаление, удаление зубов мудрости, резекция корня, синус-лифтинг.</p></div>
+      <div class="card"><span class="num">06</span><h3>Эстетика и отбеливание</h3><p>Профессиональное отбеливание ZOOM4, виниры E-max, гигиена и Air Flow.</p></div>
+      <div class="card"><span class="num">07</span><h3>Детская стоматология</h3><p>Лечение молочных зубов, герметизация фиссур, адаптация ребёнка к лечению без страха.</p></div>
+      <div class="card"><span class="num">08</span><h3>Диагностика</h3><p>Компьютерная томография 3D, прицельные снимки, панорамный снимок за одно посещение.</p></div>
+      <div class="card"><span class="num">09</span><h3>Лечение под седацией</h3><p>Лечение во сне и под закисью азота для пациентов с повышенной тревожностью.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="photo-band">
+  <div class="grid-overlay"></div>
+  <svg viewBox="0 0 420 320" fill="none">
+    <path d="M60 300h300" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+    <rect x="130" y="150" width="140" height="18" rx="8" fill="#fff" fill-opacity=".9"/>
+    <rect x="150" y="168" width="100" height="70" rx="10" fill="#fff" fill-opacity=".75"/>
+    <rect x="165" y="238" width="70" height="14" fill="#fff" fill-opacity=".6"/>
+    <rect x="175" y="252" width="50" height="48" fill="#fff" fill-opacity=".5"/>
+    <circle cx="320" cy="90" r="34" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/>
+    <path d="M320 90v-60M320 30h-40M320 30l16-16" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M70 60l16 16M70 76l16-16" stroke="#0d5f99" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="cap"><b>Кабинет оснащён по стандартам ISO 13485</b><span>стерилизация, цифровая диагностика, работа под увеличением</span></div>
+</section>
+
+<section id="prices" style="background:var(--tint);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Цены</span></div>
+        <h2>Прайс-лист</h2>
+      </div>
+      <p class="hnote">Прозрачное ценообразование без скрытых доплат. Стоимость фиксируется в плане лечения до начала работ.</p>
+    </div>
+    <div class="price-tabs">
+      <button class="price-tab active" onclick="showPrice('terapiya', this)">Терапия</button>
+      <button class="price-tab" onclick="showPrice('hirurgiya', this)">Хирургия и импланты</button>
+      <button class="price-tab" onclick="showPrice('ortoped', this)">Ортопедия</button>
+      <button class="price-tab" onclick="showPrice('ortodont', this)">Ортодонтия</button>
+      <button class="price-tab" onclick="showPrice('gigiena', this)">Гигиена и эстетика</button>
+    </div>
+    <div class="price-scroll">
+      <table class="price-table active" id="terapiya">
+        <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+        <tr><td>Консультация врача</td><td>Осмотр, составление плана лечения</td><td class="cost">0 ₽</td></tr>
+        <tr><td>Лечение кариеса</td><td>Пломба светового отверждения, 1 поверхность</td><td class="cost">от 4 500 ₽</td></tr>
+        <tr><td>Лечение пульпита</td><td>Один канал, с анестезией и пломбой</td><td class="cost">от 8 900 ₽</td></tr>
+        <tr><td>Лечение периодонтита</td><td>Распломбировка, обработка каналов, 1 зуб</td><td class="cost">от 11 500 ₽</td></tr>
+        <tr><td>Художественная реставрация</td><td>Восстановление формы зуба композитом</td><td class="cost">от 7 800 ₽</td></tr>
+        <tr><td>Анестезия</td><td>Местная, карпульная</td><td class="cost">500 ₽</td></tr>
+      </table>
+      <table class="price-table" id="hirurgiya">
+        <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+        <tr><td>Удаление зуба простое</td><td>Включая анестезию</td><td class="cost">от 2 500 ₽</td></tr>
+        <tr><td>Удаление зуба сложное</td><td>Ретинированный, дистопированный зуб</td><td class="cost">от 7 000 ₽</td></tr>
+        <tr><td>Имплантация (1 имплант)</td><td>Имплант + хирургический этап</td><td class="cost">от 32 000 ₽</td></tr>
+        <tr><td>Костная пластика</td><td>Направленная регенерация кости</td><td class="cost">от 18 000 ₽</td></tr>
+        <tr><td>Синус-лифтинг</td><td>Закрытый / открытый</td><td class="cost">от 25 000 ₽</td></tr>
+        <tr><td>Формирователь десны</td><td>Установка перед протезированием</td><td class="cost">3 500 ₽</td></tr>
+      </table>
+      <table class="price-table" id="ortoped">
+        <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+        <tr><td>Коронка металлокерамика</td><td>На зуб или имплант</td><td class="cost">от 14 500 ₽</td></tr>
+        <tr><td>Коронка диоксид циркония</td><td>Эстетичная, прочная</td><td class="cost">от 26 000 ₽</td></tr>
+        <tr><td>Винир E-max</td><td>За единицу, керамический</td><td class="cost">от 29 000 ₽</td></tr>
+        <tr><td>Съёмный протез бюгельный</td><td>Полный комплекс</td><td class="cost">от 45 000 ₽</td></tr>
+        <tr><td>Протез на имплантах All-on-4</td><td>Полная реабилитация челюсти</td><td class="cost">от 320 000 ₽</td></tr>
+      </table>
+      <table class="price-table" id="ortodont">
+        <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+        <tr><td>Консультация ортодонта</td><td>С анализом прикуса</td><td class="cost">1 500 ₽</td></tr>
+        <tr><td>Металлические брекеты</td><td>На обе челюсти, с установкой</td><td class="cost">от 85 000 ₽</td></tr>
+        <tr><td>Керамические брекеты</td><td>На обе челюсти, с установкой</td><td class="cost">от 120 000 ₽</td></tr>
+        <tr><td>Элайнеры (капы)</td><td>Полный курс коррекции</td><td class="cost">от 150 000 ₽</td></tr>
+        <tr><td>Ретейнер</td><td>Несъёмный, на одну челюсть</td><td class="cost">6 000 ₽</td></tr>
+      </table>
+      <table class="price-table" id="gigiena">
+        <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+        <tr><td>Профессиональная гигиена</td><td>Ультразвук + Air Flow, обе челюсти</td><td class="cost">6 500 ₽</td></tr>
+        <tr><td>Отбеливание ZOOM4</td><td>Клиническое, одна процедура</td><td class="cost">22 000 ₽</td></tr>
+        <tr><td>Реминерализация эмали</td><td>Фторирование после отбеливания</td><td class="cost">2 500 ₽</td></tr>
+        <tr><td>Герметизация фиссур</td><td>Детская профилактика кариеса, 1 зуб</td><td class="cost">1 800 ₽</td></tr>
+        <tr><td>Снятие зубных отложений</td><td>Ручная полировка</td><td class="cost">от 3 000 ₽</td></tr>
+      </table>
+    </div>
+    <p class="price-note">Указаны базовые цены без учёта индивидуальных особенностей лечения. Точная стоимость определяется врачом после диагностики и согласовывается с пациентом до начала лечения. Действуют рассрочка 0% и скидка 10% для пенсионеров и студентов.</p>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Команда</span></div>
+        <h2>Наши врачи</h2>
+      </div>
+      <p class="hnote">Специалисты с опытом от 8 лет и регулярным повышением квалификации.</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doc-card"><div class="doc-photo"><span class="tag">01</span><svg viewBox="0 0 120 130" fill="none"><circle cx="60" cy="42" r="26" fill="#fff" fill-opacity=".92"/><path d="M14 128c0-30 20-50 46-50s46 20 46 50" fill="#fff" fill-opacity=".92"/></svg></div><h3>Анна Соколова</h3><div class="role">Главный врач · эндодонтист</div><p>Стаж 16 лет. Специализация — сложное эндодонтическое лечение под микроскопом.</p></div>
+      <div class="doc-card"><div class="doc-photo"><span class="tag">02</span><svg viewBox="0 0 120 130" fill="none"><circle cx="60" cy="42" r="26" fill="#fff" fill-opacity=".92"/><path d="M14 128c0-30 20-50 46-50s46 20 46 50" fill="#fff" fill-opacity=".92"/></svg></div><h3>Дмитрий Орлов</h3><div class="role">Хирург-имплантолог</div><p>Стаж 12 лет. Более 3 000 установленных имплантов, сертификация Straumann.</p></div>
+      <div class="doc-card"><div class="doc-photo"><span class="tag">03</span><svg viewBox="0 0 120 130" fill="none"><circle cx="60" cy="42" r="26" fill="#fff" fill-opacity=".92"/><path d="M14 128c0-30 20-50 46-50s46 20 46 50" fill="#fff" fill-opacity=".92"/></svg></div><h3>Мария Литвинова</h3><div class="role">Ортодонт</div><p>Стаж 9 лет. Сертифицированный провайдер элайнеров, автор методик для подростков.</p></div>
+      <div class="doc-card"><div class="doc-photo"><span class="tag">04</span><svg viewBox="0 0 120 130" fill="none"><circle cx="60" cy="42" r="26" fill="#fff" fill-opacity=".92"/><path d="M14 128c0-30 20-50 46-50s46 20 46 50" fill="#fff" fill-opacity=".92"/></svg></div><h3>Игорь Назаров</h3><div class="role">Детский стоматолог</div><p>Стаж 8 лет. Работает с детьми от 1 года, специалист по лечению без страха.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--tint);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Процесс</span></div>
+        <h2>Как проходит визит</h2>
+      </div>
+      <p class="hnote">Прозрачный процесс от первого обращения до завершения лечения.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="snum">01</span><h3>Запись</h3><p>Оставляете заявку на сайте, в мессенджере или по телефону — подберём удобное время в течение дня.</p></div>
+      <div class="step"><span class="snum">02</span><h3>Диагностика</h3><p>Осмотр, при необходимости снимок или КТ. Врач объясняет ситуацию и варианты лечения.</p></div>
+      <div class="step"><span class="snum">03</span><h3>План и цена</h3><p>Фиксируем план лечения и итоговую стоимость письменно — без сюрпризов на приёме.</p></div>
+      <div class="step"><span class="snum">04</span><h3>Лечение и гарантия</h3><p>Проводим лечение и выдаём гарантийный талон на выполненные работы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow"><span class="ln"></span><span>График</span></div>
+      <h2>График работы</h2>
+      <span class="badge-open">Сейчас открыто · приём до 21:00</span>
+      <table class="hours-table">
+        <tr class="today"><td>Понедельник</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Вторник</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Среда</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Четверг</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Пятница</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Суббота</td><td>10:00 – 19:00</td></tr>
+        <tr><td>Воскресенье</td><td>10:00 – 17:00</td></tr>
+      </table>
+      <p class="price-note">Экстренный приём при острой боли принимаем без записи в порядке очереди. Для плановых процедур рекомендуем записываться заранее.</p>
+    </div>
+    <div id="location">
+      <div class="eyebrow"><span class="ln"></span><span>Расположение</span></div>
+      <h2>Как добраться</h2>
+      <div class="map-box">
+        <iframe src="https://maps.google.com/maps?q=Moscow%20city%20center&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта расположения клиники"></iframe>
+      </div>
+      <ul class="addr-list">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Адрес</b>г. Москва, ул. Тверская, д. 12, 2 этаж</div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="8" rx="2"/><path d="M5 11V8a7 7 0 0 1 14 0v3"/></svg><div><b>Метро</b>5 минут пешком от станции «Тверская»</div></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 9h20"/></svg><div><b>Парковка</b>Бесплатная парковка для пациентов на территории</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--tint);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Отзывы</span></div>
+        <h2>Что говорят пациенты</h2>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>Поставила импланты — всё прошло быстро и без боли. Врач подробно объяснил каждый шаг и смету сразу зафиксировали.</p><div class="who"><span class="av">ЕК</span><div class="who-text">Елена К.<span>Имплантация, 2 импланта</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Ребёнок панически боялся стоматологов, здесь нашли подход — лечим уже второй год без слёз и истерик.</p><div class="who"><span class="av">СП</span><div class="who-text">Сергей П.<span>Детская стоматология</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Поставил брекеты, прикус выровнялся за 16 месяцев, как и обещали на консультации. Результатом доволен.</p><div class="who"><span class="av">МВ</span><div class="who-text">Максим В.<span>Ортодонтия</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:800px;">
+    <div class="sec-head" style="border-bottom:none; margin-bottom:12px;">
+      <div class="htext">
+        <div class="eyebrow"><span class="ln"></span><span>Вопросы</span></div>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <details class="faq-item" open><summary>Больно ли лечить зубы в вашей клинике?</summary><p>Мы используем современную анестезию, подбираем препарат индивидуально, а для тревожных пациентов доступна седация. Большинство процедур проходит комфортно и без болевых ощущений.</p></details>
+    <details class="faq-item"><summary>Даёте ли вы гарантию на лечение?</summary><p>Да, на все виды лечения выдаётся гарантийный талон сроком от 1 до 5 лет в зависимости от типа работ, при условии соблюдения рекомендаций врача.</p></details>
+    <details class="faq-item"><summary>Можно ли оформить рассрочку?</summary><p>Да, доступна рассрочка 0% на срок до 12 месяцев без переплат и участия банка — оформляется прямо в клинике.</p></details>
+    <details class="faq-item"><summary>Принимаете ли вы детей?</summary><p>Да, у нас отдельный детский кабинет и врачи, специализирующиеся на лечении детей от 1 года.</p></details>
+    <details class="faq-item"><summary>Как быстро можно записаться на приём?</summary><p>Обычно запись возможна в течение одного-двух дней, а при острой боли мы принимаем пациентов в день обращения.</p></details>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow"><span class="ln" style="background:#5f8aa3;"></span><span style="color:#8fb0c6;">Запись</span></div>
+        <h2 style="margin-top:16px;">Запишитесь на приём сегодня</h2>
+        <p style="margin-top:16px;">Оставьте заявку — администратор перезвонит в течение 15 минут и подберёт удобное время к нужному специалисту.</p>
+        <p style="font-size:14px; margin-top:16px;">Также можно записаться по телефону <strong style="color:#fff;">+7 (495) 123-45-67</strong> или в WhatsApp.</p>
+      </div>
+      <form class="form-grid" onsubmit="event.preventDefault(); this.closest('.cta-band').innerHTML='<div style=\'grid-column:1/-1;text-align:left;padding:30px 0;\'><h2 style=\'color:#fff;\'>Спасибо, заявка отправлена!</h2><p style=\'margin-top:12px;color:#aac6d8;\'>Мы свяжемся с вами в течение 15 минут.</p></div>';">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон" required>
+        <select><option>Выберите услугу</option><option>Терапия / кариес</option><option>Имплантация</option><option>Ортодонтия</option><option>Протезирование</option><option>Детская стоматология</option><option>Гигиена и отбеливание</option></select>
+        <button type="submit">Записаться на приём</button>
+        <span class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="logo" style="color:#fff; font-size:19px;">DentalCare+</span>
+        <p style="margin-top:14px; font-size:14px; color:#8d99a0; max-width:32ch;">Стоматологическая клиника полного цикла в центре Москвы. Работаем с 2011 года.</p>
+      </div>
+      <div><h4>Навигация</h4><ul><li><a href="#services">Услуги</a></li><li><a href="#prices">Цены</a></li><li><a href="#doctors">Врачи</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
+      <div><h4>Контакты</h4><ul><li>+7 (495) 123-45-67</li><li>info@dentalcareplus.ru</li><li>ул. Тверская, д. 12</li></ul></div>
+      <div><h4>Режим работы</h4><ul><li>Пн–Пт: 09:00–21:00</li><li>Сб: 10:00–19:00</li><li>Вс: 10:00–17:00</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DentalCare+. Все права защищены.</span>
+      <span>Лицензия №ЛО-77-01-098765</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPrice(id, btn){
+  document.querySelectorAll('.price-table').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.price-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
