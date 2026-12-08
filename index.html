@@ -1966,7 +1966,7 @@ main > section:not(#hero) {
             <nav class="nav-links">
                 <a href="#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
                 <a href="#experience" class="nav-link" data-ru="Опыт" data-en="Experience">Опыт</a>
-                <a href="#projects" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
+                <a href="/references" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
                 <a href="#certificates" class="nav-link" data-ru="Достижения" data-en="Achievements">Достижения</a>
             </nav>
             <div class="navbar-actions">
@@ -2001,20 +2001,20 @@ main > section:not(#hero) {
             <!-- Milestones -->
             <div class="milestones">
                 <div class="milestone">
-                    <span class="milestone-year">в 10 лет</span>
-                    <p class="milestone-text" data-ru="Написал первую компьютерную игру на C#" data-en="Your first milestone here">Написал первую компьютерную игру на C#</p>
+                    <span class="milestone-year" data-ru="в 10 лет" data-en="age 10">в 10 лет</span>
+                    <p class="milestone-text" data-ru="Написал первую компьютерную игру на C#" data-en="Built my first computer game in C#">Написал первую компьютерную игру на C#</p>
                 </div>
                 <div class="milestone">
-                    <span class="milestone-year">в 13 лет</span>
-                    <p class="milestone-text" data-ru="Создал полноценную систему отзывов для городской поликлиники" data-en="Your second milestone here">Создал полноценную систему отзывов для городской поликлиники</p>
+                    <span class="milestone-year" data-ru="в 13 лет" data-en="age 13">в 13 лет</span>
+                    <p class="milestone-text" data-ru="Создал полноценную систему отзывов для городской поликлиники" data-en="Built a full feedback system for a city clinic">Создал полноценную систему отзывов для городской поликлиники</p>
                 </div>
                 <div class="milestone">
-                    <span class="milestone-year">в 15 лет</span>
-                    <p class="milestone-text" data-ru="Продал разработанный с нуля VPN за $1000" data-en="Your third milestone here">Продал разработанный с нуля VPN за $1000</p>
+                    <span class="milestone-year" data-ru="в 15 лет" data-en="age 15">в 15 лет</span>
+                    <p class="milestone-text" data-ru="Продал разработанный с нуля VPN за $1000" data-en="Sold a self-built VPN for $1,000">Продал разработанный с нуля VPN за $1000</p>
                 </div>
                 <div class="milestone">
-                    <span class="milestone-year">в ?</span>
-                    <p class="milestone-text" data-ru="???" data-en="Your fourth milestone here">???</p>
+                    <span class="milestone-year" data-ru="в ?" data-en="age ?">в ?</span>
+                    <p class="milestone-text" data-ru="???" data-en="???">???</p>
                 </div>
             </div>
         </section>
@@ -2069,201 +2069,6 @@ main > section:not(#hero) {
         </section>
 
         <hr class="divider">
-
-        <!-- Проекты -->
-        <section id="projects" class="projects-section">
-    <h2 class="section-title" data-ru="Мои Проекты" data-en="My Projects">Мои Проекты</h2>
-    
-    <!-- Переключатель вкладок -->
-    <div class="project-tabs">
-        <button class="tab-btn active" data-filter="all" data-ru="Все" data-en="All">Все</button>
-        <button class="tab-btn" data-filter="backend" data-ru="Backend" data-en="Backend">Backend</button>
-        <button class="tab-btn" data-filter="frontend" data-ru="Frontend" data-en="Frontend">Frontend</button>
-        <button class="tab-btn" data-filter="utilities" data-ru="Utilities" data-en="Utilities">Utilities</button>
-    </div>
-
-    <div class="projects-grid">
-        
-        <!-- CrackVPN (Backend) -->
-        <div class="project-card" data-category="backend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="TELEGRAM БОТЫ & ФИНТЕХ" data-en="TELEGRAM BOTS & FINTECH">TELEGRAM БОТЫ & ФИНТЕХ</span>
-                </div>
-                <h3 class="project-title">CrackVPN</h3>
-                <p class="project-description" data-ru="Красиво оформленный Telegram-бот с интегрированной системой оплаты CryptoPay и Telegram Stars, серверами со скоростью до 10 Гбит/с и полной автономностью работы." data-en="Beautifully styled Telegram bot with integrated CryptoPay and Telegram Stars payment systems, servers operating at up to 10 Gbps, and full autonomy.">
-                    Красиво оформленный Telegram-бот с интегрированной системой оплаты CryptoPay и Telegram Stars, серверами со скоростью до 10 Гбит/с и полной автономностью работы.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Telegram API</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">CryptoPay</span>
-                    <span class="tag">Render</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- ТандемСтрой — Корпоративный сайт (Frontend) -->
-        <div class="project-card" data-category="frontend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="FULLSTACK · КОММЕРЧЕСКИЙ" data-en="FULLSTACK · COMMERCIAL">FULLSTACK · КОММЕРЧЕСКИЙ</span>
-                </div>
-                <h3 class="project-title">ТандемСтрой — Корпоративный сайт</h3>
-                <p class="project-description"
-                   data-ru="Полноценный коммерческий проект для транспортной компании: лендинг с AI чат-ботом, FastAPI бэкенд, email-рассылки с батчингом, Telegram бот для управления, PostgreSQL база клиентов. Сдан заказчику."
-                   data-en="Full commercial project for a transport company: landing page with AI chatbot, FastAPI backend, batched email campaigns, Telegram management bot, PostgreSQL client database. Delivered to client.">
-                    Полноценный коммерческий проект для транспортной компании: лендинг с AI чат-ботом, FastAPI бэкенд, email-рассылки с батчингом, Telegram бот для управления, PostgreSQL база клиентов. Сдан заказчику.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Telegram Bot API</span>
-                    <span class="tag">Resend API</span>
-                    <span class="tag">OpenRouter AI</span>
-                    <span class="tag">GitHub Pages</span>
-                    <span class="tag">Amvera</span>
-                </div>
-                <div class="project-actions">
-                    <a href="https://tandemstroy-vrn.ru" target="_blank" class="resume-download-btn" data-ru="Открыть сайт" data-en="Open Site">Открыть сайт</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Nopeer.pw — P2P Messenger (Frontend) -->
-        <div class="project-card" data-category="frontend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="СЕТИ И БЕЗОПАСНОСТЬ" data-en="NETWORKING & SECURITY">СЕТИ И БЕЗОПАСНОСТЬ</span>
-                    <span class="mit-badge">MIT License</span>
-                </div>
-                <h3 class="project-title">Nopeer.pw — P2P Messenger</h3>
-                <p class="project-description" data-ru="Децентрализованная платформа для обмена сообщениями, обеспечивающая прямое P2P-взаимодействие пользователей со сквозным шифрованием (E2EE) без участия централизованных серверов." data-en="A decentralized P2P messaging platform providing direct end-to-end encrypted user interactions without central server dependency.">
-                    Децентрализованная платформа для обмена сообщениями, обеспечивающая прямое P2P-взаимодействие пользователей со сквозным шифрованием (E2EE) без участия централизованных серверов.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">WebRTC</span>
-                    <span class="tag">Web Crypto API</span>
-                    <span class="tag">P2P + E2EE</span>
-                </div>
-                <div class="project-actions">
-                    <a href="https://github.com/TheMk-ctrl/P2P-Messanger" target="_blank" class="resume-download-btn" data-ru="Посмотреть код" data-en="View Code">Посмотреть код</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Система обратной связи ВГКП №4 (Backend) -->
-        <div class="project-card" data-category="backend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="БЭКЕНД И ИНТЕГРАЦИИ" data-en="BACKEND & INTEGRATIONS">БЭКЕНД И ИНТЕГРАЦИИ</span>
-                </div>
-                <h3 class="project-title" data-ru="Система обратной связи (ВГКП №4)" data-en="Feedback System (Clinic #4)">Система обратной связи (ВГКП №4)</h3>
-                <p class="project-description" data-ru="Крупная корпоративная система обратной связи на Python в экосистеме Telegram для организации со штатом более 1500 сотрудников. Проект успешно запущен и обработал 2000+ отзывов." data-en="Large-scale Telegram feedback system in Python developed for an organization with 1,500+ employees. Successfully launched with 2,000+ reviews handled.">
-                    Крупная корпоративная система обратной связи на Python в экосистеме Telegram для организации со штатом более 1500 сотрудников. Проект успешно запущен и обработал 2000+ отзывов.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Aiogram v3.x</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">REST API</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Go Site Monitor (Utilities) -->
-        <div class="project-card" data-category="utilities">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="УТИЛИТЫ И МОНИТОРИНГ" data-en="UTILITIES & MONITORING">УТИЛИТЫ И МОНИТОРИНГ</span>
-                    <span class="mit-badge">MIT License</span>
-                </div>
-                <h3 class="project-title">Go Site Monitor</h3>
-                <p class="project-description" data-ru="Высокопроизводительный микросервис на языке Go для регулярной проверки доступности сайтов, отслеживания HTTP-статусов и времени отклика в реальном времени." data-en="High-performance Go microservice for real-time uptime monitoring, checking HTTP statuses, and tracking response times.">
-                    Высокопроизводительный микросервис на языке Go для регулярной проверки доступности сайтов, отслеживания HTTP-статусов и времени отклика в реальном времени.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Go (Golang)</span>
-                    <span class="tag">HTTP Client</span>
-                    <span class="tag">Concurrency</span>
-                </div>
-                <div class="project-actions">
-                    <a href="https://github.com/TheMk-ctrl/go-site-monitor" target="_blank" class="resume-download-btn" data-ru="Посмотреть код" data-en="View Code">Посмотреть код</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Локальный блокчейн (Backend) -->
-        <div class="project-card" data-category="backend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="БЛОКЧЕЙН" data-en="BLOCKCHAIN">БЛОКЧЕЙН</span>
-                    <span class="mit-badge">MIT License</span>
-                </div>
-                <h3 class="project-title" data-ru="Локальный блокчейн" data-en="Local Blockchain">Локальный блокчейн</h3>
-                <p class="project-description" data-ru="Локальная реализация блокчейн-цепи на Python с поддержкой майнинга, SHA-256 хеширования блоков, созданием кошельков и распределенным сетевым API на FastAPI." data-en="Local Python blockchain implementation featuring block mining, SHA-256 hashing, wallet creation, and a distributed API via FastAPI.">
-                    Локальная реализация блокчейн-цепи на Python с поддержкой майнинга, SHA-256 хеширования блоков, созданием кошельков и распределенным сетевым API на FastAPI.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">SHA-256</span>
-                    <span class="tag">Cryptography</span>
-                </div>
-                <div class="project-actions">
-                    <a href="https://github.com/TheMk-ctrl/Blockchain-POW" target="_blank" class="resume-download-btn" data-ru="Посмотреть код" data-en="View Code">Посмотреть код</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Webscan (Utilities) -->
-        <div class="project-card" data-category="frontend">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="АВТОМАТИЗАЦИЯ" data-en="AUTOMATION">АВТОМАТИЗАЦИЯ</span>
-                    <span class="mit-badge">MIT License</span>
-                </div>
-                <h3 class="project-title">Webscan</h3>
-                <p class="project-description" data-ru="Инструмент для комплексного технического аудита и анализа безопасности веб-приложений. Проверяет заголовки HTTP, наличие утечек, параметры SEO-оптимизации, задержку сети (Latency) и автоматически генерирует исполнительное резюме с помощью встроенного ИИ-агента." data-en="A tool for comprehensive technical audit and security analysis of web applications. Checks HTTP headers, leaks, SEO optimization parameters, network latency (Latency), and automatically generates an executive summary using the built-in AI agent.">
-                    Инструмент для комплексного технического аудита и анализа безопасности веб-приложений. Проверяет заголовки HTTP, наличие утечек, параметры SEO-оптимизации, задержку сети (Latency) и автоматически генерирует исполнительное резюме с помощью встроенного ИИ-агента.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">CSP</span>
-                    <span class="tag">HSTS</span> 
-                    <span class="tag">Referrer-Policy</span>
-                    <span class="tag">AI-agent</span>
-                </div>
-                <div class="project-actions">
-                    <a href="https://github.com/TheMk-ctrl/Webscan" target="_blank" class="resume-download-btn" data-ru="Посмотреть код" data-en="View Code">Посмотреть код</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Управление майнером XMRig (Utilities) -->
-        <div class="project-card" data-category="utilities">
-            <div class="project-details-left">
-                <div class="project-card-header">
-                    <span class="project-category" data-ru="МОНИТОРИНГ И УПРАВЛЕНИЕ" data-en="MONITORING & CONTROL">МОНИТОРИНГ И УПРАВЛЕНИЕ</span>
-                    <span class="graduate-badge">Дипломная работа</span>
-                </div>
-                <h3 class="project-title" data-ru="Управление майнером XMRig" data-en="XMRig Miner Manager">Управление майнером XMRig</h3>
-                <p class="project-description" data-ru="Telegram-бот для удаленного мониторинга, управления конфигурациями и получения уведомлений от майнеров XMRig в реальном времени через API." data-en="Telegram bot for remote monitoring, configuration control, and real-time alerts for XMRig miners via API.">
-                    Telegram-бот для удаленного мониторинга, управления конфигурациями и получения уведомлений от майнеров XMRig в реальном времени через API.
-                </p>
-                <div class="project-tech-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">XMRig API</span>
-                    <span class="tag">Telegram API</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
 
         <section id="certificates" class="certificates-section">
             <h2 class="section-title" data-ru="Сертификаты и образование" data-en="Certificates & Education">Сертификаты и образование</h2>
@@ -2367,14 +2172,14 @@ main > section:not(#hero) {
                     </a>
                 </div>
                 <div class="cert-featured-right">
-                    <span class="cert-featured-badge" data-ru="Призер" data-en="Certificate">Призер</span>
-                    <h3 class="cert-featured-title" data-ru="«Python: шаг за шагом»" data-en="'Python: Step by Step'">&laquo;Диплом призера Открытого конкурса&raquo;</h3>
+                    <span class="cert-featured-badge" data-ru="Призер" data-en="Runner-up">Призер</span>
+                    <h3 class="cert-featured-title" data-ru="«Диплом призера Открытого конкурса»" data-en="'Open Contest Runner-up Diploma'">&laquo;Диплом призера Открытого конкурса&raquo;</h3>
                     <p class="cert-featured-issuer" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</p>
-                    <p class="cert-featured-desc" data-ru="Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи." data-en="Yandex Lyceum self-paced course covering basic and advanced Python concepts: data handling, functions, modules, and hands-on tasks.">Self-paced курс Яндекс Лицея, охватывающий базовые и продвинутые концепции Python: работа с данными, функции, модули и практические задачи.</p>
+                    <p class="cert-featured-desc" data-ru="Диплом призера Открытого конкурса Яндекс Лицея. Награда за высокие результаты в олимпиадных задачах по программированию на Python среди участников программы." data-en="Runner-up diploma from the Yandex Lyceum Open Contest. Awarded for outstanding performance in Python programming olympiad tasks among program participants.">Диплом призера Открытого конкурса Яндекс Лицея. Награда за высокие результаты в олимпиадных задачах по программированию на Python среди участников программы.</p>
                     <div class="cert-featured-meta">
                         <div class="cert-featured-meta-item">
                             <span class="cert-meta-label" data-ru="Период" data-en="Period">Период</span>
-                            <span class="cert-meta-value" data-ru="Апрель 2025 - Июнь 2026" data-en="April 2025 - June 2026">Апр. 2026 — Июнь 2026</span>
+                            <span class="cert-meta-value" data-ru="Апр. 2026 — Июнь 2026" data-en="Apr. 2026 — Jun. 2026">Апр. 2026 — Июнь 2026</span>
                         </div>
                         <div class="cert-featured-meta-item">
                             <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
