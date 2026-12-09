@@ -717,19 +717,207 @@
 
 .nav-links {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-item {
+    position: relative;
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     color: var(--text-secondary);
     text-decoration: none;
     font-size: 14px;
     font-weight: 400;
-    transition: color 0.15s ease;
+    font-family: inherit;
+    background: none;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-link:hover {
     color: var(--text-primary);
+    background: var(--accents-1);
+}
+
+.nav-trigger {
+    position: relative;
+}
+
+.nav-caret {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.2s var(--transition-smooth);
+}
+
+.nav-item.nav-open .nav-caret,
+.nav-item:hover .nav-caret {
+    transform: rotate(180deg);
+}
+
+/* --- Выпадающие панели навигации (блюр, как у шапки) --- */
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    width: 300px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s var(--transition-smooth), transform 0.18s var(--transition-smooth), visibility 0.18s;
+    z-index: 200;
+}
+
+@media (prefers-color-scheme: light) {
+    .nav-dropdown { background: rgba(255, 255, 255, 0.92); }
+}
+@media (prefers-color-scheme: dark) {
+    .nav-dropdown { background: rgba(10, 10, 10, 0.85); }
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item.nav-open .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.nav-has-dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+}
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease;
+}
+
+.nav-dropdown-item:hover {
+    background: var(--accents-2);
+}
+
+.nav-dd-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--accents-1);
+    color: var(--text-secondary);
+}
+
+.nav-dd-icon i {
+    width: 15px;
+    height: 15px;
+}
+
+.nav-dd-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.nav-dd-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-dd-sub {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.nav-dropdown-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.nav-dropdown-footer:hover {
+    background: var(--accents-2);
+}
+
+.nav-dropdown-footer-secondary {
+    border-top: none;
+    margin-top: 0;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Кнопка-гамбургер (видна только на мобильных) */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.nav-toggle-icon-close { display: none; }
+.nav-toggle.active .nav-toggle-icon-open { display: none; }
+.nav-toggle.active .nav-toggle-icon-close { display: block; }
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.nav-backdrop.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* Кнопки действий */
@@ -776,9 +964,163 @@
 
 @media (max-width: 768px) {
     .logo span { display: none; }
-    .nav-links { display: none !important; }
-    .navbar-container { padding: 0 16px; }
+    .navbar-container { padding: 0 16px; justify-content: space-between; }
     .resume-download-btn { padding: 6px 10px; font-size: 12px; }
+    .navbar-actions { display: none !important; }
+
+    .nav-toggle {
+        display: flex !important;
+        order: 3;
+    }
+
+    .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+
+        position: fixed !important;
+        top: 76px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+
+        padding: 10px;
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.22s var(--transition-smooth), transform 0.22s var(--transition-smooth), visibility 0.22s;
+        z-index: 150;
+    }
+
+    @media (prefers-color-scheme: light) {
+        .nav-links { background: rgba(255, 255, 255, 0.92); }
+    }
+    @media (prefers-color-scheme: dark) {
+        .nav-links { background: rgba(10, 10, 10, 0.88); }
+    }
+
+    .nav-links.mobile-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-item { width: 100%; }
+
+    .nav-link, .nav-trigger {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px 12px;
+        font-size: 15px;
+    }
+
+    .nav-dropdown {
+        position: static;
+        width: auto;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 0 0 0 10px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease, padding 0.25s ease;
+    }
+
+    .nav-item.nav-open .nav-dropdown {
+        max-height: 600px;
+        padding: 4px 0 6px 10px;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item.nav-open .nav-dropdown {
+        transform: none;
+        left: auto;
+    }
+
+    .nav-dropdown-item,
+    .nav-dropdown-footer {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nav-has-dropdown::after { content: none; }
+
+    .nav-mobile-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 10px 2px 4px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .nav-mobile-lang-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--accents-1);
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        text-align: left;
+    }
+
+    .nav-mobile-lang-btn:hover {
+        background: var(--accents-2);
+    }
+
+    .nav-mobile-lang-label {
+        flex: 1;
+    }
+
+    .nav-mobile-resume-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px;
+        border-radius: 10px;
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        font-size: 15px;
+        font-weight: 600;
+        font-family: inherit;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+    }
+
+    .nav-mobile-resume-btn:hover {
+        opacity: 0.85;
+    }
+}
+
+@media (min-width: 769px) {
+    .nav-mobile-actions { display: none; }
 }
 
 @media (max-width: 375px) {
@@ -804,12 +1146,143 @@
                 </a>
                 <span data-ru="Максим Сидоров" data-en="Max Sidorov">Максим Сидоров</span>
             </div>
-            <nav class="nav-links">
-                <a href="#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
-                <a href="#experience" class="nav-link" data-ru="Опыт" data-en="Experience">Опыт</a>
-                <a href="#projects" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a>
-                <a href="#certificates" class="nav-link" data-ru="Достижения" data-en="Achievements">Достижения</a>
+            <nav class="nav-links" id="site-nav">
+                <div class="nav-item">
+                    <a href="https://maxsidorov.ru/#about" class="nav-link" data-ru="О себе" data-en="About">О себе</a>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" data-ru="Опыт" data-en="Experience" aria-expanded="false">
+                        <span data-ru="Опыт" data-en="Experience">Опыт</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="https://maxsidorov.ru/#experience" class="nav-dropdown-item" data-job-index="0">
+                            <span class="nav-dd-icon"><i data-lucide="terminal"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Backend Python Разработчик" data-en="Backend Python Developer">Backend Python Разработчик</span>
+                                <span class="nav-dd-sub" data-ru="Фриланс · сент. 2025 – н.в." data-en="Freelance · Sep 2025 – present">Фриланс · сент. 2025 – н.в.</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#experience" class="nav-dropdown-item" data-job-index="1">
+                            <span class="nav-dd-icon"><i data-lucide="server"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Backend Стажер-разработчик" data-en="Backend Developer Intern">Backend Стажер-разработчик</span>
+                                <span class="nav-dd-sub" data-ru="ВГКП №4 · июн. – авг. 2025" data-en="Voronezh Clinic №4 · Jun – Aug 2025">ВГКП №4 · июн. – авг. 2025</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#experience" class="nav-dropdown-item" data-job-index="2">
+                            <span class="nav-dd-icon"><i data-lucide="gamepad-2"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Unity-разработчик" data-en="Unity Game Developer">Unity-разработчик</span>
+                                <span class="nav-dd-sub" data-ru="Фриланс · май 2024 – дек. 2025" data-en="Freelance · May 2024 – Dec 2025">Фриланс · май 2024 – дек. 2025</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#experience" class="nav-dropdown-footer" data-ru="Весь опыт работы →" data-en="Full work history →">Весь опыт работы →</a>
+                    </div>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" aria-expanded="false">
+                        <span data-ru="Проекты" data-en="Projects">Проекты</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="bot"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Telegram-бот для майнинг-ферм" data-en="Mining-farm Telegram bot">Telegram-бот для майнинг-ферм</span>
+                                <span class="nav-dd-sub" data-ru="Python · REST API" data-en="Python · REST API">Python · REST API</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="message-circle"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Система отзывов для поликлиники" data-en="Clinic feedback system">Система отзывов для поликлиники</span>
+                                <span class="nav-dd-sub" data-ru="Python · Telegram · 2000+ отзывов" data-en="Python · Telegram · 2,000+ reviews">Python · Telegram · 2000+ отзывов</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="shield"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Собственный VPN-сервис" data-en="Self-built VPN service">Собственный VPN-сервис</span>
+                                <span class="nav-dd-sub" data-ru="Продан за $1000" data-en="Sold for $1,000">Продан за $1000</span>
+                            </span>
+                        </a>
+                        <a href="/references" class="nav-dropdown-item">
+                            <span class="nav-dd-icon"><i data-lucide="swords"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Tower Defence на Unity" data-en="Tower Defence in Unity">Tower Defence на Unity</span>
+                                <span class="nav-dd-sub" data-ru="Инди-игра · команда 10 чел." data-en="Indie game · team of 10">Инди-игра · команда 10 чел.</span>
+                            </span>
+                        </a>
+                        <a href="/projects" class="nav-dropdown-footer" data-ru="Все проекты →" data-en="All projects →">Все проекты →</a>
+                        <a href="https://github.com/themk-ctrl" target="_blank" rel="noopener" class="nav-dropdown-footer nav-dropdown-footer-secondary" style="justify-content:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            <span data-ru="Открыть GitHub" data-en="Open GitHub">Открыть GitHub</span>
+                        </a>
+                        <a href="references/index.html" class="nav-dropdown-footer nav-dropdown-footer-secondary" style="justify-content:center;">
+                            <i data-lucide="briefcase" style="width:13px;height:13px;"></i>
+                            <span data-ru="Работы для клиентов" data-en="Client Work">Работы для клиентов</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-item nav-has-dropdown">
+                    <button type="button" class="nav-link nav-trigger" aria-expanded="false">
+                        <span data-ru="Достижения" data-en="Achievements">Достижения</span>
+                        <i data-lucide="chevron-down" class="nav-caret"></i>
+                    </button>
+                    <div class="nav-dropdown">
+                        <a href="https://maxsidorov.ru/#certificates" class="nav-dropdown-item" data-cert-filter-target="python">
+                            <span class="nav-dd-icon"><i data-lucide="code-2"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Сертификаты Python" data-en="Python Certificates">Сертификаты Python</span>
+                                <span class="nav-dd-sub" data-ru="Яндекс Лицей" data-en="Yandex Lyceum">Яндекс Лицей</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#certificates" class="nav-dropdown-item" data-cert-filter-target="frontend">
+                            <span class="nav-dd-icon"><i data-lucide="layout-panel-left"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Frontend-сертификаты" data-en="Frontend Certificates">Frontend-сертификаты</span>
+                                <span class="nav-dd-sub" data-ru="HTML/CSS · JavaScript" data-en="HTML/CSS · JavaScript">HTML/CSS · JavaScript</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#certificates" class="nav-dropdown-item" data-cert-filter-target="award">
+                            <span class="nav-dd-icon"><i data-lucide="award"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Дипломы и награды" data-en="Diplomas & Awards">Дипломы и награды</span>
+                                <span class="nav-dd-sub" data-ru="Fullstack-разработчик, призер" data-en="Fullstack Developer, runner-up">Fullstack-разработчик, призер</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#certificates" class="nav-dropdown-item" data-cert-filter-target="language">
+                            <span class="nav-dd-icon"><i data-lucide="languages"></i></span>
+                            <span class="nav-dd-text">
+                                <span class="nav-dd-title" data-ru="Английский B1+" data-en="English B1+">Английский B1+</span>
+                                <span class="nav-dd-sub" data-ru="Языковая школа «Мариоль»" data-en="Mariol Language School">Языковая школа «Мариоль»</span>
+                            </span>
+                        </a>
+                        <a href="https://maxsidorov.ru/#certificates" class="nav-dropdown-footer" data-cert-filter-target="all" data-ru="Все сертификаты →" data-en="All certificates →">Все сертификаты →</a>
+                    </div>
+                </div>
+
+                <!-- Мобильная секция: язык и резюме (видна только в мобильном меню) -->
+                <div class="nav-mobile-actions">
+                    <button id="lang-toggle-mobile" class="nav-mobile-lang-btn">
+                        <i data-lucide="languages" style="width:15px;height:15px;"></i>
+                        <span class="nav-mobile-lang-label">EN</span>
+                    </button>
+                    <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="nav-mobile-resume-btn">
+                        <i data-lucide="download" style="width:15px;height:15px;"></i>
+                        <span data-ru="Скачать резюме PDF" data-en="Download CV PDF">Скачать резюме PDF</span>
+                    </a>
+                </div>
             </nav>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+                <i data-lucide="menu" class="nav-toggle-icon-open"></i>
+                <i data-lucide="x" class="nav-toggle-icon-close"></i>
+            </button>
+            <!-- Кнопки в шапке (десктоп) -->
             <div class="navbar-actions">
                 <button id="lang-toggle" class="lang-btn">EN</button>
                 <a href="MaxSidorov.pdf" download="Max_Sidorov_CV.pdf" class="resume-download-btn" data-ru="Резюме PDF" data-en="CV PDF">
@@ -818,6 +1291,7 @@
             </div>
         </div>
     </header>
+    <div class="nav-backdrop" id="nav-backdrop"></div>
 
 <!-- ══ MAIN ══ -->
 <main class="container">
@@ -1203,17 +1677,38 @@
         <div class="pricing-layout" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:20px;align-items:start;">
             <div style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;">
                 <div style="padding:20px 22px;border-bottom:1px solid var(--border-color);background:var(--accents-1);">
-                    <div style="font-size:17px;font-weight:700;" data-ru="Разработка лендинга — по этапам" data-en="Landing page — itemized estimate">Разработка лендинга — по этапам</div>
-                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-ru="Индивидуальный сайт до 7 основных блоков" data-en="Custom website with up to 7 main sections">Индивидуальный сайт до 7 основных блоков</div>
+                    <div style="font-size:17px;font-weight:700;" data-ru="Разработка сайта — по этапам" data-en="Website development — itemized estimate">Разработка сайта — по этапам</div>
+                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-ru="Выберите масштаб проекта и нужные опции — сумма пересчитается" data-en="Pick a project scale and the options you need — the total updates automatically">Выберите масштаб проекта и нужные опции — сумма пересчитается</div>
                 </div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="6000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong>6 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="12000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong>12 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="22000"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong>22 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong>8 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong>8 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong>4 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong>4 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="5000"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong>5 000 ₽</strong></div>
+
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border-color);">
+                    <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Масштаб проекта" data-en="Project scale">Масштаб проекта</div>
+                    <div id="pricing-scale" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="0.45" data-ru-label="Мини-лендинг (1–3 блока)" data-en-label="Mini landing (1–3 sections)"><span data-ru="Мини-лендинг" data-en="Mini landing">Мини-лендинг</span><small data-ru="1–3 блока" data-en="1–3 sections">1–3 блока</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1" checked data-ru-label="Лендинг (до 7 блоков)" data-en-label="Landing page (up to 7 sections)"><span data-ru="Лендинг" data-en="Landing page">Лендинг</span><small data-ru="до 7 блоков" data-en="up to 7 sections">до 7 блоков</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1.9" data-ru-label="Многостраничный сайт (3–5 страниц)" data-en-label="Multi-page website (3–5 pages)"><span data-ru="Мультистраничник" data-en="Multi-page site">Мультистраничник</span><small data-ru="3–5 страниц" data-en="3–5 pages">3–5 страниц</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="3.2" data-ru-label="Крупный сайт / каталог (6+ страниц)" data-en-label="Large site / catalog (6+ pages)"><span data-ru="Крупный проект" data-en="Large project">Крупный проект</span><small data-ru="6+ страниц, каталог" data-en="6+ pages, catalog">6+ страниц, каталог</small></label>
+                    </div>
+                </div>
+
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="6000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong class="pricing-row-value" data-base="6000">6 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="12000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong class="pricing-row-value" data-base="12000">12 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="22000"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong class="pricing-row-value" data-base="22000">22 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="8000"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong class="pricing-row-value" data-base="8000">8 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong class="pricing-row-value" data-base="8000">8 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong class="pricing-row-value" data-base="4000">4 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong class="pricing-row-value" data-base="4000">4 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="5000"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong class="pricing-row-value" data-base="5000">5 000 ₽</strong></div>
+
+                <div style="padding:16px 22px 4px;border-top:1px solid var(--border-color);font-size:13px;font-weight:700;" data-ru="Дополнительные опции" data-en="Extra options">Дополнительные опции</div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="25000"><span data-ru="Админ-панель для самостоятельного редактирования" data-en="Self-service admin panel / CMS">Админ-панель для самостоятельного редактирования</span></label><strong class="pricing-row-value" data-base="25000">25 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="15000"><span data-ru="Премиум-анимации и микровзаимодействия" data-en="Premium animations and micro-interactions">Премиум-анимации и микровзаимодействия</span></label><strong class="pricing-row-value" data-base="15000">15 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="12000"><span data-ru="Мультиязычность (вторая языковая версия)" data-en="Multi-language support (second language)">Мультиязычность (вторая языковая версия)</span></label><strong class="pricing-row-value" data-base="12000">12 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="18000"><span data-ru="Интеграция с CRM / Telegram-ботом" data-en="CRM / Telegram bot integration">Интеграция с CRM / Telegram-ботом</span></label><strong class="pricing-row-value" data-base="18000">18 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="10000"><span data-ru="Наполнение и подготовка текстов" data-en="Copywriting and content entry">Наполнение и подготовка текстов</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="14000"><span data-ru="Приём и обработка заявок (CRM/почта/мессенджер)" data-en="Lead intake and processing (CRM/email/messenger)">Приём и обработка заявок (CRM/почта/мессенджер)</span></label><strong class="pricing-row-value" data-base="14000">14 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="20000"><span data-ru="Автоматические рекламные рассылки клиентам" data-en="Automated marketing broadcasts to clients">Автоматические рекламные рассылки клиентам</span></label><strong class="pricing-row-value" data-base="20000">20 000 ₽</strong></div>
+
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);">
                     <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
                     <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">69 000 ₽</span></strong>
@@ -1221,12 +1716,11 @@
             </div>
 
             <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
-                <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ПОД КЛЮЧ" data-en="ALL-IN">ПОД КЛЮЧ</div>
+                <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ВАШ БЮДЖЕТ" data-en="YOUR BUDGET">ВАШ БЮДЖЕТ</div>
                 <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;"><span class="pricing-total-value">69 000 ₽</span></div>
-                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Готовый адаптивный сайт с формами заявок, базовой SEO-настройкой, аналитикой и публикацией." data-en="A ready-to-launch responsive website with lead forms, basic SEO, analytics and deployment.">Готовый адаптивный сайт с формами заявок, базовой SEO-настройкой, аналитикой и публикацией.</p>
-                <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Дополнительно по запросу" data-en="Optional add-ons">Дополнительно по запросу</div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями." data-en="Pricing flexes with the task — from a compact mini-landing to a large multi-page site with integrations.">Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями.</p>
+                <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Также по запросу" data-en="Also available on request">Также по запросу</div>
                 <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong>от 8 000 ₽</strong></div>
-                <div class="pricing-extra"><span data-ru="Наполнение и подготовка текстов" data-en="Copywriting and content entry">Наполнение и подготовка текстов</span><strong>по оценке</strong></div>
                 <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong>по оценке</strong></div>
                 <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong>по оценке</strong></div>
                 <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary" style="display:flex;justify-content:center;margin-top:20px;" data-ru="Рассчитать мой проект" data-en="Get a project estimate">Рассчитать мой проект</a>
@@ -1251,6 +1745,12 @@
         .pricing-check:checked::before{transform:rotate(-45deg) scale(1)}
         .pricing-check:focus-visible{outline:3px solid var(--text-secondary);outline-offset:3px}
         .pricing-option:has(.pricing-check:checked)>span{color:var(--text-primary)}
+        .pricing-scale-option{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--border-color);border-radius:10px;cursor:pointer;transition:border-color .16s ease,background .16s ease;position:relative;}
+        .pricing-scale-option input{position:absolute;opacity:0;width:0;height:0;}
+        .pricing-scale-option span{font-size:13px;font-weight:700;color:var(--text-primary);}
+        .pricing-scale-option small{font-size:11.5px;color:var(--text-secondary);}
+        .pricing-scale-option:has(input:checked){border-color:var(--text-primary);background:var(--accents-1);}
+        .pricing-row-value{transition:opacity .15s ease;}
         .pricing-total-value{display:inline-block;min-width:105px;text-align:right;font-variant-numeric:tabular-nums;filter:blur(0);opacity:1;transform:translateY(0);transition:filter .28s ease,opacity .28s ease,transform .28s ease}
         .pricing-total.is-loading .pricing-total-value,.pricing-side-total.is-loading .pricing-total-value{font-size:0!important;color:transparent;border-radius:6px;background:linear-gradient(90deg,var(--accents-2) 25%,var(--accents-1) 37%,var(--accents-2) 63%);background-size:400% 100%;height:1.15em;min-width:105px;vertical-align:middle;filter:blur(5px);opacity:.35;transform:translateY(2px);animation:pricingShimmer 1.15s ease infinite}
         @keyframes pricingShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
@@ -1389,7 +1889,7 @@
 
 <!-- ══ SCRIPTS ══ -->
 <script>
-    (() => { const root=document.querySelector('.pricing-section'); if(!root)return; const c=[...root.querySelectorAll('.pricing-check')], t=[...root.querySelectorAll('.pricing-total,.pricing-side-total')], f=new Intl.NumberFormat('ru-RU'); let timer; function calc(){const n=c.reduce((a,x)=>a+(x.checked?+x.dataset.price:0),0);t.forEach(e=>e.classList.add('is-loading'));clearTimeout(timer);timer=setTimeout(()=>t.forEach(e=>{e.querySelector('.pricing-total-value').textContent=f.format(n)+' ₽';e.classList.remove('is-loading')}),520)} c.forEach(x=>x.addEventListener('change',calc));})();
+    (() => { const root=document.querySelector('.pricing-section'); if(!root)return; const c=[...root.querySelectorAll('.pricing-check')], s=[...root.querySelectorAll('input[name="pricing-scale"]')], t=[...root.querySelectorAll('.pricing-total,.pricing-side-total')], f=new Intl.NumberFormat('ru-RU'); let timer; function scale(){return +((s.find(x=>x.checked)||{}).value||1)} function calc(){const mult=scale(); c.forEach(x=>{const row=x.closest('.pricing-row'); if(!row)return; const val=row.querySelector('.pricing-row-value'); if(!val)return; const base=+val.dataset.base; const price=x.classList.contains('pricing-scalable')?Math.round(base*mult/500)*500:base; x.dataset.price=price; val.textContent=f.format(price)+' ₽';}); const n=c.reduce((a,x)=>a+(x.checked?+x.dataset.price:0),0); t.forEach(e=>e.classList.add('is-loading')); clearTimeout(timer); timer=setTimeout(()=>t.forEach(e=>{e.querySelector('.pricing-total-value').textContent=f.format(n)+' ₽';e.classList.remove('is-loading')}),420)} c.forEach(x=>x.addEventListener('change',calc)); s.forEach(x=>x.addEventListener('change',calc)); calc(); })();
     </script>
     <script>
 // ── DATA ──────────────────────────────────────────────────────────────────
@@ -1601,6 +2101,155 @@ window.addEventListener('load', () => {
     if (typeof lucide !== 'undefined') lucide.createIcons();
 });
 </script>
+
+    <script>
+        // --- Навигация: выпадающие меню + мобильная панель ---
+        (function() {
+            var nav = document.getElementById('site-nav');
+            var toggle = document.getElementById('nav-toggle');
+            var backdrop = document.getElementById('nav-backdrop');
+            if (!nav || !toggle) return;
+
+            var navLinks = nav;
+            var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-has-dropdown'));
+
+            function isMobile() {
+                return window.matchMedia('(max-width: 768px)').matches;
+            }
+
+            function closeAllDropdowns() {
+                dropdownItems.forEach(function(item) {
+                    item.classList.remove('nav-open');
+                    var trigger = item.querySelector('.nav-trigger');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            function closeMobileMenu() {
+                navLinks.classList.remove('mobile-open');
+                toggle.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+                if (backdrop) backdrop.classList.remove('active');
+                document.body.style.overflow = '';
+                closeAllDropdowns();
+            }
+
+            function openMobileMenu() {
+                navLinks.classList.add('mobile-open');
+                toggle.classList.add('active');
+                toggle.setAttribute('aria-expanded', 'true');
+                if (backdrop) backdrop.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            toggle.addEventListener('click', function() {
+                if (nav.classList.contains('mobile-open')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+
+            if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+
+            dropdownItems.forEach(function(item) {
+                var trigger = item.querySelector('.nav-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var willOpen = !item.classList.contains('nav-open');
+                    if (isMobile()) {
+                        dropdownItems.forEach(function(other) {
+                            if (other !== item) other.classList.remove('nav-open');
+                        });
+                    } else {
+                        closeAllDropdowns();
+                    }
+                    item.classList.toggle('nav-open', willOpen);
+                    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!nav.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+                    closeAllDropdowns();
+                    if (isMobile()) closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllDropdowns();
+                    closeMobileMenu();
+                }
+            });
+
+            window.addEventListener('resize', function() {
+                if (!isMobile()) closeMobileMenu();
+            });
+
+            nav.querySelectorAll('[data-job-index]').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeMobileMenu();
+                    var idx = parseInt(link.getAttribute('data-job-index'), 10);
+                    var items = document.querySelectorAll('#experience .timeline-item');
+                    var target = items[idx];
+                    if (!target) return;
+                    setTimeout(function() {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        target.classList.add('nav-flash');
+                        setTimeout(function() { target.classList.remove('nav-flash'); }, 1500);
+                    }, isMobile() ? 250 : 0);
+                });
+            });
+
+            nav.querySelectorAll('[data-cert-filter-target]').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    closeMobileMenu();
+                    var filter = link.getAttribute('data-cert-filter-target');
+                    var btn = document.querySelector('.cert-filter-btn[data-cert-filter="' + filter + '"]');
+                    if (btn) btn.click();
+                });
+            });
+
+            nav.querySelectorAll('.nav-dropdown-item, .nav-dropdown-footer, .nav-item > .nav-link:not(.nav-trigger)').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (!link.hasAttribute('data-job-index') && !link.hasAttribute('data-cert-filter-target')) {
+                        closeMobileMenu();
+                    }
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        // --- Мобильный переключатель языка (синхронизируется с основным) ---
+        (function() {
+            var mobileLangBtn = document.getElementById('lang-toggle-mobile');
+            var desktopLangBtn = document.getElementById('lang-toggle');
+            if (!mobileLangBtn) return;
+
+            function syncMobileLabel() {
+                var label = mobileLangBtn.querySelector('.nav-mobile-lang-label');
+                if (label && desktopLangBtn) {
+                    label.textContent = desktopLangBtn.textContent.trim();
+                }
+            }
+            syncMobileLabel();
+
+            mobileLangBtn.addEventListener('click', function() {
+                if (desktopLangBtn) {
+                    desktopLangBtn.click();
+                    syncMobileLabel();
+                }
+            });
+
+            if (desktopLangBtn) {
+                var observer = new MutationObserver(syncMobileLabel);
+                observer.observe(desktopLangBtn, { childList: true, subtree: true, characterData: true });
+            }
+        })();
+    </script>
 
 </body>
 </html>
