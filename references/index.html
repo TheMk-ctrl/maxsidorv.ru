@@ -125,12 +125,17 @@
 
         .page-hero { margin-bottom: 64px; }
         .page-hero-label {
-            font-size: 12px; font-weight: 600;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            padding: 4px 12px; border-radius: 20px;
-            display: inline-block; margin-bottom: 20px;
+            font-size: 13px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em;
+            color: var(--text-primary);
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 20px;
+        }
+        .page-hero-label::before {
+            content: ""; display: inline-block;
+            width: 18px; height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
         }
         .page-hero h1 {
             font-size: 56px; font-weight: 800;
@@ -1299,10 +1304,10 @@
     <!-- ══ TEMPLATES SECTION ══ -->
     <div class="page-hero" style="margin-bottom:40px;">
         <h2 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:16px;" data-ru="Создание сайтов под ключ" data-en="Turnkey Website Development">Создание сайтов под ключ</h2>
-        <div class="page-hero-label" data-ru="ПРИМЕРЫ РАБОТ" data-en="EXAMPLES">ПРИМЕРЫ РАБОТ</div>
-        <p style="font-size:16px;color:var(--text-secondary);line-height:1.65;max-width:600px;margin-top:12px;" data-ru="Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес." data-en="I build websites full-cycle — from prototype and design to launch and domain setup. Below is a real project delivered to a client, plus live demo sites across different niches and styles — open and see them live. Like the approach? We'll tailor it for your business.">
+        <p style="font-size:16px;color:var(--text-secondary);line-height:1.65;max-width:600px;" data-ru="Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес." data-en="I build websites full-cycle — from prototype and design to launch and domain setup. Below is a real project delivered to a client, plus live demo sites across different niches and styles — open and see them live. Like the approach? We'll tailor it for your business.">
             Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес.
         </p>
+        <div class="page-hero-label" style="margin-top:16px;" data-ru="ПРИМЕРЫ РАБОТ" data-en="EXAMPLES">ПРИМЕРЫ РАБОТ</div>
     </div>
 
     <div class="references-grid" id="templates-grid">
@@ -1327,6 +1332,10 @@
                 <div class="ref-card-title">ТандемСтрой</div>
                 <div class="ref-card-client" data-ru="Грузоперевозки, Воронеж" data-en="Freight company, Voronezh">Грузоперевозки, Воронеж</div>
                 <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="ref-card-tags">
+                        <span class="ref-tag">HTML/CSS</span>
+                        <span class="ref-tag">JS</span>
+                    </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                         <span class="ref-card-price">₽120 000</span>
                         <a href="https://tandemstroy-vrn.ru" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
@@ -1570,14 +1579,14 @@
                     </div>
                 </div>
 
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="6000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong class="pricing-row-value" data-base="6000">6 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="12000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong class="pricing-row-value" data-base="12000">12 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="22000"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong class="pricing-row-value" data-base="22000">22 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="8000"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong class="pricing-row-value" data-base="8000">8 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="8000"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong class="pricing-row-value" data-base="8000">8 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong class="pricing-row-value" data-base="4000">4 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="4000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong class="pricing-row-value" data-base="4000">4 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="5000"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong class="pricing-row-value" data-base="5000">5 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="3000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong class="pricing-row-value" data-base="3000">3 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="10000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="25500"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong class="pricing-row-value" data-base="25500">25 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="8500"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong class="pricing-row-value" data-base="8500">8 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2500"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong class="pricing-row-value" data-base="2500">2 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong class="pricing-row-value" data-base="2000">2 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
 
                 <div style="padding:16px 22px 4px;border-top:1px solid var(--border-color);font-size:13px;font-weight:700;" data-ru="Дополнительные опции" data-en="Extra options">Дополнительные опции</div>
                 <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="25000"><span data-ru="Админ-панель для самостоятельного редактирования" data-en="Self-service admin panel / CMS">Админ-панель для самостоятельного редактирования</span></label><strong class="pricing-row-value" data-base="25000">25 000 ₽</strong></div>
@@ -1590,13 +1599,13 @@
 
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);">
                     <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
-                    <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">69 000 ₽</span></strong>
+                    <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">54 500 ₽</span></strong>
                 </div>
             </div>
 
             <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
                 <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ВАШ БЮДЖЕТ" data-en="YOUR BUDGET">ВАШ БЮДЖЕТ</div>
-                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;"><span class="pricing-total-value">69 000 ₽</span></div>
+                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;"><span class="pricing-total-value">54 500 ₽</span></div>
                 <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями." data-en="Pricing flexes with the task — from a compact mini-landing to a large multi-page site with integrations.">Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями.</p>
                 <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Также по запросу" data-en="Also available on request">Также по запросу</div>
                 <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong>от 8 000 ₽</strong></div>
