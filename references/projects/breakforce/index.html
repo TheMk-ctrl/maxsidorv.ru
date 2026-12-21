@@ -237,6 +237,51 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:38px 6
   .gal{grid-template-columns:1fr;grid-template-rows:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* FIXES */
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:20px;cursor:pointer;flex-shrink:0}
+#about>*,#trial>*{min-width:0}
+h1,h2{overflow-wrap:break-word}
+.ff input,.ff select{width:100%;min-width:0}
+.ff select{padding-right:40px;background:#232323 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white'/%3E%3C/svg%3E") no-repeat right 14px center}
+.form-status{font-size:14px;color:#fff;text-align:center}
+@media(max-width:1100px){
+  .burger{display:block}
+  .nav-ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--black);padding:8px 24px 20px;border-bottom:1px solid var(--border);max-height:calc(100dvh - 72px);overflow-y:auto}
+  .nav-ul.open{display:flex}
+  .nav-ul a{display:block;padding:13px 0;font-size:16px}
+  .nav-ul .nav-btn{text-align:center;margin-top:8px}
+}
+@media(max-width:768px){
+  #hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
+  .hero-inner{padding-top:110px;padding-bottom:0}
+  .hero-stats{padding:0 24px 40px;margin-top:32px;gap:20px 32px}
+  .hero-btns{flex-direction:column}
+  .hero-btns a{text-align:center}
+  .sec,#about,#directions,#schedule,#trainers,#pricing,#reviews,#faq,#trial{padding-top:64px;padding-bottom:64px}
+  #contacts{padding-top:64px}
+  .ab-img-wrap img{height:420px}
+  .ab-badge{right:12px;bottom:12px;padding:16px 20px}
+  .tabs .tab{flex:1 1 auto;min-height:44px;padding:10px 12px}
+  table{min-width:0}
+  table,tbody{display:block}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--border)}
+  tbody td{padding:0;border:0}
+  tbody td:nth-child(1){grid-column:1}
+  tbody td:nth-child(2){grid-column:1}
+  tbody td:nth-child(3){grid-column:1 / -1}
+  tbody td:nth-child(4){grid-column:1}
+  tbody td:nth-child(5){grid-column:2;grid-row:1;justify-self:end}
+  tbody td:nth-child(6){grid-column:2;grid-row:4;justify-self:end}
+  tbody td:nth-child(6)::before{content:'Мест: '}
+  .tc-card img{height:440px}
+  .gal{grid-auto-rows:240px}
+  .ff input,.ff select{font-size:16px}
+  .sc{padding-bottom:calc(17px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -244,7 +289,8 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:38px 6
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">BREAK<b>FORCE</b></a>
-  <ul class="nav-ul">
+  <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="navUl">☰</button>
+  <ul class="nav-ul" id="navUl">
     <li><a href="#about">О школе</a></li>
     <li><a href="#directions">Направления</a></li>
     <li><a href="#schedule">Расписание</a></li>
@@ -661,6 +707,7 @@ footer{background:var(--black);border-top:1px solid var(--border);padding:38px 6
     </div>
     <div class="ff"><label>Комментарий (необязательно)</label><textarea rows="3" placeholder="Расскажи немного о себе или задай вопрос"></textarea></div>
     <button class="form-btn" id="fbtn" onclick="send()">Отправить заявку</button>
+      <p class="form-status" id="fstatus" role="status"></p>
     <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных в соответствии с Политикой конфиденциальности</p>
   </div>
 </section>
@@ -772,10 +819,21 @@ render('mon');
 function go(){document.getElementById('trial').scrollIntoView({behavior:'smooth'});}
 
 function send(){
-  const b=document.getElementById('fbtn');
-  b.textContent='Заявка отправлена ✓';
-  b.style.background='#1a7a1a';b.disabled=true;
+  const st=document.getElementById('fstatus');
+  st.textContent='Онлайн-запись пока не работает. Свяжись с нами по телефону или в мессенджере.';
 }
+
+/* мобильное меню */
+const burger=document.querySelector('.burger');
+const menu=document.getElementById('navUl');
+function setMenu(open){
+  menu.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.textContent=open?'✕':'☰';
+}
+burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 
 /* active nav */
 const ss=document.querySelectorAll('section[id]');

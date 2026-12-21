@@ -5,6 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Max Sidorov | Portfolio</title>
 
+    <script>
+        // ── Адаптация цен под рынок США для английской версии сайта ─────────
+        // Курс ориентирован на ЦБ РФ (середина декабря 2026) — поправь вручную при необходимости.
+        window.__priceLang = 'ru';
+        window.PRICE_RATES = { usd: 83.4, eur: 90.3 };
+
+        // Наценка отражает разницу в уровне цен на фриланс-разработку в США, а не просто курс валют:
+        // — простые одностраничные сайты-визитки: +10–20% (берём середину — 15%)
+        // — функциональные сайты/боты уровня малого бизнеса: +200% (в 3 раза)
+        window.US_MARKUP = { visitka: 0.15, business: 2.0 };
+
+        function niceRoundUsd(v) {
+            if (v < 100) return Math.round(v);
+            if (v < 1000) return Math.round(v / 5) * 5;
+            return Math.round(v / 10) * 10;
+        }
+        // "Рыночная" рублёвая база — исходная цена с применённой наценкой.
+        // Именно от неё считаются и доллары (по курсу), и рубли/евро в мелкой подписи — так все три числа согласованы.
+        window.marketRub = function(rub, markup) { return rub * (1 + (markup || 0)); };
+        window.fmtRub = function(n) { return new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽'; };
+        window.fmtEur = function(n) { return '€' + new Intl.NumberFormat('ru-RU').format(Math.round(n / window.PRICE_RATES.eur)); };
+        window.fmtUsdRaw = function(marketRubValue) {
+            return '$' + new Intl.NumberFormat('en-US').format(niceRoundUsd(marketRubValue / window.PRICE_RATES.usd));
+        };
+        // tier: 'visitka' | 'business' (по умолчанию — 'visitka')
+        window.fmtUsd = function(rub, tier) {
+            return window.fmtUsdRaw(window.marketRub(rub, window.US_MARKUP[tier || 'visitka']));
+        };
+
+        // Преобразует статичные элементы с ценами (.price-convert[data-rub][data-tier]):
+        // RU — исходная цена в рублях; EN — доллары по рынку США сверху, рубли и евро (тоже рыночные) мельче снизу.
+        window.applyPriceConversion = function(lang) {
+            document.querySelectorAll('.price-convert[data-rub]').forEach(function(el) {
+                var rub = +el.dataset.rub;
+                if (!rub) return;
+                var tier = el.dataset.tier || 'visitka';
+                var approx = el.dataset.approx === '1';
+                var main = el.querySelector('.price-main');
+                var sec = el.querySelector('.price-secondary');
+                if (!main) {
+                    var text = el.textContent;
+                    el.textContent = '';
+                    main = document.createElement('span');
+                    main.className = 'price-main';
+                    el.dataset.ruOrig = text;
+                    el.appendChild(main);
+                    sec = document.createElement('span');
+                    sec.className = 'price-secondary';
+                    el.appendChild(sec);
+                }
+                if (lang === 'en') {
+                    var mkt = window.marketRub(rub, window.US_MARKUP[tier]);
+                    main.textContent = (approx ? 'from ' : '') + window.fmtUsdRaw(mkt);
+                    sec.textContent = window.fmtRub(mkt) + ' · ' + window.fmtEur(mkt);
+                    sec.style.display = '';
+                } else {
+                    main.textContent = el.dataset.ruOrig;
+                    sec.style.display = 'none';
+                }
+            });
+        };
+    </script>
+
     <script src="https://unpkg.com/lucide@latest" defer></script>
 
     <meta name="description" content="Max Sidorov portfolio — websites and applications delivered to clients.">
@@ -296,6 +359,17 @@
             font-size: 15px; font-weight: 700;
             letter-spacing: -0.02em; color: var(--text-primary);
         }
+        /* Доллары — основная цена при EN, рубли/евро — мелкая подпись снизу */
+        .price-main { display: inline; }
+        .price-secondary {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .pricing-total-secondary { text-align: right; }
         .ref-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
         .ref-tag {
             font-size: 11px; font-weight: 500;
@@ -1337,7 +1411,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price">₽120 000</span>
+                        <span class="ref-card-price price-convert" data-rub="120000" data-tier="visitka">₽120 000</span>
                         <a href="https://tandemstroy-vrn.ru" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1359,7 +1433,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
+                        <span class="ref-card-price price-convert" data-rub="50000" data-approx="1" data-tier="visitka" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
                         <a href="projects/breakforce/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1381,7 +1455,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽60 000" data-en="from ₽60 000">от ₽60 000</span>
+                        <span class="ref-card-price price-convert" data-rub="60000" data-approx="1" data-tier="visitka" data-ru="от ₽60 000" data-en="from ₽60 000">от ₽60 000</span>
                         <a href="projects/skyline/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1403,7 +1477,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
+                        <span class="ref-card-price price-convert" data-rub="50000" data-approx="1" data-tier="visitka" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
                         <a href="projects/stroydom/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1425,7 +1499,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <span class="ref-card-price price-convert" data-rub="30000" data-approx="1" data-tier="visitka" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
                         <a href="projects/ecole-italiana/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1447,7 +1521,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
+                        <span class="ref-card-price price-convert" data-rub="50000" data-approx="1" data-tier="visitka" data-ru="от ₽50 000" data-en="from ₽50 000">от ₽50 000</span>
                         <a href="projects/dentalcare/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1469,7 +1543,7 @@
                         <span class="ref-tag">JS</span>
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                        <span class="ref-card-price price-convert" data-rub="30000" data-approx="1" data-tier="visitka" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
                         <a href="projects/roastery/index.html" target="_blank" class="modal-btn-primary" style="font-size:13px;padding:8px 16px;border-radius:20px;white-space:nowrap;" data-ru="↗ Открыть демо" data-en="↗ Open demo">↗ Открыть демо</a>
                     </div>
                 </div>
@@ -1504,7 +1578,7 @@
                 <div class="ref-card-title" data-ru="Строительство / Ремонт" data-en="Construction / Renovation">Строительство / Ремонт</div>
                 <div class="ref-card-client" data-ru="Ремонт квартир, отделка, дома под ключ" data-en="Apartment renovation, turnkey homes">Ремонт квартир, отделка, дома под ключ</div>
                 <div class="ref-card-footer">
-                    <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                    <span class="ref-card-price price-convert" data-rub="30000" data-approx="1" data-tier="visitka" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
                     <div class="ref-card-tags">
                         <span class="ref-tag">HTML/CSS</span>
                         <span class="ref-tag">JS</span>
@@ -1542,7 +1616,7 @@
                 <div class="ref-card-title" data-ru="Мероприятия / Ивент" data-en="Events / Event Agency">Мероприятия / Ивент</div>
                 <div class="ref-card-client" data-ru="Свадьбы, корпоративы, дни рождения" data-en="Weddings, corporate events, parties">Свадьбы, корпоративы, дни рождения</div>
                 <div class="ref-card-footer">
-                    <span class="ref-card-price" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
+                    <span class="ref-card-price price-convert" data-rub="30000" data-approx="1" data-tier="visitka" data-ru="от ₽30 000" data-en="from ₽30 000">от ₽30 000</span>
                     <div class="ref-card-tags">
                         <span class="ref-tag">HTML/CSS</span>
                         <span class="ref-tag">JS</span>
@@ -1597,20 +1671,24 @@
                 <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="14000"><span data-ru="Приём и обработка заявок (CRM/почта/мессенджер)" data-en="Lead intake and processing (CRM/email/messenger)">Приём и обработка заявок (CRM/почта/мессенджер)</span></label><strong class="pricing-row-value" data-base="14000">14 000 ₽</strong></div>
                 <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="20000"><span data-ru="Автоматические рекламные рассылки клиентам" data-en="Automated marketing broadcasts to clients">Автоматические рекламные рассылки клиентам</span></label><strong class="pricing-row-value" data-base="20000">20 000 ₽</strong></div>
 
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);flex-wrap:wrap;">
                     <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
-                    <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">54 500 ₽</span></strong>
+                    <div style="text-align:right;">
+                        <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">54 500 ₽</span></strong>
+                        <div class="pricing-total-secondary price-secondary" style="display:none;"></div>
+                    </div>
                 </div>
             </div>
 
             <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
                 <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ВАШ БЮДЖЕТ" data-en="YOUR BUDGET">ВАШ БЮДЖЕТ</div>
-                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;"><span class="pricing-total-value">54 500 ₽</span></div>
+                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:4px;margin-left:-2px;"><span class="pricing-total-value">54 500 ₽</span></div>
+                <div class="pricing-total-secondary price-secondary" style="display:none;margin-bottom:14px;"></div>
                 <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями." data-en="Pricing flexes with the task — from a compact mini-landing to a large multi-page site with integrations.">Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями.</p>
                 <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Также по запросу" data-en="Also available on request">Также по запросу</div>
-                <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong>от 8 000 ₽</strong></div>
-                <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong>по оценке</strong></div>
-                <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong>по оценке</strong></div>
+                <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong class="price-convert" data-rub="8000" data-approx="1" data-tier="visitka">от 8 000 ₽</strong></div>
+                <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
+                <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
                 <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary" style="display:flex;justify-content:center;margin-top:20px;" data-ru="Рассчитать мой проект" data-en="Get a project estimate">Рассчитать мой проект</a>
             </div>
         </div>
@@ -1873,7 +1951,11 @@
 
 <!-- ══ SCRIPTS ══ -->
 <script>
-    (() => { const root=document.querySelector('.pricing-section'); if(!root)return; const c=[...root.querySelectorAll('.pricing-check')], s=[...root.querySelectorAll('input[name="pricing-scale"]')], t=[...root.querySelectorAll('.pricing-total,.pricing-side-total')], f=new Intl.NumberFormat('ru-RU'); let timer; function scale(){return +((s.find(x=>x.checked)||{}).value||1)} function calc(){const mult=scale(); c.forEach(x=>{const row=x.closest('.pricing-row'); if(!row)return; const val=row.querySelector('.pricing-row-value'); if(!val)return; const base=+val.dataset.base; const price=x.classList.contains('pricing-scalable')?Math.round(base*mult/500)*500:base; x.dataset.price=price; val.textContent=f.format(price)+' ₽';}); const n=c.reduce((a,x)=>a+(x.checked?+x.dataset.price:0),0); t.forEach(e=>e.classList.add('is-loading')); clearTimeout(timer); timer=setTimeout(()=>t.forEach(e=>{e.querySelector('.pricing-total-value').textContent=f.format(n)+' ₽';e.classList.remove('is-loading')}),420)} c.forEach(x=>x.addEventListener('change',calc)); s.forEach(x=>x.addEventListener('change',calc)); calc(); })();
+    (() => { const root=document.querySelector('.pricing-section'); if(!root)return; const c=[...root.querySelectorAll('.pricing-check')], s=[...root.querySelectorAll('input[name="pricing-scale"]')], t=[...root.querySelectorAll('.pricing-total,.pricing-side-total')], f=new Intl.NumberFormat('ru-RU');
+        // Наценка под рынок США зависит от масштаба проекта: мини-лендинг/лендинг — это «визитка» (+15/+20%),
+        // мультистраничник и крупный проект — это уже функциональный сайт уровня малого бизнеса (+200%).
+        const SCALE_MARKUP = {'0.45':0.15, '1':0.44, '1.9':2.0, '3.2':2.0};
+        let timer; function scale(){return +((s.find(x=>x.checked)||{}).value||1)} function markup(){return SCALE_MARKUP[String(scale())] ?? 0.20;} function calc(){const mult=scale(); const lang=window.__priceLang||'ru'; const mk=markup(); c.forEach(x=>{const row=x.closest('.pricing-row'); if(!row)return; const val=row.querySelector('.pricing-row-value'); if(!val)return; const base=+val.dataset.base; const price=x.classList.contains('pricing-scalable')?Math.round(base*mult/500)*500:base; x.dataset.price=price; val.textContent = lang==='en' ? window.fmtUsdRaw(window.marketRub(price,mk)) : (f.format(price)+' ₽');}); const n=c.reduce((a,x)=>a+(x.checked?+x.dataset.price:0),0); t.forEach(e=>e.classList.add('is-loading')); clearTimeout(timer); timer=setTimeout(()=>t.forEach(e=>{const valueEl=e.querySelector('.pricing-total-value'); const secEl=e.parentElement.querySelector('.pricing-total-secondary'); if(lang==='en'){const mkt=window.marketRub(n,mk); valueEl.textContent=window.fmtUsdRaw(mkt); if(secEl){secEl.textContent=window.fmtRub(mkt)+' · '+window.fmtEur(mkt); secEl.style.display='';}}else{valueEl.textContent=f.format(n)+' ₽'; if(secEl) secEl.style.display='none';} e.classList.remove('is-loading')}),420)} c.forEach(x=>x.addEventListener('change',calc)); s.forEach(x=>x.addEventListener('change',calc)); calc(); window.recalcPricing=calc; })();
     </script>
     <script>
 // ── DATA ──────────────────────────────────────────────────────────────────
@@ -1883,6 +1965,8 @@ const projects = {
         title: "ТандемСтрой",
         client: { ru: "Грузоперевозки", en: "Freight & Logistics Company" },
         price: "₽120 000",
+        priceRub: 120000,
+        priceTier: "visitka",
         timeline: { ru: "10 дней", en: "10 days" },
         year: "2026",
         url: "tandemstroy-vrn.ru",
@@ -1904,6 +1988,8 @@ const projects = {
         title: "BookingBot",
         client: { ru: "Сеть барбершопов", en: "Barbershop Chain" },
         price: "₽45 000",
+        priceRub: 45000,
+        priceTier: "business",
         timeline: { ru: "2 недели", en: "2 weeks" },
         year: "2026",
         url: "t.me/BookingBot_RU",
@@ -1925,6 +2011,8 @@ const projects = {
         title: "LegalPro",
         client: { ru: "Юридическая фирма", en: "Law Firm" },
         price: "₽55 000",
+        priceRub: 55000,
+        priceTier: "business",
         timeline: { ru: "2 недели", en: "2 weeks" },
         year: "2025",
         url: "legalpro54.ru",
@@ -1958,8 +2046,11 @@ function applyLang(lang) {
 if (langBtn) {
     langBtn.addEventListener('click', () => {
         currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        window.__priceLang = currentLang;
         langBtn.textContent = currentLang === 'ru' ? 'EN' : 'RU';
         applyLang(currentLang);
+        if (window.applyPriceConversion) window.applyPriceConversion(currentLang);
+        if (window.recalcPricing) window.recalcPricing();
         // Update back button text
         const backBtn = document.querySelector('.back-btn');
         if (backBtn) backBtn.textContent = currentLang === 'ru' ? '← Назад' : '← Back';
@@ -1991,7 +2082,13 @@ function openModal(id) {
     document.getElementById('modal-category').textContent = p.category[L];
     document.getElementById('modal-title').textContent = p.title;
     document.getElementById('modal-client').textContent = p.client[L];
-    document.getElementById('modal-price').textContent = p.price;
+    const modalPriceEl = document.getElementById('modal-price');
+    if (p.priceRub && L === 'en') {
+        const mkt = window.marketRub(p.priceRub, window.US_MARKUP[p.priceTier || 'visitka']);
+        modalPriceEl.innerHTML = window.fmtUsdRaw(mkt) + '<span class="price-secondary">' + window.fmtRub(mkt) + ' · ' + window.fmtEur(mkt) + '</span>';
+    } else {
+        modalPriceEl.innerHTML = p.priceRub ? window.fmtRub(p.priceRub) : p.price;
+    }
     document.getElementById('modal-timeline').textContent = p.timeline[L];
     document.getElementById('modal-year').textContent = p.year;
     document.getElementById('modal-url').textContent = p.url;

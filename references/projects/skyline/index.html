@@ -239,6 +239,41 @@ a{color:inherit;text-decoration:none}
   .gallery-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* FIXES */
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:20px;cursor:pointer;flex-shrink:0}
+.hero-inner>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word}
+.form-status{color:#fff;font-size:.9rem;margin-bottom:12px}
+@media(max-width:960px){
+  .burger{display:block}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 24px 20px;border-bottom:1px solid var(--border);box-shadow:var(--shadow);max-height:calc(100dvh - 68px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:12px 0;font-size:1rem}
+  .nav-links .nav-cta{text-align:center;margin-top:8px}
+  .hero-visual{flex-direction:column}
+  .float-card.top{right:0;top:-12px}
+  .float-card.bottom{left:0;bottom:-12px}
+}
+@media(max-width:600px){
+  .nav-inner{padding:0 16px;gap:12px}
+  .nav-logo{font-size:1.1rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .float-card{position:static;white-space:normal;animation:none;margin-top:10px;align-self:stretch}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr}
+  .results-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .result-card{padding:20px 10px}
+  .result-num{font-size:1.8rem}
+  .event-row{flex-wrap:wrap;padding:14px;gap:12px}
+  .event-info{min-width:0;flex-basis:calc(100% - 80px)}
+  .event-row:hover{transform:none}
+  .gallery-grid{grid-template-rows:none;grid-auto-rows:220px}
+  .gallery-item svg{width:100%;height:100%}
+  .course-body{padding:20px 18px}
+  .trial{padding:52px 16px}
+  .trial-input{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -256,7 +291,8 @@ a{color:inherit;text-decoration:none}
       </svg>
       SkyLine<span class="dot">.</span>English
     </div>
-    <ul class="nav-links">
+    <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#courses">Курсы</a></li>
       <li><a href="#schedule">Расписание</a></li>
       <li><a href="#teachers">Педагоги</a></li>
@@ -1238,6 +1274,7 @@ a{color:inherit;text-decoration:none}
     <form class="trial-form" onsubmit="handleSubmit(event)">
       <input class="trial-input" type="text" placeholder="Имя ребёнка" required>
       <input class="trial-input" type="tel" placeholder="Ваш телефон" required>
+      <p class="form-status" role="status"></p>
       <button class="trial-submit" type="submit">Записаться</button>
     </form>
     <div class="trial-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных · +7 (473) 000–00–00</div>
@@ -1307,13 +1344,19 @@ a{color:inherit;text-decoration:none}
 <script>
 function handleSubmit(e){
   e.preventDefault();
-  const btn=e.target.querySelector('.trial-submit');
-  const orig=btn.textContent;
-  btn.textContent='✓ Заявка принята!';
-  btn.style.background='#46A302';
-  btn.disabled=true;
-  setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.disabled=false;e.target.reset();},3000);
+  e.target.querySelector('.form-status').textContent='Онлайн-запись пока не работает. Пожалуйста, позвоните нам.';
 }
+// Мобильное меню
+const burger=document.querySelector('.burger');
+const menu=document.getElementById('navLinks');
+function setMenu(open){
+  menu.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.textContent=open?'✕':'☰';
+}
+burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 // Smooth active nav highlight
 const sections=document.querySelectorAll('section[id]');
 const links=document.querySelectorAll('.nav-links a[href^="#"]');

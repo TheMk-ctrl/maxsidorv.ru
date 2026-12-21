@@ -217,6 +217,50 @@ footer{background:var(--ink); color:#aebac0; padding:56px 0 calc(28px + env(safe
 #navdrawer .dtop{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;}
 #navdrawer a{padding:16px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink); font-size:18px; font-weight:600;}
 #navdrawer .navcta{display:inline-block; margin-top:20px; text-align:center;}
+
+/* ---------- FIXES ---------- */
+header .nav{padding:18px 28px;}
+.hero-grid .hero-text{max-width:none; margin:0; min-width:0; padding-left:max(28px, calc((100vw - 1180px) / 2 + 28px));}
+.split > div, .cta-band > *{min-width:0;}
+h1,h2,h3{overflow-wrap:break-word;}
+#navdrawer{overflow-y:auto;}
+#navdrawer > *{flex:none;}
+#navdrawer a.navcta{display:block; color:#fff; padding:16px; border:0;}
+body:has(#navdrawer.open){overflow:hidden;}
+.burger{min-width:44px; min-height:44px;}
+.form-status{font-size:14px; color:#fff;}
+@media (min-width:901px){ #navdrawer.open{display:none;} }
+@media (max-width:900px){
+  header .nav{padding:12px 20px;}
+  .hero-grid .hero-text{padding:44px 20px 36px;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  .hero-cta{flex-direction:column;}
+  .hero-cta .btn{justify-content:center; margin:0;}
+  .hero-cta .btn-outline{border-left:1.5px solid var(--ink); border-top:none;}
+  .hero-visual{min-height:380px;}
+  .hero-visual .art{bottom:100px;}
+  .hero-float{position:absolute; left:16px; right:16px; bottom:16px; margin:0; padding:14px 18px;}
+  .trust .wrap{flex-direction:column; gap:14px; text-align:left;}
+  .card{padding:26px 20px;}
+  .photo-band{aspect-ratio:auto; min-height:260px;}
+  .photo-band svg{height:60%; top:8px; bottom:auto; opacity:.5;}
+  .photo-band .cap{padding:22px 20px;}
+  .price-tabs{width:100%; flex-wrap:nowrap; overflow-x:auto;}
+  .price-tab{flex:0 0 auto; min-height:44px;}
+  .price-scroll{border:0; overflow:visible;}
+  .price-table.active, .price-table.active tbody{display:block;}
+  .price-table tr{display:grid; grid-template-columns:1fr auto; gap:4px 14px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .price-table tr:has(th){display:none;}
+  .price-table td{padding:0; border:0;}
+  .price-table td:first-child{font-weight:700;}
+  .price-table td:nth-child(2){grid-column:1 / -1; grid-row:2; color:var(--ink-soft);}
+  .price-table td.cost{grid-column:2; grid-row:1; font-size:13px;}
+  .cta-band{padding:36px 20px; gap:28px;}
+  .form-grid input, .form-grid select{font-size:16px; min-width:0;}
+  .foot-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -262,7 +306,7 @@ footer{background:var(--ink); color:#aebac0; padding:56px 0 calc(28px + env(safe
 
 <section class="hero">
   <div class="hero-grid">
-    <div class="hero-text wrap" style="padding-right:0;">
+    <div class="hero-text wrap">
       <div class="eyebrow"><span class="ln"></span><span>Стоматология полного цикла · Москва, центр</span></div>
       <h1>Зубы, за которые <em>отвечает один врач</em></h1>
       <p class="lead">От первого осмотра до снятия швов — ведёт один специалист, без передачи между кабинетами. План лечения и цена фиксируются письменно до начала работы.</p>
@@ -506,13 +550,14 @@ footer{background:var(--ink); color:#aebac0; padding:56px 0 calc(28px + env(safe
         <p style="margin-top:16px;">Оставьте заявку — администратор перезвонит в течение 15 минут и подберёт удобное время к нужному специалисту.</p>
         <p style="font-size:14px; margin-top:16px;">Также можно записаться по телефону <strong style="color:#fff;">+7 (495) 123-45-67</strong> или в WhatsApp.</p>
       </div>
-      <form class="form-grid" onsubmit="event.preventDefault(); this.closest('.cta-band').innerHTML='<div style=\'grid-column:1/-1;text-align:left;padding:30px 0;\'><h2 style=\'color:#fff;\'>Спасибо, заявка отправлена!</h2><p style=\'margin-top:12px;color:#aac6d8;\'>Мы свяжемся с вами в течение 15 минут.</p></div>';">
+      <form class="form-grid" onsubmit="event.preventDefault(); this.querySelector('.form-status').textContent='Онлайн-запись пока не работает. Позвоните нам: +7 (495) 123-45-67.';">
         <input type="text" placeholder="Ваше имя" required>
         <input type="tel" placeholder="Телефон" required>
         <select><option>Выберите услугу</option><option>Терапия / кариес</option><option>Имплантация</option><option>Ортодонтия</option><option>Протезирование</option><option>Детская стоматология</option><option>Гигиена и отбеливание</option></select>
         <button type="submit">Записаться на приём</button>
         <span class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</span>
-      </form>
+      <p class="form-status" role="status"></p>
+</form>
     </div>
   </div>
 </section>

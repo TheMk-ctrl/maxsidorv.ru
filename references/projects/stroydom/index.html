@@ -1096,6 +1096,70 @@
     .marquee-track { animation: none; }
     * { transition: none !important; }
   }
+
+  /* ─── FIXES ─────────────────────────────── */
+  html { scroll-padding-top: 68px; -webkit-text-size-adjust: 100%; }
+  nav { padding-top: env(safe-area-inset-top, 0px); }
+  .hero-left, .hero-right, .about-grid > *, .materials-grid > *, .faq-layout > *,
+  .contact-grid > *, .financing-grid > *, .form-field { min-width: 0; }
+  .burger { display: none; width: 44px; height: 44px; border: 1px solid var(--rule); background: transparent; color: var(--black); font-size: 20px; cursor: pointer; flex-shrink: 0; }
+  .menu-only { display: none; }
+  .form-field select {
+    padding-right: 40px;
+    background: var(--off-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111'/%3E%3C/svg%3E") no-repeat right 14px center;
+  }
+  .form-status { font-size: 14px; margin-top: 16px; }
+  .faq-a { display: grid; grid-template-rows: 0fr; max-height: none; transition: grid-template-rows .3s; }
+  .faq-a-inner { min-height: 0; overflow: hidden; padding: 0; }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; max-height: none; }
+  .faq-item.open .faq-a-inner { padding-bottom: 24px; }
+
+  @media (max-width: 1024px) {
+    .burger { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; padding: 8px var(--pad) 20px;
+      background: var(--white); border-bottom: 1px solid var(--rule);
+      max-height: calc(100dvh - 68px); overflow-y: auto;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 13px 0; font-size: 16px; }
+    .hero-right { height: auto; min-height: clamp(280px, 56vw, 520px); }
+    .process-head { align-items: flex-start; }
+  }
+
+  @media (max-width: 760px) {
+    .nav-cta .phone-nav, .nav-cta .btn { display: none; }
+    .menu-only { display: block; }
+    .projects-head { flex-direction: column; align-items: stretch; gap: 24px; }
+    .tab-btn { flex: 1 1 auto; min-height: 44px; padding: 8px 6px; }
+    .materials-nav { display: none; }
+    .materials-cards { grid-template-columns: 1fr; }
+    .material-card { padding: 28px 22px; }
+    .form-submit { flex-direction: column; align-items: stretch; }
+    .form-submit .btn { justify-content: center; min-height: 48px; }
+    .form-privacy { max-width: none; }
+    .form-field input, .form-field select, .form-field textarea { font-size: 16px; }
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: clamp(44px, 15vw, 72px); line-height: 1; margin-bottom: 24px; }
+    h2 { font-size: clamp(30px, 9.5vw, 38px); overflow-wrap: break-word; }
+    .hero-left { padding-top: 48px; padding-bottom: 48px; }
+    .hero-eyebrow { margin-bottom: 20px; }
+    .hero-eyebrow-line, .scroll-indicator { display: none; }
+    .hero-actions { flex-direction: column; margin-bottom: 40px; }
+    .hero-actions .btn { justify-content: center; min-height: 48px; }
+    .hero-stats { width: 100%; gap: 20px 16px; }
+    .hero-badge { right: 16px; bottom: 16px; padding: 14px 18px; }
+    .hero-badge-num { font-size: 28px; }
+    .process-steps, .gallery-strip { grid-template-columns: 1fr; }
+    .gallery-item { height: 220px; }
+    .contact-row { flex-direction: column; gap: 4px; }
+    .footer-links a { display: inline-block; padding: 4px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -1110,17 +1174,19 @@
       <span class="logo-text">Строй<span>Дом</span></span>
     </a>
 
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#projects">Проекты</a></li>
       <li><a href="#services">Услуги</a></li>
       <li><a href="#financing">Ипотека</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Контакты</a></li>
+      <li class="menu-only"><a href="tel:+74732954613">+7 (473) 295-46-13</a></li>
     </ul>
 
     <div class="nav-cta">
       <a href="tel:+74732954613" class="phone-nav">+7 (473) 295-46-13</a>
       <a href="#contact" class="btn btn-primary">Получить проект</a>
+      <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </nav>
@@ -1775,12 +1841,12 @@
 
         <div class="form-row">
           <div class="form-field">
-            <label>Имя</label>
-            <input type="text" placeholder="Ваше имя">
+            <label for="fName">Имя</label>
+            <input type="text" id="fName" autocomplete="name" placeholder="Ваше имя" required>
           </div>
           <div class="form-field">
-            <label>Телефон</label>
-            <input type="tel" placeholder="+7 (___) ___-__-__">
+            <label for="fPhone">Телефон</label>
+            <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
           </div>
         </div>
 
@@ -1813,10 +1879,11 @@
 
         <div class="form-submit">
           <span class="form-privacy">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</span>
-          <button class="btn btn-primary" type="button" onclick="this.textContent='Отправлено ✓';this.style.background='#2C3B2D'">
+          <button class="btn btn-primary" type="button" onclick="sendForm()">
             Отправить заявку
           </button>
         </div>
+        <p class="form-status" id="formStatus" role="status"></p>
       </div>
     </div>
   </div>
@@ -1926,6 +1993,29 @@
       item.classList.add('active');
     });
   });
+
+  // Mobile menu
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('navLinks');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.textContent = open ? '✕' : '☰';
+  }
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 1025px)').addEventListener('change', () => setMenu(false));
+
+  // Form: проверка полей (отправка на сервер пока не подключена)
+  function sendForm() {
+    const name = document.getElementById('fName');
+    const phone = document.getElementById('fPhone');
+    const status = document.getElementById('formStatus');
+    if (!name.value.trim()) { status.textContent = 'Укажите имя.'; name.focus(); return; }
+    if (phone.value.replace(/\D/g, '').length < 10) { status.textContent = 'Укажите телефон полностью.'; phone.focus(); return; }
+    status.textContent = 'Онлайн-отправка пока не работает. Позвоните нам: +7 (473) 295-46-13.';
+  }
 </script>
 </body>
 </html>
