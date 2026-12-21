@@ -610,6 +610,608 @@ body {
     line-height: 1.6;
 }
 
+/* --- МОДУЛЬ "ГЛАВЫ ОПЫТА" (career-module) --- */
+.career-module {
+    --career-accent: #0284c7;
+    --career-accent-soft: rgba(2, 132, 199, 0.1);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+    align-items: start;
+    opacity: 1 !important;
+}
+
+@media (max-width: 860px) {
+    .career-module {
+        grid-template-columns: 1fr;
+    }
+}
+
+.career-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 96px;
+}
+
+@media (max-width: 860px) {
+    .career-chapters {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+.career-chapters-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+@media (max-width: 860px) {
+    .career-chapters-label { width: 100%; }
+}
+
+.career-chapter {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: background-color 0.25s var(--transition-smooth), border-color 0.25s var(--transition-smooth), transform 0.2s var(--transition-smooth);
+}
+
+@media (max-width: 860px) {
+    .career-chapter { flex: 1 1 220px; }
+}
+
+.career-chapter:hover {
+    border-color: var(--text-primary);
+}
+
+.career-chapter.is-active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-color);
+}
+
+.career-chapter-date {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.65;
+}
+
+.career-chapter-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.career-chapter-role {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.career-chapter-arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 16px;
+    height: 16px;
+    opacity: 0.5;
+}
+
+.career-chapter-footnote {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 8px;
+    padding: 0 2px;
+}
+
+@media (max-width: 860px) {
+    .career-chapter-footnote { width: 100%; }
+}
+
+.career-page {
+    display: none;
+    animation: career-page-in 0.35s var(--transition-smooth);
+}
+
+.career-page.is-active {
+    display: block;
+}
+
+@keyframes career-page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.career-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.career-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.career-position {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--career-accent);
+    margin-top: 4px;
+}
+
+.career-page-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+}
+
+@media (max-width: 860px) {
+    .career-page-meta { align-items: flex-start; text-align: left; }
+}
+
+.career-page-location,
+.career-page-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.career-page-summary {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+.career-details {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(2, 132, 199, 0.08));
+    backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
+    -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.12);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -14px 24px -14px rgba(2, 132, 199, 0.35),
+        0 10px 28px rgba(2, 132, 199, 0.16);
+}
+
+/* Выраженный блик "жидкого стекла" поверх панели */
+.career-details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 35%, transparent 55%);
+    mix-blend-mode: overlay;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.career-details::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: -60%;
+    height: 90%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5), transparent 70%);
+    transform: rotate(-6deg);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.career-details-toggle,
+.career-details-list {
+    position: relative;
+    z-index: 1;
+}
+
+.career-details-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    text-align: left;
+}
+
+.career-details-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.career-details-label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.career-details-count {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.career-details-plus {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s var(--transition-smooth);
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.9), rgba(2, 132, 199, 0.55));
+    backdrop-filter: blur(10px) saturate(200%) brightness(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(200%) brightness(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -6px 8px -4px rgba(2, 132, 199, 0.5);
+}
+
+.career-details-plus::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 6%;
+    height: 40%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.75), transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.career-details-plus i {
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+}
+
+.career-details-toggle[aria-expanded="true"] .career-details-plus {
+    transform: rotate(45deg);
+}
+
+.career-details-list {
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s var(--transition-smooth), margin-top 0.35s var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.career-details-toggle[aria-expanded="true"] + .career-details-list {
+    max-height: 600px;
+    margin-top: 16px;
+}
+
+.career-details-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.career-details-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--career-accent);
+}
+
+.career-toolkit {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.career-toolkit-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.career-toolkit-list {
+    color: var(--text-primary);
+}
+
+/* --- ЖИВАЯ ДОСКА АКТИВНОСТИ GITHUB (gh-card) --- */
+.gh-card {
+    --gh-accent: #0284c7;
+    --gh-l0: var(--accents-2);
+    --gh-l1: rgba(2, 132, 199, 0.28);
+    --gh-l2: rgba(2, 132, 199, 0.52);
+    --gh-l3: rgba(2, 132, 199, 0.76);
+    --gh-l4: var(--gh-accent);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px 28px 20px;
+    background: var(--bg-color);
+    opacity: 1 !important;
+}
+
+.gh-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.gh-headline {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    max-width: 560px;
+}
+
+.gh-headline-count {
+    color: var(--gh-accent);
+}
+
+.gh-profile-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.gh-profile-link:hover { color: var(--text-primary); }
+.gh-profile-link i { width: 13px; height: 13px; }
+
+.gh-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 700px) {
+    .gh-stats { grid-template-columns: 1fr; }
+}
+
+.gh-stat {
+    background: var(--accents-1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gh-stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.gh-stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.gh-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 110px;
+    margin-bottom: 18px;
+    padding: 0 2px;
+}
+
+.gh-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 6px;
+    min-width: 0;
+}
+
+.gh-bar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    max-width: 34px;
+    border-radius: 4px 4px 2px 2px;
+    min-height: 3px;
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.65), rgba(2, 132, 199, 0.22));
+    backdrop-filter: blur(8px) saturate(200%) brightness(1.15);
+    -webkit-backdrop-filter: blur(8px) saturate(200%) brightness(1.15);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-bottom: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.gh-bar-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.gh-heatmap-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 8px;
+}
+
+.gh-heatmap-wrap::-webkit-scrollbar { display: none; }
+
+.gh-heatmap {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 12px);
+    gap: 3px;
+    width: max-content;
+}
+
+.gh-day {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--gh-l0);
+}
+
+.gh-day[data-level="1"],
+.gh-day[data-level="2"],
+.gh-day[data-level="3"],
+.gh-day[data-level="4"] {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 2px -1px rgba(2, 132, 199, 0.35);
+}
+
+.gh-day[data-level="1"] { background: var(--gh-l1); }
+.gh-day[data-level="2"] { background: var(--gh-l2); }
+.gh-day[data-level="3"] { background: var(--gh-l3); }
+.gh-day[data-level="4"] { background: var(--gh-l4); }
+
+.gh-heatmap-scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.gh-scroll-arrow {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.gh-scroll-arrow i { width: 13px; height: 13px; }
+.gh-scroll-arrow:hover { border-color: var(--text-primary); color: var(--text-primary); }
+
+.gh-scroll-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accents-2);
+    position: relative;
+}
+
+.gh-scroll-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 2px;
+    min-width: 30px;
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.95), rgba(2, 132, 199, 0.6));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.gh-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.gh-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gh-legend-box {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    background: var(--gh-l0);
+}
+
+.gh-legend-box[data-level="1"],
+.gh-legend-box[data-level="2"],
+.gh-legend-box[data-level="3"],
+.gh-legend-box[data-level="4"] {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.gh-legend-box[data-level="1"] { background: var(--gh-l1); }
+.gh-legend-box[data-level="2"] { background: var(--gh-l2); }
+.gh-legend-box[data-level="3"] { background: var(--gh-l3); }
+.gh-legend-box[data-level="4"] { background: var(--gh-l4); }
+
+.gh-live-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.gh-card.gh-error .gh-headline-count { color: var(--text-secondary); }
+
 /* Проекты */
 .projects-grid {
     display: flex;
@@ -992,7 +1594,10 @@ html, body {
 .tg-avatar {
     width: 36px;
     height: 36px;
-    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(2, 132, 199, 0.85));
+    backdrop-filter: blur(6px) saturate(200%) brightness(1.15);
+    -webkit-backdrop-filter: blur(6px) saturate(200%) brightness(1.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     color: #ffffff;
     border-radius: 50%;
     display: flex;
@@ -1079,7 +1684,10 @@ html, body {
 }
 
 .tg-row-user .tg-msg-bubble {
-    background: #0284c7;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92), rgba(2, 132, 199, 0.65));
+    backdrop-filter: blur(10px) saturate(200%) brightness(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(200%) brightness(1.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     color: #ffffff;
     border-bottom-right-radius: 4px;
 }
@@ -1255,7 +1863,10 @@ html, body {
 }
 
 .p2p-bubble.sent {
-    background: #0284c7;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92), rgba(2, 132, 199, 0.65));
+    backdrop-filter: blur(10px) saturate(200%) brightness(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(200%) brightness(1.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     color: #ffffff;
     align-self: flex-end;
     border-bottom-right-radius: 2px;
@@ -1304,7 +1915,10 @@ html, body {
 }
 
 .peer-input-area button {
-    background: #0284c7;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92), rgba(2, 132, 199, 0.65));
+    backdrop-filter: blur(8px) saturate(200%) brightness(1.15);
+    -webkit-backdrop-filter: blur(8px) saturate(200%) brightness(1.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     border: none;
     color: #ffffff;
     padding: 6px 12px;
@@ -2237,21 +2851,14 @@ html, body {
                             <span class="nav-dd-icon"><i data-lucide="terminal"></i></span>
                             <span class="nav-dd-text">
                                 <span class="nav-dd-title" data-ru="Backend Python Разработчик" data-en="Backend Python Developer">Backend Python Разработчик</span>
-                                <span class="nav-dd-sub" data-ru="Фриланс · сент. 2025 – н.в." data-en="Freelance · Sep 2025 – present">Фриланс · сент. 2025 – н.в.</span>
+                                <span class="nav-dd-sub" data-ru="Фриланс / Контракт · июн. 2025 – н.в." data-en="Freelance / Contract · Jun 2025 – present">Фриланс / Контракт · июн. 2025 – н.в.</span>
                             </span>
                         </a>
                         <a href="#experience" class="nav-dropdown-item" data-job-index="1">
-                            <span class="nav-dd-icon"><i data-lucide="server"></i></span>
-                            <span class="nav-dd-text">
-                                <span class="nav-dd-title" data-ru="Backend Стажер-разработчик" data-en="Backend Developer Intern">Backend Стажер-разработчик</span>
-                                <span class="nav-dd-sub" data-ru="ВГКП №4 · июн. – авг. 2025" data-en="Voronezh Clinic №4 · Jun – Aug 2025">ВГКП №4 · июн. – авг. 2025</span>
-                            </span>
-                        </a>
-                        <a href="#experience" class="nav-dropdown-item" data-job-index="2">
                             <span class="nav-dd-icon"><i data-lucide="gamepad-2"></i></span>
                             <span class="nav-dd-text">
                                 <span class="nav-dd-title" data-ru="Unity-разработчик" data-en="Unity Game Developer">Unity-разработчик</span>
-                                <span class="nav-dd-sub" data-ru="Фриланс · май 2024 – дек. 2025" data-en="Freelance · May 2024 – Dec 2025">Фриланс · май 2024 – дек. 2025</span>
+                                <span class="nav-dd-sub" data-ru="Игры · май 2024 – сент. 2025" data-en="Games · May 2024 – Sep 2025">Игры · май 2024 – сент. 2025</span>
                             </span>
                         </a>
                         <a href="#experience" class="nav-dropdown-footer" data-ru="Весь опыт работы →" data-en="Full work history →">Весь опыт работы →</a>
@@ -2412,50 +3019,184 @@ html, body {
 
         <hr class="divider">
 
-        <section id="experience" class="section">
+        <section id="me" class="section">
+<div class="me-card">
+<header><div><span data-ru="максим сидоров" data-en="max sidorov">максим сидоров</span><br>fullstack developer</div><a href="https://t.me/maxsidorov" target="_blank" rel="noopener">contacts</a></header>
+<div class="pl-photo"><img class="me-photo" src="img/ava.jpg" alt="Максим Сидоров"></div>
+<h2 data-ru="максим с." data-en="max s.">максим с.</h2>
+<p data-ru="— fullstack-разработчик на JavaScript, Python и C#. Проектирую серверную архитектуру, пишу надёжные API и делаю отзывчивые интерфейсы. Начал с компьютерной игры в 10 лет и с тех пор не перестаю строить. Делал систему отзывов для городской поликлиники, написал свой VPN с нуля и разрабатывал Tower Defence на Unity в команде из 10 человек. Сейчас беру фриланс-заказы: бэкенд, платежи, API и Telegram-боты. Использую AI-инструменты, чтобы делать быстрее и лучше." data-en="— fullstack developer working with JavaScript, Python and C#. I design server architecture, write reliable APIs and build responsive interfaces. I started with a computer game at 10 and haven’t stopped building since. I built a feedback system for a city clinic, wrote my own VPN from scratch and worked on a Unity Tower Defence game in a team of 10. Now I take freelance work: backend, payments, APIs and Telegram bots. I use AI tools to build faster and better.">— fullstack-разработчик на JavaScript, Python и C#. Проектирую серверную архитектуру, пишу надёжные API и делаю отзывчивые интерфейсы. Начал с компьютерной игры в 10 лет и с тех пор не перестаю строить. Делал систему отзывов для городской поликлиники, написал свой VPN с нуля и разрабатывал Tower Defence на Unity в команде из 10 человек. Сейчас беру фриланс-заказы: бэкенд, платежи, API и Telegram-боты. Использую AI-инструменты, чтобы делать быстрее и лучше.</p>
+<nav><a href="https://github.com/themk-ctrl" target="_blank" rel="noopener">github <i>✶</i></a><a href="https://t.me/maxsidorov" target="_blank" rel="noopener">telegram <i>✶</i></a></nav>
+<footer><span id="me-time"></span><span>©2026</span></footer>
+</div>
+<div class="me-road"><ol><li data-img="img/step1.jpg"><b data-ru="в 10 лет" data-en="at 10">в 10 лет</b><h4 data-ru="Первая игра" data-en="First game">Первая игра</h4><p data-ru="Написал первую компьютерную игру на C#." data-en="Wrote my first computer game in C#.">Написал первую компьютерную игру на C#.</p></li><li data-img="img/step2.jpg"><b data-ru="в 13 лет" data-en="at 13">в 13 лет</b><h4 data-ru="Система отзывов" data-en="Feedback system">Система отзывов</h4><p data-ru="Создал полноценную систему отзывов для городской поликлиники." data-en="Built a complete feedback system for a city clinic.">Создал полноценную систему отзывов для городской поликлиники.</p></li><li data-img="img/step3.jpg"><b data-ru="в 15 лет" data-en="at 15">в 15 лет</b><h4 data-ru="Свой VPN" data-en="My own VPN">Свой VPN</h4><p data-ru="Разработал VPN с нуля и продал за $1000." data-en="Built a VPN from scratch and sold it for $1000.">Разработал VPN с нуля и продал за $1000.</p></li></ol><figure><img id="me-side" src="img/step1.jpg" alt="" onerror="this.onerror=null;this.src='img/ava.jpg'"><h4 id="me-title"></h4><figcaption id="me-cap"></figcaption></figure><div class="me-tools"><h3><span data-ru="мои" data-en="tools i">мои</span> <mark data-ru="инструменты" data-en="use">инструменты</mark></h3><p data-ru="Языки и инструменты, которыми я пользуюсь чаще всего." data-en="The languages and tools I use most.">Языки и инструменты, которыми я пользуюсь чаще всего.</p><div class="me-cats"><div><h6 data-ru="языки" data-en="languages">языки</h6><div class="me-chips"><span>TypeScript</span><span>JavaScript (ES6+)</span><span>Python</span><span>SQL</span><span>C#</span></div></div><div><h6 data-ru="фронтенд" data-en="frontend">фронтенд</h6><div class="me-chips"><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span></div></div><div><h6 data-ru="бэкенд" data-en="backend">бэкенд</h6><div class="me-chips"><span>Node.js</span><span>FastAPI</span><span>REST APIs</span><span>WebSockets</span></div></div><div><h6 data-ru="данные" data-en="data">данные</h6><div class="me-chips"><span>PostgreSQL</span><span>MongoDB</span></div></div><div><h6 data-ru="инфраструктура" data-en="infrastructure">инфраструктура</h6><div class="me-chips"><span>Docker</span><span>CI/CD</span><span>Nginx</span><span>Vercel</span><span>Git</span></div></div></div></div><audio id="pl-audio" preload="none"></audio><div class="me-more"><h5 data-ru="В свободное время" data-en="In my free time">В свободное время</h5><p data-ru="Люблю играть на гитаре, слушать музыку и играть в игры. Это помогает отдохнуть от кода и вернуться к задачам со свежей головой." data-en="I love playing guitar, listening to music and playing games. It helps me take a break from code and come back with a fresh head.">Люблю играть на гитаре, слушать музыку и играть в игры. Это помогает отдохнуть от кода и вернуться к задачам со свежей головой.</p><h5 data-ru="несколько моментов по пути" data-en="a few moments along the way">несколько моментов по пути</h5><div class="me-shots"><figure class="me-shot"><img src="img/catalog/1.jpg" alt=""><span data-ru="Подпись к фото 1" data-en="Photo caption 1">Подпись к фото 1</span></figure><figure class="me-shot"><img src="img/catalog/2.jpg" alt=""><span data-ru="Подпись к фото 2" data-en="Photo caption 2">Подпись к фото 2</span></figure><figure class="me-shot"><img src="img/catalog/3.jpg" alt=""><span data-ru="Подпись к фото 3" data-en="Photo caption 3">Подпись к фото 3</span></figure><figure class="me-shot"><img src="img/catalog/4.jpg" alt=""><span data-ru="Подпись к фото 4" data-en="Photo caption 4">Подпись к фото 4</span></figure></div></div></div>
+</section>
+<section id="experience" class="section">
             <h2 class="section-title" data-ru="Опыт работы" data-en="Work Experience">Опыт работы</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date" data-ru="сент. 2025 – сент. 2026" data-en="Sep 2025 – Sep 2026">сент. 2025 – н.в.</span>
-                        <span class="timeline-org" data-ru="Фриланс / Контракт" data-en="Freelance / Contract">Фриланс / Контракт</span>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 data-ru="Backend Python Разработчик" data-en="Backend Python Developer">Backend Python Разработчик</h3>
-                        <p data-ru="Интеграция платежных систем (криптовалютные транзакции и фиатные шлюзы). Разработка REST API для вебхуков, ведение детального логирования для финансового аудита и автоматизация процессов. Использую языковые модели (Claude) для генерации шаблонного кода, написания документации и code review — что сокращает время на рутинных задачах." 
-                           data-en="Integrated payment systems (cryptocurrency transactions and fiat gateways). Developed REST APIs for webhooks, detailed logging for financial auditing, and process automation. Using language models (Claude) for boilerplate generation, documentation writing, and code review — cutting time on routine tasks.">
-                            Интеграция платежных систем (криптовалютные транзакции и фиатные шлюзы). Разработка REST API для вебхуков, ведение детального логирования для финансового аудита и автоматизация процессов. Использую языковые модели (Claude) для генерации шаблонного кода, написания документации и code review — что сокращает время на рутинных задачах.
+
+            <div class="career-module">
+                <div class="career-chapters">
+                    <span class="career-chapters-label" data-ru="Выбери главу" data-en="Explore a chapter">Выбери главу</span>
+
+                    <button type="button" class="career-chapter is-active" data-chapter="0">
+                        <span class="career-chapter-date" data-ru="июн. 2025 – н.в." data-en="Jun 2025 – present">июн. 2025 – н.в.</span>
+                        <span class="career-chapter-name" data-ru="Контракт / Фриланс" data-en="Contract / Freelance">Контракт / Фриланс</span>
+                        <span class="career-chapter-role" data-ru="Backend Python Developer" data-en="Backend Python Developer">Backend Python Developer</span>
+                        <i data-lucide="arrow-right" class="career-chapter-arrow"></i>
+                    </button>
+
+                    <button type="button" class="career-chapter" data-chapter="1">
+                        <span class="career-chapter-date" data-ru="май 2024 – сент. 2025" data-en="May 2024 – Sep 2025">май 2024 – сент. 2025</span>
+                        <span class="career-chapter-name" data-ru="Игры" data-en="Games">Игры</span>
+                        <span class="career-chapter-role" data-ru="Unity Game Developer" data-en="Unity Game Developer">Unity Game Developer</span>
+                        <i data-lucide="arrow-right" class="career-chapter-arrow"></i>
+                    </button>
+
+                    <p class="career-chapter-footnote" data-ru="Разные проекты. Один и тот же интерес — строить." data-en="Different projects. The same instinct to build.">Разные проекты. Один и тот же интерес — строить.</p>
+                </div>
+
+                <div class="career-pages">
+                    <!-- Глава 0: Python / Контракт / Фриланс -->
+                    <div class="career-page is-active" data-page="0">
+                        <div class="career-page-header">
+                            <div>
+                                <h3 class="career-title" data-ru="Контракт / Фриланс" data-en="Contract / Freelance">Контракт / Фриланс</h3>
+                                <p class="career-position" data-ru="Backend Python Developer" data-en="Backend Python Developer">Backend Python Developer</p>
+                            </div>
+                            <div class="career-page-meta">
+                                <span class="career-page-location" data-ru="Удалённо" data-en="Remote">Удалённо</span>
+                                <span class="career-page-date" data-ru="июн. 2025 – н.в." data-en="Jun 2025 – present">июн. 2025 – н.в.</span>
+                            </div>
+                        </div>
+
+                        <p class="career-page-summary"
+                           data-ru="Фулстек на бэкенде: интеграция платёжных систем (крипто-транзакции и фиатные шлюзы), REST API для вебхуков и автоматизация процессов. В эту же главу входит отдельный проект для поликлиники ВГКП №4 — система обратной связи в Telegram, которую использует штат из 1500+ сотрудников."
+                           data-en="Backend-focused full-stack work: integrating payment systems (crypto transactions and fiat gateways), building REST APIs for webhooks, and automating routine processes. This chapter also includes a standalone project for City Clinic No. 4 (ВГКП №4) — a Telegram-based feedback system used by a staff of 1,500+.">
+                            Фулстек на бэкенде: интеграция платёжных систем (крипто-транзакции и фиатные шлюзы), REST API для вебхуков и автоматизация процессов. В эту же главу входит отдельный проект для поликлиники ВГКП №4 — система обратной связи в Telegram, которую использует штат из 1500+ сотрудников.
                         </p>
+
+                        <div class="career-details">
+                            <button type="button" class="career-details-toggle" aria-expanded="false">
+                                <span class="career-details-toggle-text">
+                                    <span class="career-details-label" data-ru="что сделано" data-en="the work behind it">что сделано</span>
+                                    <span class="career-details-count" data-ru="6 пунктов, которые я закрывал сам" data-en="6 things I built and owned here">6 пунктов, которые я закрывал сам</span>
+                                </span>
+                                <span class="career-details-plus"><i data-lucide="plus"></i></span>
+                            </button>
+                            <ul class="career-details-list">
+                                <li data-ru="Интеграция платёжных систем: криптовалютные транзакции и фиатные шлюзы" data-en="Integrated payment systems: crypto transactions and fiat gateways">Интеграция платёжных систем: криптовалютные транзакции и фиатные шлюзы</li>
+                                <li data-ru="REST API для вебхуков и детальное логирование для финансового аудита" data-en="REST APIs for webhooks and detailed logging for financial audits">REST API для вебхуков и детальное логирование для финансового аудита</li>
+                                <li data-ru="Автоматизация рутинных процессов в проде" data-en="Automated routine processes in production">Автоматизация рутинных процессов в проде</li>
+                                <li data-ru="Система обратной связи для поликлиники ВГКП №4 на Python в экосистеме Telegram" data-en="Feedback system for City Clinic No. 4 built with Python in the Telegram ecosystem">Система обратной связи для поликлиники ВГКП №4 на Python в экосистеме Telegram</li>
+                                <li data-ru="Запуск в организации со штатом 1500+ сотрудников, более 2000 отзывов от пользователей" data-en="Launched in an org of 1,500+ staff, 2,000+ user reviews">Запуск в организации со штатом 1500+ сотрудников, более 2000 отзывов от пользователей</li>
+                                <li data-ru="Использую Claude для шаблонного кода, документации и code review" data-en="Use Claude for boilerplate code, documentation, and code review">Использую Claude для шаблонного кода, документации и code review</li>
+                            </ul>
+                        </div>
+
+                        <div class="career-toolkit">
+                            <span class="career-toolkit-label" data-ru="в стеке" data-en="in the toolkit">в стеке</span>
+                            <span class="career-toolkit-list">Python · FastAPI · REST API · PostgreSQL · Redis · Telegram Bot API · Docker · Git</span>
+                        </div>
+                    </div>
+
+                    <!-- Глава 1: Игры -->
+                    <div class="career-page" data-page="1">
+                        <div class="career-page-header">
+                            <div>
+                                <h3 class="career-title" data-ru="Игры" data-en="Games">Игры</h3>
+                                <p class="career-position" data-ru="Unity Game Developer" data-en="Unity Game Developer">Unity Game Developer</p>
+                            </div>
+                            <div class="career-page-meta">
+                                <span class="career-page-location" data-ru="Распределённая команда" data-en="Distributed team">Распределённая команда</span>
+                                <span class="career-page-date" data-ru="май 2024 – сент. 2025" data-en="May 2024 – Sep 2025">май 2024 – сент. 2025</span>
+                            </div>
+                        </div>
+
+                        <p class="career-page-summary"
+                           data-ru="Разработка полноценной инди-игры в жанре Tower Defence на Unity: игровая логика на C#, сторонние библиотеки и работа в составе распределённой инди-команды из 10 специалистов."
+                           data-en="Developed a full-fledged indie Tower Defense game in Unity: gameplay logic in C#, third-party libraries, and collaboration within a distributed indie team of 10 people.">
+                            Разработка полноценной инди-игры в жанре Tower Defence на Unity: игровая логика на C#, сторонние библиотеки и работа в составе распределённой инди-команды из 10 специалистов.
+                        </p>
+
+                        <div class="career-details">
+                            <button type="button" class="career-details-toggle" aria-expanded="false">
+                                <span class="career-details-toggle-text">
+                                    <span class="career-details-label" data-ru="что сделано" data-en="the work behind it">что сделано</span>
+                                    <span class="career-details-count" data-ru="4 пункта, которые я закрывал сам" data-en="4 things I built and owned here">4 пункта, которые я закрывал сам</span>
+                                </span>
+                                <span class="career-details-plus"><i data-lucide="plus"></i></span>
+                            </button>
+                            <ul class="career-details-list">
+                                <li data-ru="Игровая механика Tower Defence на классах Unity" data-en="Tower Defense gameplay mechanics built on Unity classes">Игровая механика Tower Defence на классах Unity</li>
+                                <li data-ru="Интеграция сторонних библиотек под задачи проекта" data-en="Integrated third-party libraries for project-specific needs">Интеграция сторонних библиотек под задачи проекта</li>
+                                <li data-ru="Балансировка волн противников и прогрессии сложности" data-en="Balanced enemy waves and difficulty progression">Балансировка волн противников и прогрессии сложности</li>
+                                <li data-ru="Совместная разработка в распределённой инди-команде из 10 человек" data-en="Collaborative development in a distributed 10-person indie team">Совместная разработка в распределённой инди-команде из 10 человек</li>
+                            </ul>
+                        </div>
+
+                        <div class="career-toolkit">
+                            <span class="career-toolkit-label" data-ru="в стеке" data-en="in the toolkit">в стеке</span>
+                            <span class="career-toolkit-list">Unity · C# · Tower Defence · Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section id="github-activity" class="section">
+            <h2 class="section-title" data-ru="Активность на GitHub" data-en="GitHub activity">Активность на GitHub</h2>
+
+            <div class="gh-card" id="gh-activity-card" data-username="themk-ctrl" data-since="2026-06-01">
+                <div class="gh-card-header">
+                    <h3 class="gh-headline">
+                        <span class="gh-headline-count" id="gh-total-count">…</span>
+                        <span data-ru="контрибуций на GitHub с июня 2026." data-en="contributions on GitHub since Jun 2026.">контрибуций на GitHub с июня 2026.</span>
+                    </h3>
+                    <a class="gh-profile-link" id="gh-profile-link" href="https://github.com/themk-ctrl" target="_blank" rel="noopener">
+                        @themk-ctrl <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
+
+                <div class="gh-stats">
+                    <div class="gh-stat">
+                        <span class="gh-stat-label" data-ru="Активных дней" data-en="Active days">Активных дней</span>
+                        <span class="gh-stat-value" id="gh-active-days">—</span>
+                    </div>
+                    <div class="gh-stat">
+                        <span class="gh-stat-label" data-ru="Самая длинная серия" data-en="Longest streak">Самая длинная серия</span>
+                        <span class="gh-stat-value" id="gh-longest-streak">—</span>
+                    </div>
+                    <div class="gh-stat">
+                        <span class="gh-stat-label" data-ru="Самый активный день" data-en="Busiest day">Самый активный день</span>
+                        <span class="gh-stat-value" id="gh-busiest-day">—</span>
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date" data-ru="июн. 2024 – авг. 2024" data-en="Jun 2024 – Aug 2024">июн. 2025 – авг. 2025</span>
-                        <span class="timeline-org" data-ru="ВГКП №4" data-en="Voronezh Clinic №4">ВГКП №4</span>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 data-ru="Backend Стажер-разработчик" data-en="Backend Developer Intern">Backend Стажер-разработчик</h3>
-                        <p data-ru="Проектирование и разработка крупной системы обратной связи на Python в экосистеме Telegram. Работа в команде над масштабируемой архитектурой в организации со штатом более 1500 сотрудников. Проект успешно запущен с высоким уровнем удовлетворенности пользователей (более 2000 отзывов)." 
-                           data-en="Designed and developed a large-scale feedback system using Python within the Telegram ecosystem. Collaborated in a team of developers in an organization with over 1,500 employees. Successfully launched with 2,000+ positive user reviews.">
-                            Проектирование и разработка крупной системы обратной связи на Python в экосистеме Telegram. Работа в команде над масштабируемой архитектурой в организации со штатом более 1500 сотрудников. Проект успешно запущен с высоким уровнем удовлетворенности пользователей (более 2000 отзывов).
-                        </p>
-                    </div>
+                <div class="gh-bars" id="gh-bars" aria-hidden="true"></div>
+
+                <div class="gh-heatmap-wrap">
+                    <div class="gh-heatmap" id="gh-heatmap"></div>
+                </div>
+                <div class="gh-heatmap-scroll">
+                    <button type="button" class="gh-scroll-arrow" data-dir="-1" aria-label="scroll left"><i data-lucide="chevron-left"></i></button>
+                    <div class="gh-scroll-track"><div class="gh-scroll-thumb" id="gh-scroll-thumb"></div></div>
+                    <button type="button" class="gh-scroll-arrow" data-dir="1" aria-label="scroll right"><i data-lucide="chevron-right"></i></button>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date" data-ru="май 2024 – дек. 2025" data-en="May 2024 – Dec 2025">май 2024 – дек. 2025</span>
-                        <span class="timeline-org" data-ru="Фриланс / Контракт" data-en="Freelance / Contract">Фриланс / Контракт</span>
-                    </div>
-                    <div class="timeline-content">
-                        <h3 data-ru="Unity-разработчик" data-en="Unity Game Developer">Unity-разработчик</h3>
-                        <p data-ru="Разработка полноценной инди-игры в жанре Tower Defence с использованием классов Unity и сторонних библиотек. Опыт работы в составе распределенной инди-команды из 10 специалистов." 
-                           data-en="Developed a full-fledged indie game in the Tower Defense genre utilizing Unity classes and third-party libraries. Gained team-working experience in a distributed indie-team of 10 people.">
-                            Разработка полноценной инди-игры в жанре Tower Defence с использованием классов Unity и сторонних библиотек. Опыт работы в составе распределенной инди-команды из 10 специалистов.
-                        </p>
-                    </div>
+                <div class="gh-card-footer">
+                    <span id="gh-range-label" data-ru="загрузка…" data-en="loading…">загрузка…</span>
+                    <span class="gh-legend">
+                        <span data-ru="Меньше" data-en="Less">Меньше</span>
+                        <i class="gh-legend-box" data-level="0"></i>
+                        <i class="gh-legend-box" data-level="1"></i>
+                        <i class="gh-legend-box" data-level="2"></i>
+                        <i class="gh-legend-box" data-level="3"></i>
+                        <i class="gh-legend-box" data-level="4"></i>
+                        <span data-ru="Больше" data-en="More">Больше</span>
+                    </span>
                 </div>
+                <p class="gh-live-note" data-ru="Доска обновляется автоматически при каждом открытии страницы — данные берутся напрямую из публичного профиля GitHub." data-en="This board refreshes automatically on every page load — data is pulled live from the public GitHub profile.">Доска обновляется автоматически при каждом открытии страницы — данные берутся напрямую из публичного профиля GitHub.</p>
             </div>
         </section>
 
@@ -2506,9 +3247,9 @@ html, body {
                         </div>
                     </div>
                     <div class="cert-featured-tags">
-                        <span class="tag">ООП</span>
-                        <span class="tag">Алгоритмы</span>
-                        <span class="tag">Строгая типизация</span>
+                        <span class="tag" data-ru="ООП" data-en="OOP">ООП</span>
+                        <span class="tag" data-ru="Алгоритмы" data-en="Algorithms">Алгоритмы</span>
+                        <span class="tag" data-ru="Строгая типизация" data-en="Strong typing">Строгая типизация</span>
                     </div>
                 </div>
             </div>
@@ -2534,7 +3275,7 @@ html, body {
                         </div>
                         <div class="cert-featured-meta-item">
                             <span class="cert-meta-label" data-ru="Номер" data-en="Number">Номер</span>
-                            <span class="cert-meta-value">ПВ-25-10</span>
+                            <span class="cert-meta-value" data-ru="ПВ-25-10" data-en="PV-25-10">ПВ-25-10</span>
                         </div>
                         <div class="cert-featured-meta-item">
                             <span class="cert-meta-label" data-ru="Выдан" data-en="Issued">Выдан</span>
@@ -2544,8 +3285,8 @@ html, body {
                     <div class="cert-featured-tags">
                         <span class="tag">Python</span>
                         <span class="tag">C#</span>
-                        <span class="tag">Веб-дизайн</span>
-                        <span class="tag">Отлично</span>
+                        <span class="tag" data-ru="Веб-дизайн" data-en="Web design">Веб-дизайн</span>
+                        <span class="tag" data-ru="Отлично" data-en="Excellent">Отлично</span>
                     </div>
                 </div>
             </div>
@@ -2584,8 +3325,8 @@ html, body {
                     </div>
                     <div class="cert-featured-tags">
                         <span class="tag">Python</span>
-                        <span class="tag">Алгоритмы</span>
-                        <span class="tag">Яндекс EdTech</span>
+                        <span class="tag" data-ru="Алгоритмы" data-en="Algorithms">Алгоритмы</span>
+                        <span class="tag" data-ru="Яндекс EdTech" data-en="Yandex EdTech">Яндекс EdTech</span>
                     </div>
                 </div>
             </div>
@@ -2650,8 +3391,8 @@ html, body {
                         </div>
                         <div class="cert-featured-tags">
                             <span class="tag">Python</span>
-                            <span class="tag">Алгоритмы</span>
-                            <span class="tag">Яндекс EdTech</span>
+                            <span class="tag" data-ru="Алгоритмы" data-en="Algorithms">Алгоритмы</span>
+                            <span class="tag" data-ru="Яндекс EdTech" data-en="Yandex EdTech">Яндекс EdTech</span>
                         </div>
                     </div>
                     <div class="cert-text-slide">
@@ -2675,8 +3416,8 @@ html, body {
                         </div>
                         <div class="cert-featured-tags">
                             <span class="tag">Python</span>
-                            <span class="tag">ООП</span>
-                            <span class="tag">Исключения</span>
+                            <span class="tag" data-ru="ООП" data-en="OOP">ООП</span>
+                            <span class="tag" data-ru="Исключения" data-en="Exceptions">Исключения</span>
                         </div>
                     </div>
                 </div>
@@ -2743,7 +3484,7 @@ html, body {
                         <div class="cert-featured-tags">
                             <span class="tag">HTML5</span>
                             <span class="tag">CSS3</span>
-                            <span class="tag">Адаптивная верстка</span>
+                            <span class="tag" data-ru="Адаптивная верстка" data-en="Responsive layout">Адаптивная верстка</span>
                         </div>
                     </div>
                     <div class="cert-text-slide">
@@ -2803,9 +3544,9 @@ html, body {
                         </div>
                     </div>
                     <div class="cert-featured-tags">
-                        <span class="tag">Английский</span>
+                        <span class="tag" data-ru="Английский" data-en="English">Английский</span>
                         <span class="tag">Gateway B1+</span>
-                        <span class="tag">Воронеж</span>
+                        <span class="tag" data-ru="Воронеж" data-en="Voronezh">Воронеж</span>
                     </div>
                 </div>
             </div>
@@ -2997,6 +3738,10 @@ html, body {
                 border-radius: 8px;
                 animation: navFlashPulse 1.4s ease;
             }
+            .career-page.nav-flash .career-title {
+                border-radius: 8px;
+                animation: navFlashPulse 1.4s ease;
+            }
         </style>
     </main>
 
@@ -3153,13 +3898,14 @@ html, body {
                 if (!isMobile()) closeMobileMenu();
             });
 
-            // Переход к конкретному пункту опыта с подсветкой
+            // Переход к конкретной главе опыта с подсветкой
             nav.querySelectorAll('[data-job-index]').forEach(function(link) {
                 link.addEventListener('click', function() {
                     closeMobileMenu();
                     var idx = parseInt(link.getAttribute('data-job-index'), 10);
-                    var items = document.querySelectorAll('#experience .timeline-item');
-                    var target = items[idx];
+                    var chapterBtn = document.querySelector('#experience .career-chapter[data-chapter="' + idx + '"]');
+                    if (chapterBtn) chapterBtn.click();
+                    var target = document.querySelector('#experience .career-page[data-page="' + idx + '"]');
                     if (!target) return;
                     setTimeout(function() {
                         target.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3223,6 +3969,244 @@ html, body {
     </script>
 
     <script>
+        // --- Живая доска активности GitHub (gh-card) ---
+        // Данные берутся из публичного прокси github-contributions-api.jogruber.de,
+        // который отражает реальный профиль GitHub без токенов и бэкенда.
+        (function() {
+            var card = document.getElementById('gh-activity-card');
+            if (!card) return;
+
+            var username = card.getAttribute('data-username');
+            var sinceStr = card.getAttribute('data-since');
+            var since = new Date(sinceStr + 'T00:00:00Z');
+
+            var elTotal = document.getElementById('gh-total-count');
+            var elActiveDays = document.getElementById('gh-active-days');
+            var elStreak = document.getElementById('gh-longest-streak');
+            var elBusiest = document.getElementById('gh-busiest-day');
+            var elBars = document.getElementById('gh-bars');
+            var elHeatmap = document.getElementById('gh-heatmap');
+            var elRange = document.getElementById('gh-range-label');
+            var wrap = card.querySelector('.gh-heatmap-wrap');
+            var thumb = document.getElementById('gh-scroll-thumb');
+            var track = card.querySelector('.gh-scroll-track');
+
+            var monthNamesRu = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+            var monthNamesEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+            var langState = (document.documentElement.getAttribute('lang') || 'ru').indexOf('en') === 0 ? 'en' : 'ru';
+
+            function currentLang() {
+                return langState;
+            }
+
+            function fmtDate(d) {
+                var lang = currentLang();
+                var day = d.getUTCDate();
+                var month = (lang === 'en' ? monthNamesEn : monthNamesRu)[d.getUTCMonth()];
+                return day + ' ' + month + ' ' + d.getUTCFullYear();
+            }
+
+            function render(data) {
+                var all = data.contributions || [];
+                var days = all.filter(function(c) {
+                    return new Date(c.date + 'T00:00:00Z') >= since;
+                });
+                // API с параметром y=all не гарантирует хронологический порядок
+                // между годами, поэтому сортируем сами перед любыми расчётами.
+                days.sort(function(a, b) {
+                    return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
+                });
+
+                if (!days.length) {
+                    renderError();
+                    return;
+                }
+
+                // --- Сводные показатели ---
+                var total = 0, activeDays = 0, longestStreak = 0, curStreak = 0;
+                var busiest = days[0];
+                days.forEach(function(d) {
+                    total += d.count;
+                    if (d.count > 0) {
+                        activeDays++;
+                        curStreak++;
+                        if (curStreak > longestStreak) longestStreak = curStreak;
+                    } else {
+                        curStreak = 0;
+                    }
+                    if (d.count > busiest.count) busiest = d;
+                });
+
+                elTotal.textContent = total.toLocaleString(currentLang() === 'en' ? 'en-US' : 'ru-RU');
+                elActiveDays.textContent = activeDays;
+                elStreak.textContent = longestStreak + (currentLang() === 'en' ? (longestStreak === 1 ? ' day' : ' days') : (longestStreak === 1 ? ' день' : (longestStreak < 5 ? ' дня' : ' дней')));
+                var busiestDate = new Date(busiest.date + 'T00:00:00Z');
+                elBusiest.textContent = busiest.count + (currentLang() === 'en' ? ' on ' : ' — ') + fmtDate(busiestDate);
+
+                // --- Месячные столбцы ---
+                var byMonth = {};
+                var order = [];
+                days.forEach(function(d) {
+                    var key = d.date.slice(0, 7);
+                    if (!(key in byMonth)) { byMonth[key] = 0; order.push(key); }
+                    byMonth[key] += d.count;
+                });
+                var maxMonth = Math.max.apply(null, order.map(function(k) { return byMonth[k]; }).concat([1]));
+                elBars.innerHTML = '';
+                order.forEach(function(key) {
+                    var parts = key.split('-');
+                    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1;
+                    var label = (currentLang() === 'en' ? monthNamesEn : monthNamesRu)[m] + (m === 0 ? " '" + String(y).slice(2) : '');
+                    var h = Math.max(3, Math.round((byMonth[key] / maxMonth) * 100));
+                    var col = document.createElement('div');
+                    col.className = 'gh-bar-col';
+                    col.title = byMonth[key] + ' · ' + key;
+                    col.innerHTML = '<div class="gh-bar" style="height:' + h + '%"></div><span class="gh-bar-label">' + label + '</span>';
+                    elBars.appendChild(col);
+                });
+
+                // --- Тепловая карта (недели как столбцы, Вс-Сб как строки) ---
+                elHeatmap.innerHTML = '';
+                var first = new Date(days[0].date + 'T00:00:00Z');
+                var monthKey = '', grid = null;
+                days.forEach(function(d) {
+                    var date = new Date(d.date + 'T00:00:00Z');
+                    var key = d.date.slice(0, 7);
+                    if (key !== monthKey) {
+                        monthKey = key;
+                        var box = document.createElement('div');
+                        box.className = 'gh-month';
+                        var name = document.createElement('span');
+                        name.textContent = (currentLang() === 'en' ? monthNamesEn : monthNamesRu)[date.getUTCMonth()] + " '" + key.slice(2, 4);
+                        grid = document.createElement('div');
+                        grid.className = 'gh-month-grid';
+                        box.appendChild(grid);
+                        box.appendChild(name);
+                        elHeatmap.appendChild(box);
+                        for (var p = 0; p < date.getUTCDay(); p++) grid.appendChild(document.createElement('i'));
+                    }
+                    var cell = document.createElement('div');
+                    cell.className = 'gh-day';
+                    cell.setAttribute('data-level', d.level || 0);
+                    cell.title = d.count + ' · ' + d.date;
+                    grid.appendChild(cell);
+                });
+
+                var last = new Date(days[days.length - 1].date + 'T00:00:00Z');
+                elRange.textContent = fmtDate(first) + ' — ' + fmtDate(last);
+
+                requestAnimationFrame(function() {
+                    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+                    syncThumb();
+                });
+
+                if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+            }
+
+            function renderError() {
+                card.classList.add('gh-error');
+                elTotal.textContent = '—';
+                elRange.textContent = currentLang() === 'en'
+                    ? 'Could not load live data right now.'
+                    : 'Не удалось загрузить данные прямо сейчас.';
+            }
+
+            function syncThumb() {
+                if (!wrap || !thumb || !track) return;
+                var ratio = wrap.clientWidth / wrap.scrollWidth;
+                if (!isFinite(ratio) || ratio >= 1) {
+                    thumb.style.width = '100%';
+                    thumb.style.left = '0';
+                    return;
+                }
+                var trackWidth = track.clientWidth;
+                var thumbWidth = Math.max(30, ratio * trackWidth);
+                var maxScroll = wrap.scrollWidth - wrap.clientWidth;
+                var pct = maxScroll > 0 ? wrap.scrollLeft / maxScroll : 0;
+                thumb.style.width = thumbWidth + 'px';
+                thumb.style.left = pct * (trackWidth - thumbWidth) + 'px';
+            }
+
+            if (wrap) wrap.addEventListener('scroll', syncThumb, { passive: true });
+            window.addEventListener('resize', syncThumb);
+
+            card.querySelectorAll('.gh-scroll-arrow').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    if (!wrap) return;
+                    var dir = parseInt(btn.getAttribute('data-dir'), 10);
+                    wrap.scrollBy({ left: dir * 160, behavior: 'smooth' });
+                });
+            });
+
+            var lastData = null;
+
+            function load() {
+                var url = 'https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(username) + '?y=all';
+                fetch(url)
+                    .then(function(res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function(data) {
+                        lastData = data;
+                        card.classList.remove('gh-error');
+                        render(data);
+                    })
+                    .catch(function() {
+                        if (lastData) { render(lastData); return; }
+                        renderError();
+                    });
+            }
+
+            load();
+            // "Живое" обновление: подтягиваем свежие данные каждые 5 минут,
+            // пока вкладка открыта, и сразу при возврате на вкладку.
+            setInterval(load, 5 * 60 * 1000);
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') load();
+            });
+
+            // Переотрисовка чисел/дат при переключении языка сайта (RU/EN)
+            ['lang-toggle', 'lang-toggle-mobile'].forEach(function(id) {
+                var btn = document.getElementById(id);
+                if (!btn) return;
+                btn.addEventListener('click', function() {
+                    langState = langState === 'en' ? 'ru' : 'en';
+                    setTimeout(function() { if (lastData) render(lastData); }, 0);
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        // --- Переключение глав опыта работы (career-module) ---
+        (function() {
+            var chapters = document.querySelectorAll('#experience .career-chapter');
+            var pages = document.querySelectorAll('#experience .career-page');
+            if (!chapters.length || !pages.length) return;
+
+            chapters.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var idx = btn.getAttribute('data-chapter');
+                    chapters.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+                    pages.forEach(function(p) {
+                        p.classList.toggle('is-active', p.getAttribute('data-page') === idx);
+                    });
+                });
+            });
+
+            // --- Аккордеон "что сделано / the work behind it" ---
+            document.querySelectorAll('#experience .career-details-toggle').forEach(function(toggle) {
+                toggle.addEventListener('click', function() {
+                    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+                    toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                });
+            });
+        })();
+    </script>
+
+    <script>
         // --- Фильтрация сертификатов по категории ---
         (function() {
             var buttons = document.querySelectorAll('.cert-filter-btn');
@@ -3279,5 +4263,328 @@ html, body {
             });
         })();
     </script>
+<style id="liquid-glass">
+:root{--lg-bg:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 55%,rgba(148,163,184,.14));--lg-edge:rgba(100,116,139,.28);--lg-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -8px 14px -10px rgba(100,116,139,.45),0 8px 24px rgba(15,23,42,.1);--accent-color:var(--text-primary)}
+@media (prefers-color-scheme:dark){:root{--lg-bg:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 55%,rgba(255,255,255,.09));--lg-edge:rgba(255,255,255,.22);--lg-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -8px 14px -10px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35)}}
+.career-module{--career-accent:var(--text-primary)!important;--career-accent-soft:rgba(148,163,184,.12)!important}
+.gh-card{--gh-accent:var(--text-primary)!important;--gh-l1:color-mix(in srgb,var(--text-primary) 14%,transparent)!important;--gh-l2:color-mix(in srgb,var(--text-primary) 26%,transparent)!important;--gh-l3:color-mix(in srgb,var(--text-primary) 40%,transparent)!important;--gh-l4:color-mix(in srgb,var(--text-primary) 56%,transparent)!important}
+.career-details,.career-details-plus,.gh-bar,.gh-scroll-thumb,.tg-avatar,.tg-row-user .tg-msg-bubble,.p2p-bubble.sent,.peer-input-area button,.p2p-ctrl-btn.active,.project-card.demo-active .minimal-demo-btn,.projects-tabs button.active,.graduate-badge{background:var(--lg-bg)!important;border:1px solid var(--lg-edge)!important;box-shadow:var(--lg-shadow)!important;backdrop-filter:blur(14px) saturate(180%)!important;-webkit-backdrop-filter:blur(14px) saturate(180%)!important}
+.career-details-plus,.gh-bar,.graduate-badge,.projects-tabs button.active{color:var(--text-primary)!important}
+.tg-avatar,.tg-row-user .tg-msg-bubble,.p2p-bubble.sent,.peer-input-area button,.p2p-ctrl-btn.active,.project-card.demo-active .minimal-demo-btn{color:#0f172a!important;--lg-bg:linear-gradient(135deg,rgba(255,255,255,.7),rgba(148,163,184,.16));--lg-edge:rgba(100,116,139,.3);--lg-shadow:inset 0 1px 1px #fff,inset 0 -8px 14px -10px rgba(100,116,139,.5),0 6px 18px rgba(15,23,42,.1)}
+.tg-avatar *,.tg-row-user .tg-msg-bubble *,.p2p-bubble.sent *,.peer-input-area button *{color:#0f172a!important}
+.tg-bot-status,.peer-typing,.tg-kb-btn{color:#475569!important}
+.gh-scroll-thumb{background:color-mix(in srgb,var(--text-primary) 22%,transparent)!important}
+.peer-input-area button:hover{filter:brightness(.95)}
+@keyframes navFlashPulse{0%,100%{box-shadow:0 0 0 0 rgba(148,163,184,0)}20%{box-shadow:0 0 0 4px rgba(148,163,184,.4)}}
+</style>
+<style id="glass-minimal">
+.career-details{background:color-mix(in srgb,var(--text-primary) 3%,transparent)!important;border:1px solid color-mix(in srgb,var(--text-primary) 10%,transparent)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 20px rgba(0,0,0,.06)!important}
+@media (prefers-color-scheme:dark){.career-details{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 20px rgba(0,0,0,.35)!important}}
+.career-details::before,.career-details::after{display:none!important}
+</style>
+<style id="glass-apple">
+.career-details{border-radius:30px!important;border:1px solid rgba(160,165,180,.35)!important;
+background:radial-gradient(60% 45% at var(--g1) 108%,rgba(255,90,120,.22),transparent 70%),radial-gradient(60% 45% at var(--g2) 112%,rgba(190,80,240,.2),transparent 70%),radial-gradient(55% 45% at var(--g3) 106%,rgba(70,110,255,.22),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(200,210,230,.18))!important;
+backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px #fff,inset 0 0 14px 2px rgba(255,255,255,.9),inset 0 0 28px rgba(120,135,170,.16),0 18px 40px -12px rgba(30,40,80,.22),0 2px 8px rgba(30,40,80,.08)!important}
+@media (prefers-color-scheme:dark){.career-details{border-color:rgba(255,255,255,.16)!important;
+background:radial-gradient(60% 45% at var(--g1) 108%,rgba(255,70,100,.35),transparent 70%),radial-gradient(60% 45% at var(--g2) 112%,rgba(180,50,230,.32),transparent 70%),radial-gradient(55% 45% at var(--g3) 106%,rgba(50,90,255,.35),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07))!important;
+box-shadow:inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.55),inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.3),inset 0 0 18px rgba(255,255,255,.1),0 18px 40px -12px rgba(0,0,0,.6)!important}}
+@property --g1{syntax:"<percentage>";inherits:false;initial-value:8%}
+@property --g2{syntax:"<percentage>";inherits:false;initial-value:55%}
+@property --g3{syntax:"<percentage>";inherits:false;initial-value:96%}
+@property --gs{syntax:"<percentage>";inherits:false;initial-value:-30%}
+@keyframes glassFlow{to{--g1:62%;--g2:18%;--g3:42%}}
+@keyframes glassSheen{0%{--gs:-30%}55%,100%{--gs:130%}}
+.career-details{animation:glassFlow 7s ease-in-out infinite alternate}
+/* блик, скользящий по стеклу */
+.career-details::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:inherit;pointer-events:none;z-index:0!important;
+background:linear-gradient(115deg,transparent calc(var(--gs) - 18%),rgba(255,255,255,.75) var(--gs),transparent calc(var(--gs) + 18%))!important;animation:glassSheen 6s ease-in-out infinite}
+@media (prefers-color-scheme:dark){.career-details::after{opacity:.14}}
+@media (prefers-reduced-motion:reduce){.career-details,.career-details::after{animation:none}}
+</style>
+<style id="glass-border">
+@property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes borderTurn{to{--ba:360deg}}
+.career-details::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:inherit;pointer-events:none;z-index:0!important;mix-blend-mode:normal!important;opacity:1!important;padding:2px!important;
+background:conic-gradient(from var(--ba),#ff5a78,#be50f0,#466eff,#5ac8fa,#ffb45a,#ff5a78)!important;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borderTurn 5s linear infinite}
+@media (prefers-reduced-motion:reduce){.career-details::before{animation:none}}
+</style>
+<style id="gh-months">
+#gh-heatmap{display:flex!important;gap:12px;width:max-content}
+.gh-month{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--text-secondary)}
+.gh-month-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px}
+.gh-card .gh-day,.gh-card .gh-legend-box{width:11px;height:11px;border:0!important;box-shadow:none!important;border-radius:3px;--c:#000;background:color-mix(in srgb,var(--c) 7%,transparent)!important}
+.gh-card .gh-day[data-level="1"],.gh-card .gh-legend-box[data-level="1"]{background:color-mix(in srgb,var(--c) 30%,transparent)!important}
+.gh-card .gh-day[data-level="2"],.gh-card .gh-legend-box[data-level="2"]{background:color-mix(in srgb,var(--c) 52%,transparent)!important}
+.gh-card .gh-day[data-level="3"],.gh-card .gh-legend-box[data-level="3"]{background:color-mix(in srgb,var(--c) 76%,transparent)!important}
+.gh-card .gh-day[data-level="4"],.gh-card .gh-legend-box[data-level="4"]{background:color-mix(in srgb,var(--c) 100%,transparent)!important}
+@media (prefers-color-scheme:dark){.gh-card .gh-day,.gh-card .gh-legend-box{--c:#fff}}
+</style>
+<style id="gh-bars-black">
+.gh-card .gh-bar{background:#000!important;border:0!important;box-shadow:none!important}
+.gh-card .gh-bar::before,.gh-card .gh-bar::after{display:none!important}
+@media (prefers-color-scheme:dark){.gh-card .gh-bar{background:#fff!important}}
+</style>
+<style id="smooth-open">
+#experience .career-details-list{max-height:0!important;transition:max-height .6s cubic-bezier(.32,.72,0,1),margin-top .6s cubic-bezier(.32,.72,0,1)!important}
+#experience .career-details-toggle[aria-expanded="true"]+.career-details-list{max-height:var(--h,1000px)!important}
+#experience .career-details-list li{opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .35s ease}
+#experience .career-details-toggle[aria-expanded="true"]+.career-details-list li{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.32,.72,0,1)}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(1){transition-delay:0.045s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(2){transition-delay:0.090s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(3){transition-delay:0.135s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(4){transition-delay:0.180s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(5){transition-delay:0.225s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(6){transition-delay:0.270s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(7){transition-delay:0.315s}
+#experience [aria-expanded="true"]+.career-details-list li:nth-child(8){transition-delay:0.360s}
+#experience .career-details-plus{transition:transform .6s cubic-bezier(.32,.72,0,1)!important}
+@media (prefers-reduced-motion:reduce){#experience .career-details-list,#experience .career-details-list li,#experience .career-details-plus{transition:none!important}}
+</style>
+<script>
+(()=>{const size=()=>document.querySelectorAll('#experience .career-details-list').forEach(l=>l.style.setProperty('--h',l.scrollHeight+'px'));
+document.querySelectorAll('#experience .career-details-toggle').forEach(t=>t.addEventListener('click',size,true));
+addEventListener('resize',size);})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+#me{background:#000;color:#fff;padding:64px 20px 96px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#me a{color:#fff;text-decoration:none}
+.me-card{max-width:486px;margin:0 auto}
+.me-card header,.me-card footer,.me-card nav{display:flex;justify-content:space-between;align-items:flex-start;font-size:20px;line-height:1.05}
+.me-photo{display:block;width:100%;aspect-ratio:486/388;object-fit:cover;margin:66px 0 30px}
+#me h2{font:400 64px/1 Caveat,cursive;color:#fff;margin:0 0 26px;letter-spacing:.04em;text-align:left}
+.me-card p{font-size:18.5px;line-height:1.3;text-transform:uppercase;margin:0 0 36px;color:#fff}
+.me-card nav{text-transform:uppercase;align-items:center;margin-bottom:28px}
+.me-card nav i{font-style:normal;color:#666;font-size:40px;vertical-align:middle}
+.me-road{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:900px;margin:96px auto 0}
+.me-road ol{list-style:none;margin:0;padding:0;border-left:1px solid #333}
+.me-road li{position:relative;padding:0 0 56px 28px;opacity:.35;transition:opacity .4s}
+.me-road li.on{opacity:1}
+.me-road li::before{content:"✶";position:absolute;left:-9px;top:0;background:#000;line-height:24px}
+.me-road b{font:400 34px/1 Caveat,cursive}
+.me-road h4{margin:8px 0;font-size:18px;text-transform:uppercase;color:#fff}
+.me-road p{margin:0;color:#bbb;line-height:1.4}
+.me-road figure{margin:0;position:sticky;top:110px;align-self:start}
+.me-road figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .35s}
+@media (max-width:700px){.me-road{grid-template-columns:1fr}.me-road figure{order:-1;top:80px;z-index:2;background:#000}.me-road figure img{aspect-ratio:16/10}}
+</style>
+<script>
+(()=>{const pic=document.getElementById('me-side'),items=[...document.querySelectorAll('.me-road li')];
+pic.onerror=()=>{pic.src='img/ava.jpg';pic.onerror=null;};
+const show=li=>{if(li.classList.contains('on'))return;items.forEach(x=>x.classList.toggle('on',x===li));
+pic.style.opacity=0;setTimeout(()=>{pic.onerror=()=>{pic.onerror=null;pic.src='img/ava.jpg'};pic.src=li.dataset.img;pic.style.opacity=1},250)};
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&show(x.target)),{rootMargin:'-45% 0px -45% 0px'});
+items.forEach(li=>{io.observe(li);li.onmouseenter=()=>show(li)});items[0].classList.add('on');
+const clock=()=>document.getElementById('me-time').textContent='online, '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+clock();setInterval(clock,30000);})();
+</script>
+<style id="me-compact">
+#me{background:transparent;color:var(--text-primary);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;padding-left:0;padding-right:0}
+#me .me-card{max-width:none;margin:0;background:#000;color:#fff;border-radius:0;padding:20px;display:flex;flex-direction:column}
+#me .me-card header,#me .me-card footer,#me .me-card nav{font-size:12px;line-height:1.2}
+#me .me-photo{width:58%;aspect-ratio:5/4;margin:20px 0 14px;border-radius:0}
+#me h2{font-size:34px;margin-bottom:10px}
+#me .me-card p{font-size:11.5px;line-height:1.4;margin-bottom:16px}
+#me .me-card nav{margin-bottom:12px}
+#me .me-card nav i{font-size:22px}
+#me .me-card footer{margin-top:auto}
+#me .me-road{grid-template-columns:1.3fr 1fr;gap:16px;margin:0;max-width:none;align-content:center}
+#me .me-road li{padding:0 0 12px 20px;color:var(--text-primary)}
+#me .me-road li::before{background:var(--bg-primary,transparent)}
+#me .me-road b{font-size:21px}
+#me .me-road h4{margin:2px 0;font-size:12px;color:var(--text-primary)}
+#me .me-road p{font-size:12px;color:var(--text-secondary)}
+#me .me-road figure{position:static;align-self:center}
+#me .me-road figure img{border-radius:0}
+@media (max-width:700px){#me{grid-template-columns:1fr;padding-left:16px;padding-right:16px}#me .me-road figure{order:0;background:none}#me .me-road figure img{aspect-ratio:4/5}}
+</style>
+<style id="me-fonts">
+#me h2{font-family:"Caveat",cursive!important;font-weight:400!important;font-style:normal!important}
+.me-road,.me-road li,.me-road b,.me-road h4,.me-road p{font-family:var(--me-font,inherit)!important}
+.me-road b{font-weight:700!important;font-size:15px!important}
+</style>
+<script>document.querySelector('.me-road').style.setProperty('--me-font',getComputedStyle(document.body).fontFamily);</script>
+<style id="me-thin">#me h2{font-weight:300!important;-webkit-text-stroke:.7px #000}</style>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+<style id="me-amatic">#me h2{font-family:"Amatic SC",cursive!important;font-weight:400!important;-webkit-text-stroke:0!important;font-size:32px!important}</style>
+<style id="me-photo-wide">
+#me .me-photo{width:100%!important;aspect-ratio:auto!important;flex:1 1 0;height:0;min-height:300px;object-fit:cover;object-position:50% 30%;margin:20px 0 24px}
+#me h2{margin:0 0 14px!important}
+#me .me-card p{margin-bottom:22px}
+#me .me-card nav{margin-bottom:28px}
+#me .me-card footer{margin-top:0}
+</style>
+<style id="me-cap-css">
+#me-cap{margin-top:12px;font-size:13px;line-height:1.55;color:var(--text-secondary);min-height:8em;transition:opacity .25s}
+</style>
+<script>
+(()=>{const cap=document.getElementById('me-cap'),items=[...document.querySelectorAll('.me-road li')],
+t=['Время первых экспериментов: C# и своя игра, в которую можно было поиграть.',
+'От игр к задачам из жизни: система отзывов, которой пользуется городская поликлиника.',
+'Первый проект, который принёс деньги: VPN, написанный с нуля и проданный за $1000.',
+'Командная разработка: игровая логика, баланс волн и работа вместе с 10 людьми.',
+'Переход в бэкенд: платежи, API и код, который работает в проде.',
+'Соединяю всё вместе: серверы, интерфейсы и AI-инструменты, чтобы делать быстрее и лучше.'];
+const en=['The first experiments: C# and a game of my own that you could actually play.','From games to real-life tasks: a feedback system used by a city clinic.','The first project that made money: a VPN written from scratch and sold for $1000.'];
+const set=()=>{const i=Math.max(0,items.findIndex(x=>x.classList.contains('on')));cap.style.opacity=0;setTimeout(()=>{cap.textContent=(document.documentElement.dataset.me==='en'?en:t)[i];cap.style.opacity=1},250);};
+new MutationObserver(set).observe(document.querySelector('.me-road ol'),{subtree:true,attributeFilter:['class']});set();})();
+</script>
+<style id="me-hover">
+#me .me-photo{border-radius:12px!important}
+#me .me-road{position:relative}
+#me .me-road li{cursor:pointer;outline:0}
+#me .me-road figure{position:absolute!important;right:0;top:0;width:min(250px,60%);box-sizing:border-box;padding:16px;text-align:center;z-index:5;
+border-radius:22px;background:color-mix(in srgb,var(--bg-primary,Canvas) 82%,transparent);border:1px solid rgba(140,145,160,.3);
+backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 40px rgba(0,0,0,.18);
+opacity:0;visibility:hidden;scale:.94;transition:opacity .3s,scale .35s cubic-bezier(.32,.72,0,1),top .4s cubic-bezier(.32,.72,0,1),visibility .3s}
+#me .me-road figure.show{opacity:1;visibility:visible;scale:1}
+#me .me-road figure img{display:block;margin:0 auto 12px;width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover}
+#me #me-title{margin:0 0 6px;font-size:14px;color:var(--text-primary)}
+#me #me-cap{margin:0;min-height:0;font-size:12.5px}
+</style>
+<script>
+(()=>{const road=document.querySelector('.me-road'),fig=road.querySelector('figure'),title=document.getElementById('me-title');
+road.querySelectorAll('li').forEach(li=>{li.tabIndex=0;
+const show=()=>{title.textContent=li.querySelector('h4').textContent;
+const mid=li.offsetTop+li.offsetHeight/2,top=Math.max(0,mid-fig.offsetHeight/2);
+fig.style.top=top+'px';fig.style.setProperty('--a',(mid-top)+'px');fig.classList.add('show');};
+const hide=()=>fig.classList.remove('show');
+li.addEventListener('mouseenter',show);li.addEventListener('focus',show);li.addEventListener('click',show);
+li.addEventListener('mouseleave',hide);li.addEventListener('blur',hide);});})();
+</script>
+<style id="me-more-css">
+#me .me-road{display:flex!important;flex-direction:column;align-content:normal}
+#me .me-road ol{flex:none;display:flex;flex-direction:column;width:min(270px,54%)}
+#me .me-road ol li:last-child{padding-bottom:0}
+#me .me-more{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:20px}
+#me .me-more h5{margin:0 0 6px;font-size:13px;color:var(--text-primary)}
+#me .me-more p{margin:0 0 22px;font-size:12.5px;line-height:1.8;color:var(--text-secondary)}
+#me .me-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#me .me-road figure.me-shot{position:static!important;width:auto;margin:0;padding:0;opacity:1;visibility:visible;scale:1;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:left}
+#me .me-road figure.me-shot img{margin:0 0 6px;width:100%;aspect-ratio:5/4;border-radius:12px;object-fit:cover;background:color-mix(in srgb,var(--text-primary) 8%,transparent)}
+#me .me-shot span{display:block;font-size:11px;line-height:1.5;color:var(--text-secondary)}
+@media (max-width:700px){#me .me-road ol{flex:none;gap:14px}#me .me-shots{grid-template-columns:1fr 1fr}}
+</style>
+<style id="me-pop-side">
+#me .me-road figure:not(.me-shot){left:calc(min(270px,54%) + 16px);right:auto;width:min(230px,calc(46% - 16px));translate:-14px 0;
+transition:opacity .25s,translate .35s cubic-bezier(.32,.72,0,1),scale .35s cubic-bezier(.32,.72,0,1),top .35s cubic-bezier(.32,.72,0,1),visibility .25s}
+#me .me-road figure.show:not(.me-shot){translate:0 0}
+#me .me-road figure:not(.me-shot)::before{content:"";position:absolute;left:-6px;top:calc(var(--a,50%) - 6px);width:11px;height:11px;rotate:45deg;background:Canvas;border-left:1px solid rgba(140,145,160,.3);border-bottom:1px solid rgba(140,145,160,.3)}
+@media (max-width:700px){
+#me .me-road ol{width:100%}
+#me .me-road figure:not(.me-shot){display:none}
+#me .me-road figure.show:not(.me-shot){display:block;position:relative!important;top:0!important;left:0;width:100%;max-width:260px;margin:0 auto}
+#me .me-road figure:not(.me-shot)::before{display:none}
+}
+</style>
+<style id="me-player-css">
+#me .pl-photo{position:relative;isolation:isolate;display:flex;flex-direction:column;flex:1 1 0;min-height:300px;margin:20px 0 24px}
+#me .pl-photo .me-photo{margin:0!important;min-height:0!important}
+#me .pl-orb{--w:calc(var(--s)*1px);position:absolute;z-index:-1;width:var(--w);height:var(--w);padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--accents-2);cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.18);transition:scale .2s}
+#me .pl-orb.over{z-index:2}
+#me .pl-orb img{display:block;width:100%;height:100%;object-fit:cover}
+#me .pl-orb:hover,#me .pl-orb:focus-visible{scale:1.1}
+#me .pl-orb.playing{scale:1.15}
+#me .pl-orb.playing::after{content:"❚❚";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:18px}
+#me .pl-photo{flex:1 0 400px;min-height:0}
+#me .me-tools{margin-top:40px}
+#me .me-tools h3{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--text-primary)}
+#me .me-tools mark{background:var(--btn-bg);color:var(--btn-text);padding:0 10px;border-radius:8px}
+#me .me-tools>p{margin:6px 0 20px;font-size:13px;color:var(--text-secondary)}
+#me .me-cats{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+#me .me-cats h6{font-size:14px;margin-bottom:8px;color:var(--text-primary)}
+#me .me-cats .me-chips{display:flex;flex-wrap:wrap;gap:6px}
+#me .me-cats .me-chips span{font-size:11.5px;padding:4px 10px;border:1px solid var(--border-color);border-radius:20px;background:var(--accents-1);color:var(--text-primary)}
+@media (max-width:700px){#me .pl-photo{flex:none;height:340px}}
+@media (max-width:420px){#me .me-cats{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+/* ВСЕ ПЕСНИ. Номер в списке = номер обложки: первая строка это img/covers/1.jpg, вторая 2.jpg и т.д.
+   Новую песню добавляйте в конец: файл в songs/, обложку со следующим номером в img/covers/. */
+const all=[
+'blood_sugar_sex_magik',
+'broncho',
+'currents',
+'definitely_maybe',
+'graduation',
+'insomniac',
+'queen',
+'sweet_boy',
+'time',
+];
+const covers=Object.fromEntries(all.map((t,i)=>[t,i+1]));
+/* перемешиваем весь список; на страницу попадают первые по числу мест */
+const tracks=[...all];
+for(let i=tracks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tracks[i],tracks[j]]=[tracks[j],tracks[i]];}
+const a=document.getElementById('pl-audio'),stage=document.querySelector('#me .pl-photo');
+const spots=[
+[78,-12,1,'left:-10px;top:-10px'],
+[68,14,0,'left:44%;top:-8px'],
+[64,9,1,'right:-13px;top:17%'],
+[60,-15,0,'left:-34px;top:33%'],
+[70,7,1,'left:-12px;top:60%'],
+[66,13,0,'right:-10px;top:52%'],
+[72,-10,0,'left:24%;bottom:-11px'],
+[84,-8,1,'right:-10px;bottom:-13px'],
+[62,12,0,'right:22%;top:-9px']];
+let cur=-1;
+const nice=f=>f.split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const mark=()=>orbs.forEach((b,k)=>{const on=k===cur&&!a.paused;b.classList.toggle('playing',on);b.setAttribute('aria-pressed',on);});
+const play=k=>{cur=k;a.src='songs/'+tracks[k]+'.mp3';a.play().catch(()=>{});mark();};
+const orbs=spots.slice(0,tracks.length).map(([size,deg,over,pos],k)=>{const b=document.createElement('button'),f=tracks[k];b.type='button';
+b.className='pl-orb'+(over?' over':'');b.style.cssText=`--s:${size};rotate:${deg}deg;${pos}`;b.title=nice(f);b.setAttribute('aria-label',nice(f));
+const im=b.appendChild(new Image());im.alt='';im.src='img/covers/'+covers[f]+'.jpg';
+b.onclick=()=>{if(k!==cur)play(k);else if(a.paused)a.play().catch(()=>{});else a.pause();};stage.appendChild(b);return b;});
+a.onplay=a.onpause=mark;a.onended=()=>play((cur+1)%orbs.length);})();
+</script>
+<script>
+(()=>{const btn=document.getElementById('lang-toggle');if(!btn)return;
+const apply=()=>{const l=btn.textContent.trim()==='RU'?'en':'ru';document.documentElement.dataset.me=l;
+document.querySelectorAll('#me [data-en],.tag[data-en],.cert-meta-value[data-en]').forEach(e=>e.textContent=e.dataset[l]);
+const i=[...document.querySelectorAll('.me-road li')].findIndex(x=>x.classList.contains('on'));
+const li=document.querySelectorAll('.me-road li')[Math.max(0,i)];li.classList.remove('on');li.classList.add('on');};
+new MutationObserver(apply).observe(btn,{childList:true,characterData:true,subtree:true});apply();})();
+</script>
+<style id="me-tools-compact">
+#me .me-tools{margin-top:24px}
+#me .me-tools h3{font-size:22px}
+#me .me-tools>p{margin:2px 0 12px}
+#me .me-cats{display:flex;flex-direction:column;gap:0}
+#me .me-cats>div{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border-color)}
+#me .me-cats h6{margin:0;font-size:12px}
+#me .me-cats .me-chips{gap:4px}
+#me .me-cats .me-chips span{font-size:11px;line-height:1.4;padding:1px 8px}
+@media (max-width:420px){#me .me-cats>div{grid-template-columns:1fr;gap:4px}}
+</style>
+<style id="me-glass">
+#me .me-tools h3{font-size:13px;font-weight:700;letter-spacing:normal;line-height:1.5;margin:0 0 6px}
+#me .me-tools mark{background:none;color:inherit;padding:0;border-radius:0}
+#me .me-cats .me-chips{gap:6px}
+#me .me-cats .me-chips span{border:0;padding:3px 10px;
+background:color-mix(in srgb,var(--text-primary) 5%,transparent);
+backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);box-shadow:none}
+</style>
+<style id="hero-tags">
+.hero-section .tech-tags .tag{background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--btn-bg);border-radius:999px;padding:6px 14px}
+</style>
+<style id="mobile-polish">
+@media (max-width:700px){
+#me{width:100%;padding:32px 0!important;row-gap:28px}
+#me .me-card{width:100%;padding:18px}
+#me .me-road ol{margin-left:9px}
+#me .me-card p{font-size:13px!important;line-height:1.55;text-transform:none!important}
+#me .pl-photo{height:380px}
+#me .pl-orb{--w:calc(var(--s)*.72px)}
+#me .me-card nav a,#me .me-card header a{display:inline-block;padding:8px 0}
+#me .me-road p,#me .me-more p,#me .me-tools>p{font-size:14px}
+#me .me-tools h3,#me .me-more h5{font-size:15px}
+#me .me-cats .me-chips span{font-size:13px;padding:5px 12px}
+.hero-section .tech-tags{gap:6px}
+}
+</style>
 </body>
 </html>
