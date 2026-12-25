@@ -3118,6 +3118,7 @@ html, body {
         <hr class="divider">
 
         <section id="me" class="section">
+<h2 class="section-title" data-ru="Обо мне" data-en="About me">Обо мне</h2>
 <div class="me-card">
 <header><div><span data-ru="максим сидоров" data-en="max sidorov">максим сидоров</span><br>fullstack developer</div><a href="https://t.me/maxsidorov" target="_blank" rel="noopener">contacts</a></header>
 <div class="pl-photo"><img class="me-photo" src="img/ava.jpg" alt="Максим Сидоров"></div>
@@ -4383,6 +4384,14 @@ main hr.divider{display:block!important;height:1px!important;background:var(--bo
 </style>
 <style id="hero-line-fix">
 main #about.hero-section{border-bottom:0!important}
+</style>
+<style id="me-title">
+#me>h2.section-title{grid-column:1/-1;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif!important;font-size:28px!important;font-weight:700!important;letter-spacing:-.84px!important;line-height:42px!important;text-transform:none!important;color:var(--text-primary)!important;margin:0 0 12px!important}
+</style>
+<style id="tight-spacing">
+body main #me,body main #certificates{padding-top:0!important;padding-bottom:0!important}
+body main #about.hero-section{padding-bottom:0!important}
+body main hr.divider{margin:32px 0!important}
 </style>
 </body>
 </html>
