@@ -1206,6 +1206,8 @@
     .navbar-actions { gap: 8px; }
 }
     </style>
+<style>.xc-label{display:flex;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--text-primary);margin-bottom:12px}.xc-head .page-hero-label{margin-bottom:12px}
+.xl{margin:96px 0 12px}.page-hero .xl{margin-top:0}.xl+h3.xb-h,.xb .xl+h3.xb-h{margin-top:0}</style>
 </head>
 <body>
 
@@ -1369,30 +1371,39 @@
 <main class="container">
 
     <!-- ══ TEMPLATES SECTION ══ -->
-    <div class="page-hero" style="margin-bottom:40px;">
-        <h2 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:16px;" data-ru="Создание сайтов под ключ" data-en="Turnkey Website Development">Создание сайтов под ключ</h2>
-        <p style="font-size:16px;color:var(--text-secondary);line-height:1.65;max-width:600px;" data-ru="Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес." data-en="I build websites full-cycle — from prototype and design to launch and domain setup. Below is a real project delivered to a client, plus live demo sites across different niches and styles — open and see them live. Like the approach? We'll tailor it for your business.">
+    <style>
+.hx{position:relative;isolation:isolate;overflow:hidden;padding:72px 56px;border-radius:28px;background:var(--text-primary);color:var(--bg-color)}
+.hx .page-hero-label{color:inherit}.hx .page-hero-label::before{background:currentColor}
+.hx h2{font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1.02;max-width:760px;margin-bottom:22px;text-wrap:balance}
+.hx p{font-size:16px;line-height:1.7;max-width:560px;opacity:.75}
+.hx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.hx-actions a{padding:15px 28px;border-radius:40px;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
+.hx-main{background:var(--bg-color);color:var(--text-primary);animation:hx-pulse 2.4s ease-out infinite}.hx-alt{color:inherit;border:1px solid currentColor}
+.hx-actions a:hover{opacity:.85}.hx-actions a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@keyframes hx-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bg-color) 55%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.hx-s{position:absolute;z-index:-1;border:1.5px solid currentColor;opacity:.2}
+.hx-c{width:340px;height:340px;border-radius:50%;right:-90px;top:-110px}
+.hx-q{width:150px;height:150px;right:140px;bottom:-60px;transform:rotate(28deg)}
+.hx-t{width:70px;height:70px;right:230px;top:90px;transform:rotate(45deg)}
+@media(max-width:700px){.hx{padding:40px 22px;border-radius:20px}.hx-actions a{width:100%}.hx-t,.hx-q{display:none}}
+@media(prefers-reduced-motion:reduce){.hx-main{animation:none}}
+</style>
+    <div class="hx">
+        <i class="hx-s hx-c" aria-hidden="true"></i><i class="hx-s hx-q" aria-hidden="true"></i><i class="hx-s hx-t" aria-hidden="true"></i>
+        <div class="page-hero-label" data-ru="Портфолио" data-en="Portfolio">Портфолио</div>
+        <h2 data-ru="Создание сайтов под ключ" data-en="Turnkey Website Development">Создание сайтов под ключ</h2>
+        <p data-ru="Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес." data-en="I build websites full-cycle — from prototype and design to launch and domain setup. Below is a real project delivered to a client, plus live demo sites across different niches and styles — open and see them live. Like the approach? We'll tailor it for your business.">
             Разрабатываю сайты полного цикла — от прототипа и дизайна до запуска и настройки домена. Ниже реальный проект, сданный заказчику, и живые демо-сайты разных ниш и стилей: открывайте и смотрите вживую. Нравится подход — адаптируем его под ваш бизнес.
         </p>
-        <div class="page-hero-label" style="margin-top:16px;" data-ru="ПРИМЕРЫ РАБОТ" data-en="EXAMPLES">ПРИМЕРЫ РАБОТ</div>
+        <div class="hx-actions"><a class="hx-main" href="https://t.me/maxsidorov" target="_blank" rel="noopener"><span data-ru="Обсудить ваш сайт" data-en="Discuss your website">Обсудить ваш сайт</span></a><a class="hx-alt" href="#templates-grid"><span data-ru="Смотреть работы" data-en="View work">Смотреть работы</span></a></div>
     </div>
+    <div class="page-hero-label" style="margin:56px 0 20px" data-ru="ПРИМЕРЫ РАБОТ" data-en="EXAMPLES">ПРИМЕРЫ РАБОТ</div>
 
     <div class="references-grid" id="templates-grid">
 
         <!-- Card: ТандемСтрой -->
         <div class="ref-card cat-web" data-category="web" data-id="1">
             <div class="ref-card-thumb">
-                <div class="browser-mock">
-                    <div class="browser-bar">
-                        <span class="browser-dot" style="background:#ff5f56"></span>
-                        <span class="browser-dot" style="background:#ffbd2e"></span>
-                        <span class="browser-dot" style="background:#27c93f"></span>
-                        <span class="browser-url">tandemstroy-vrn.ru</span>
-                    </div>
-                    <div class="live-preview-viewport">
-                        <img class="live-preview-shot" src="img/tandemstroy.png" alt="Предпросмотр сайта ТандемСтрой" loading="lazy">
-                    </div>
-                </div>
+                <img src="img/tandemstroy.png" alt="ТандемСтрой preview" style="width:100%;height:100%;object-fit:cover;object-position:left top;">
             </div>
             <div class="ref-card-body">
                 <div class="ref-card-category" data-ru="ЛЕНДИНГ" data-en="LANDING PAGE">ЛЕНДИНГ</div>
@@ -1622,82 +1633,67 @@
 
 
     <!-- ══ WEBSITE DEVELOPMENT PRICING ══ -->
-    <section class="pricing-section" aria-labelledby="pricing-title" style="margin-top:48px;">
-        <div class="page-hero" style="margin-bottom:28px;">
-            <div class="page-hero-label" data-ru="ПРОЗРАЧНАЯ СТОИМОСТЬ" data-en="TRANSPARENT PRICING">ПРОЗРАЧНАЯ СТОИМОСТЬ</div>
-            <h3 id="pricing-title" style="font-size:32px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;margin-bottom:12px;" data-ru="Сколько стоит создание сайта" data-en="Website development pricing">Сколько стоит создание сайта</h3>
-            <p style="font-size:15px;color:var(--text-secondary);line-height:1.65;max-width:680px;" data-ru="Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки." data-en="The price depends on your goals and required features. Below is an estimate for a custom landing page, from structure and design to launch and basic SEO setup.">Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки.</p>
-        </div>
-
-        <div class="pricing-layout" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:20px;align-items:start;">
-            <div style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;">
-                <div style="padding:20px 22px;border-bottom:1px solid var(--border-color);background:var(--accents-1);">
-                    <div style="font-size:17px;font-weight:700;" data-ru="Разработка сайта — по этапам" data-en="Website development — itemized estimate">Разработка сайта — по этапам</div>
-                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-ru="Выберите масштаб проекта и нужные опции — сумма пересчитается" data-en="Pick a project scale and the options you need — the total updates automatically">Выберите масштаб проекта и нужные опции — сумма пересчитается</div>
-                </div>
-
-                <div style="padding:16px 22px;border-bottom:1px solid var(--border-color);">
-                    <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Масштаб проекта" data-en="Project scale">Масштаб проекта</div>
-                    <div id="pricing-scale" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
-                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="0.45" data-ru-label="Мини-лендинг (1–3 блока)" data-en-label="Mini landing (1–3 sections)"><span data-ru="Мини-лендинг" data-en="Mini landing">Мини-лендинг</span><small data-ru="1–3 блока" data-en="1–3 sections">1–3 блока</small></label>
-                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1" checked data-ru-label="Лендинг (до 7 блоков)" data-en-label="Landing page (up to 7 sections)"><span data-ru="Лендинг" data-en="Landing page">Лендинг</span><small data-ru="до 7 блоков" data-en="up to 7 sections">до 7 блоков</small></label>
-                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1.9" data-ru-label="Многостраничный сайт (3–5 страниц)" data-en-label="Multi-page website (3–5 pages)"><span data-ru="Мультистраничник" data-en="Multi-page site">Мультистраничник</span><small data-ru="3–5 страниц" data-en="3–5 pages">3–5 страниц</small></label>
-                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="3.2" data-ru-label="Крупный сайт / каталог (6+ страниц)" data-en-label="Large site / catalog (6+ pages)"><span data-ru="Крупный проект" data-en="Large project">Крупный проект</span><small data-ru="6+ страниц, каталог" data-en="6+ pages, catalog">6+ страниц, каталог</small></label>
-                    </div>
-                </div>
-
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="3000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong class="pricing-row-value" data-base="3000">3 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="10000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="25500"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong class="pricing-row-value" data-base="25500">25 500 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="8500"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong class="pricing-row-value" data-base="8500">8 500 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2500"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong class="pricing-row-value" data-base="2500">2 500 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong class="pricing-row-value" data-base="2000">2 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
-
-                <div style="padding:16px 22px 4px;border-top:1px solid var(--border-color);font-size:13px;font-weight:700;" data-ru="Дополнительные опции" data-en="Extra options">Дополнительные опции</div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="25000"><span data-ru="Админ-панель для самостоятельного редактирования" data-en="Self-service admin panel / CMS">Админ-панель для самостоятельного редактирования</span></label><strong class="pricing-row-value" data-base="25000">25 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="15000"><span data-ru="Премиум-анимации и микровзаимодействия" data-en="Premium animations and micro-interactions">Премиум-анимации и микровзаимодействия</span></label><strong class="pricing-row-value" data-base="15000">15 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="12000"><span data-ru="Мультиязычность (вторая языковая версия)" data-en="Multi-language support (second language)">Мультиязычность (вторая языковая версия)</span></label><strong class="pricing-row-value" data-base="12000">12 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="18000"><span data-ru="Интеграция с CRM / Telegram-ботом" data-en="CRM / Telegram bot integration">Интеграция с CRM / Telegram-ботом</span></label><strong class="pricing-row-value" data-base="18000">18 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="10000"><span data-ru="Наполнение и подготовка текстов" data-en="Copywriting and content entry">Наполнение и подготовка текстов</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="14000"><span data-ru="Приём и обработка заявок (CRM/почта/мессенджер)" data-en="Lead intake and processing (CRM/email/messenger)">Приём и обработка заявок (CRM/почта/мессенджер)</span></label><strong class="pricing-row-value" data-base="14000">14 000 ₽</strong></div>
-                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="20000"><span data-ru="Автоматические рекламные рассылки клиентам" data-en="Automated marketing broadcasts to clients">Автоматические рекламные рассылки клиентам</span></label><strong class="pricing-row-value" data-base="20000">20 000 ₽</strong></div>
-
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);flex-wrap:wrap;">
-                    <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
-                    <div style="text-align:right;">
-                        <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">54 500 ₽</span></strong>
-                        <div class="pricing-total-secondary price-secondary" style="display:none;"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
-                <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ВАШ БЮДЖЕТ" data-en="YOUR BUDGET">ВАШ БЮДЖЕТ</div>
-                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:4px;margin-left:-2px;"><span class="pricing-total-value">54 500 ₽</span></div>
-                <div class="pricing-total-secondary price-secondary" style="display:none;margin-bottom:14px;"></div>
-                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями." data-en="Pricing flexes with the task — from a compact mini-landing to a large multi-page site with integrations.">Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями.</p>
-                <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Также по запросу" data-en="Also available on request">Также по запросу</div>
-                <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong class="price-convert" data-rub="8000" data-approx="1" data-tier="visitka">от 8 000 ₽</strong></div>
-                <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
-                <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
-                <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary" style="display:flex;justify-content:center;margin-top:20px;" data-ru="Рассчитать мой проект" data-en="Get a project estimate">Рассчитать мой проект</a>
-            </div>
-        </div>
-
-        <div style="margin-top:16px;padding:16px 18px;border:1px solid var(--border-color);border-radius:10px;font-size:13px;color:var(--text-secondary);line-height:1.65;">
-            <strong style="color:var(--text-primary);" data-ru="Важно про домен и хостинг." data-en="Domain and hosting note.">Важно про домен и хостинг.</strong>
-            <span data-ru="В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки." data-en="The price includes setup and connection. Domain registration and hosting/server fees are recurring third-party costs paid separately by the client. Basic SEO covers technical foundations (meta tags, headings, sitemap/robots where applicable and basic indexing), but does not guarantee search rankings. Advertising and campaign management are not included in development.">В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки.</span>
-        </div>
-    </section>
-
-    <section class="roadmap-section" aria-labelledby="roadmap-title" style="margin-top:64px;">
-        <div class="page-hero" style="margin-bottom:28px;">
+    <style>
+.xb{margin-top:64px}.xb-h{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:40px 0 20px}
+.xb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xb-card{border-radius:24px;padding:30px;border:1px solid var(--border-color);box-shadow:0 8px 28px rgba(20,10,60,.07)}
+.xb-card h4{font-size:22px;line-height:1.2;margin-bottom:12px}.xb-card p{font-size:14px;line-height:1.65}
+.xb-wide{grid-column:span 2}.xb-red,.xb-violet,.xb-blue{color:#fff;border:0}
+.xb-red{background:linear-gradient(120deg,#e9215f,#ff572e)}.xb-violet{background:linear-gradient(135deg,#4533d6,#e82163)}.xb-blue{background:linear-gradient(135deg,#155bff,#03bd9d)}
+.xb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.xb-chips span{background:#fff;color:#1a0b3b;border-radius:30px;padding:7px 15px;font-size:13px;font-weight:600}
+.xb-cta{display:inline-block;margin-top:24px;color:inherit;font-weight:700;font-size:14px}
+.xb details{border:1px solid var(--border-color);border-radius:16px;padding:18px 22px;margin-bottom:10px}
+.xb summary{cursor:pointer;font-weight:700}.xb details p{margin-top:10px;color:var(--text-secondary);line-height:1.65}
+@media(max-width:800px){.xb-grid{grid-template-columns:1fr}.xb-wide{grid-column:auto}}
+.xb .xb-card{position:relative;overflow:hidden;isolation:isolate;background:var(--bg-color);color:var(--text-primary);box-shadow:none}
+.xb .xb-red,.xb .xb-violet{background:var(--text-primary);color:var(--bg-color);border:1px solid var(--text-primary)}
+.xb .xb-blue{background:var(--accents-1);color:var(--text-primary);border:1px solid var(--border-color)}
+.xb-chips span{background:var(--bg-color);color:var(--text-primary)}
+.xb-cta{display:inline-flex;gap:8px;padding:10px 20px;border-radius:8px;font-weight:500;text-decoration:none;background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--btn-border);transition:opacity .15s}
+.xb-cta:hover{opacity:.82}.xb-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.xb .xb-red .xb-cta{background:var(--bg-color);color:var(--text-primary);border-color:var(--bg-color)}
+.xb-card::before,.xb-card::after{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:.14;border:1.5px solid currentColor}
+.xb-card::before{width:130px;height:130px;border-radius:50%;right:-35px;top:-35px}
+.xb-card::after{width:72px;height:72px;right:38px;bottom:-24px;transform:rotate(28deg)}
+.xb-card:nth-child(even)::before{border-radius:0;transform:rotate(45deg)}
+.xb-card:nth-child(even)::after{border-radius:50%}
+</style><style>
+.xc-head{display:block;margin-bottom:28px}.xc-head .xb-h{margin:8px 0 0}.xc-head p{color:var(--text-secondary);line-height:1.8}
+.xc-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.xc-num{display:flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;border:1px solid currentColor;font-size:13px;font-weight:700;margin-bottom:28px}
+.xc-quote{display:flex;flex-direction:column;align-items:flex-start}.xc-q{font-size:48px;line-height:.8}
+.xc-me{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:24px}.xc-me img{width:44px;height:44px;border-radius:50%;object-fit:cover}.xc-me small{display:block;color:var(--text-secondary)}
+.xc-hero{display:grid;grid-template-columns:1fr 240px;gap:24px;padding-bottom:0!important}.xc-hero>div:first-child{padding-bottom:30px}
+.xc-phone{align-self:end;background:#111;border:1px solid #444;border-bottom:0;border-radius:30px 30px 0 0;padding:32px 10px 0}
+.xc-screen{background:#f4f4f4;color:#111;border-radius:18px 18px 0 0;padding:14px 10px;min-height:270px}.xc-screen em{display:block;font:600 12px/1.3 Inter,sans-serif;margin-bottom:10px}
+.xc-row{display:flex;gap:9px;align-items:center;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 3px 10px #0001;font-size:12px}
+.xc-row i{font-style:normal;width:30px;height:30px;flex:none;border-radius:9px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center}.xc-row b,.xc-row small{display:block}.xc-row small{color:#666}
+.xc-types{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.xc-types .xb-chips{justify-content:center;margin:0}
+.xc-bars{display:flex;gap:6px;align-items:flex-end;margin-top:28px}.xc-bars i{flex:1;border-radius:5px;background:currentColor;opacity:.22}.xc-bars i:last-child{opacity:1}
+@media(max-width:800px){.xc-head,.xc-hero,.xc-types{grid-template-columns:1fr;gap:20px}}
+</style><style>.xb .xb-h{margin-top:96px}.xb .xc-head{margin:96px 0 28px}.xb .xc-head .xb-h{margin:8px 0 0}.xb>.xc-head:first-child{margin-top:0}.xb{margin-top:96px}.pricing-section{margin-top:112px!important}.roadmap-section{margin-top:112px!important}
+.xt-row{display:grid;grid-template-columns:100px 1fr 60px;gap:10px;align-items:center;margin-top:14px;font-size:13px}.xt-row i{height:12px;border-radius:6px;background:var(--accents-2)}.xt-row b{display:block;height:100%;border-radius:6px;background:var(--text-primary)}
+.xt-pie{width:120px;height:120px;border-radius:50%;margin-top:22px;background:conic-gradient(var(--text-primary) 0 35%,var(--accents-2) 0)}.xt-ico{font-size:44px;margin-top:20px}
+.xr{border:1px solid var(--border-color);border-radius:14px;padding:22px}.xr-top{display:flex;gap:12px;align-items:center;margin-bottom:16px}.xr-top i{font-style:normal;font-weight:700;font-size:12px;width:40px;height:40px;border-radius:50%;background:var(--accents-2);display:flex;align-items:center;justify-content:center}.xr-top b,.xr-top small{display:block;font-size:14px}.xr-top small{color:var(--text-secondary);font-size:12px}.xr-top span{margin-left:auto;font-weight:700}.xr p{font-size:14px;line-height:1.65;color:var(--text-secondary)}</style><section class="xb"><div class="xc-head"><div><span class="page-hero-label xc-label" data-ru="Услуги" data-en="Services">Услуги</span><h3 class="xb-h" data-ru="Сайт под ключ: дизайн, код и готовность к SEO" data-en="Turnkey website: design, code and SEO-ready">Сайт под ключ: дизайн, код и готовность к SEO</h3></div></div><div class="xb-grid"><div class="xb-card xc-quote"><span class="xc-q">“</span><p  data-ru="Производству и магазину нужны разные сайты. Сначала решаем, что должен сделать посетитель: запросить цену, оставить заявку или позвонить, и только потом рисуем." data-en="A factory and a shop need different sites. First we decide what the visitor should do, then we design.">Производству и магазину нужны разные сайты. Сначала решаем, что должен сделать посетитель: запросить цену, оставить заявку или позвонить, и только потом рисуем.</p><div class="xc-me"><img src="https://maxsidorov.ru/img/ava.jpg" alt=""><div><b  data-ru="Максим Сидоров" data-en="Max Sidorov">Максим Сидоров</b><small  data-ru="Fullstack-разработчик" data-en="Fullstack developer">Fullstack-разработчик</small></div></div><a class="xb-cta" href="https://t.me/maxsidorov" data-ru="Написать в Telegram" data-en="Message on Telegram">Написать в Telegram</a></div><div class="xb-card xb-red xb-wide xc-hero"><div><span class="xc-num">01</span><h4  data-ru="Сайт под ключ" data-en="Turnkey website">Сайт под ключ</h4><p  data-ru="Структура, дизайн, адаптивная вёрстка, формы заявок, домен и публикация. После сдачи вы получаете доступы, исходники и инструкцию." data-en="Structure, design, responsive layout, lead forms, domain and launch. You get access, sources and a guide.">Структура, дизайн, адаптивная вёрстка, формы заявок, домен и публикация. После сдачи вы получаете доступы, исходники и инструкцию.</p><a class="xb-cta" href="https://t.me/maxsidorov" data-ru="Обсудить сайт" data-en="Discuss a website">Обсудить сайт</a></div><div class="xc-phone" aria-hidden="true"><div class="xc-screen"><em  data-ru="Пример: заявки сегодня" data-en="Example: leads today">Пример: заявки сегодня</em><div class="xc-row"><i>✆</i><div><b  data-ru="Звонок с сайта" data-en="Call from site">Звонок с сайта</b><small  data-ru="Лендинг · сейчас" data-en="Landing · now">Лендинг · сейчас</small></div></div><div class="xc-row"><i>✉</i><div><b  data-ru="Форма на сайте" data-en="Website form">Форма на сайте</b><small  data-ru="SEO · 3 мин" data-en="SEO · 3 min">SEO · 3 мин</small></div></div><div class="xc-row"><i>➤</i><div><b  data-ru="Заявка в Telegram" data-en="Telegram request">Заявка в Telegram</b><small  data-ru="Бот · 12 мин" data-en="Bot · 12 min">Бот · 12 мин</small></div></div></div></div></div><div class="xb-card xb-violet xb-wide xc-types"><div><span class="xc-num">02</span><h4  data-ru="Тип сайта под задачу бизнеса" data-en="The right site for your business">Тип сайта под задачу бизнеса</h4><p  data-ru="Формат подбираю под нишу, а не под шаблон." data-en="The format follows your niche, not a template.">Формат подбираю под нишу, а не под шаблон.</p><a class="xb-cta" href="https://t.me/maxsidorov" data-ru="Обсудить формат" data-en="Discuss the format">Обсудить формат</a></div><div class="xb-chips"><span  data-ru="Лендинг" data-en="Landing">Лендинг</span><span  data-ru="Визитка" data-en="Business card">Визитка</span><span  data-ru="Корпоративный" data-en="Corporate">Корпоративный</span><span  data-ru="Каталог" data-en="Catalogue">Каталог</span><span  data-ru="Редизайн" data-en="Redesign">Редизайн</span><span  data-ru="CRM" data-en="CRM">CRM</span><span  data-ru="Telegram-бот" data-en="Telegram bot">Telegram-бот</span><span  data-ru="SEO" data-en="SEO">SEO</span><span  data-ru="Аналитика" data-en="Analytics">Аналитика</span></div></div><div class="xb-card xb-blue"><span class="xc-num">03</span><h4  data-ru="Готовность к SEO" data-en="SEO-ready">Готовность к SEO</h4><p  data-ru="Заголовки, мета-теги, быстрая загрузка и цели на заявки. Сайт можно передавать в продвижение." data-en="Headings, meta tags, fast loading and lead goals. Ready for promotion.">Заголовки, мета-теги, быстрая загрузка и цели на заявки. Сайт можно передавать в продвижение.</p><div class="xc-bars" aria-hidden="true"><i style="height:15px"></i><i style="height:22px"></i><i style="height:18px"></i><i style="height:30px"></i><i style="height:26px"></i><i style="height:37px"></i><i style="height:48px"></i></div></div></div><div class="page-hero-label xl" data-ru="Типы сайтов" data-en="Site types">Типы сайтов</div><h3 class="xb-h" data-ru="Какой сайт выбрать" data-en="Which site to choose">Какой сайт выбрать</h3><div class="xb-grid"><div class="xb-card "><h4  data-ru="Лендинг" data-en="Landing page">Лендинг</h4><p  data-ru="Одна услуга или товар: быстрый запуск и проверка ниши." data-en="One service or product: quick launch and niche test.">Одна услуга или товар: быстрый запуск и проверка ниши.</p></div><div class="xb-card "><h4  data-ru="Сайт-визитка" data-en="Business card site">Сайт-визитка</h4><p  data-ru="Для малого бизнеса и специалистов: услуги, опыт, отзывы, контакты." data-en="For small businesses and experts: services, experience, reviews, contacts.">Для малого бизнеса и специалистов: услуги, опыт, отзывы, контакты.</p></div><div class="xb-card "><h4  data-ru="Корпоративный сайт" data-en="Corporate site">Корпоративный сайт</h4><p  data-ru="Несколько страниц о компании и услугах для доверия и продаж." data-en="Several pages about the company and services to build trust.">Несколько страниц о компании и услугах для доверия и продаж.</p></div><div class="xb-card "><h4  data-ru="Сайт-каталог" data-en="Catalogue">Сайт-каталог</h4><p  data-ru="Витрина товаров или работ с удобной структурой под поиск." data-en="A showcase of products or works, structured for search.">Витрина товаров или работ с удобной структурой под поиск.</p></div><div class="xb-card "><h4  data-ru="Редизайн и доработка" data-en="Redesign">Редизайн и доработка</h4><p  data-ru="Разбор структуры и ошибок, новый дизайн, мобильная версия, скорость." data-en="Audit, new design, mobile version, speed.">Разбор структуры и ошибок, новый дизайн, мобильная версия, скорость.</p></div><div class="xb-card xb-red"><h4  data-ru="Не знаете, что выбрать?" data-en="Not sure?">Не знаете, что выбрать?</h4><p  data-ru="Расскажите о бизнесе, и я предложу формат." data-en="Tell me about your business and I will suggest a format.">Расскажите о бизнесе, и я предложу формат.</p><a class="xb-cta" href="https://t.me/maxsidorov" target="_blank" rel="noopener" data-ru="Спросить" data-en="Ask">Спросить</a></div></div><div class="page-hero-label xl" data-ru="Преимущества" data-en="Benefits">Преимущества</div><h3 class="xb-h" data-ru="Что получит ваш бизнес" data-en="What your business gets">Что получит ваш бизнес</h3><style>
+.xg .xb-card{padding:28px}
+.xg .xb-card h4{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.xg .xb-card h4::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:currentColor;margin-bottom:18px}
+.xg .xb-card p{font-size:14.5px;line-height:1.65;text-wrap:pretty}
+@media(max-width:800px){
+.xg{gap:10px}
+.xg .xb-card{padding:22px 20px;border-radius:18px}
+.xg .xb-card h4{font-size:19px;margin-bottom:8px}
+.xg .xb-card h4::before{margin-bottom:12px}
+.xg .xb-card::before,.xg .xb-card::after{display:none}
+}
+.xg .xb-chips{margin-top:auto;padding-top:22px}.xg .xb-card{display:flex;flex-direction:column}
+.xg .xb-chips span{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+</style><div class="xb-grid xg"><div class="xb-card "><h4  data-ru="Структура под вопросы клиента" data-en="Built around client questions">Структура под вопросы клиента</h4><p  data-ru="Человек приходит с вопросами: сколько стоит, как быстро, есть ли гарантии, как связаться. Я расставляю ответы по странице в том порядке, в котором их ищут, и веду к заявке." data-en="Visitors ask about price, timing, guarantees and contacts. Answers are placed in the order people look for them, leading to an enquiry.">Человек приходит с вопросами: сколько стоит, как быстро, есть ли гарантии, как связаться. Я расставляю ответы по странице в том порядке, в котором их ищут, и веду к заявке.</p></div><div class="xb-card "><h4  data-ru="Основа для поиска" data-en="Search foundation">Основа для поиска</h4><p  data-ru="Адаптивность, заголовки, мета-теги и аналитика закладываются во время разработки. Когда решите продвигаться, не придётся начинать с переделки сайта." data-en="Responsiveness, headings, meta tags and analytics are built in, so promotion does not start with a rebuild.">Адаптивность, заголовки, мета-теги и аналитика закладываются во время разработки. Когда решите продвигаться, не придётся начинать с переделки сайта.</p></div><div class="xb-card "><h4  data-ru="Заявки не теряются" data-en="No lost leads">Заявки не теряются</h4><p  data-ru="Перед сдачей проверяю каждую форму на компьютере и телефоне. Заявки можно получать на почту, в мессенджер или CRM." data-en="Every form is tested on desktop and phone. Leads can go to email, messenger or CRM.">Перед сдачей проверяю каждую форму на компьютере и телефоне. Заявки можно получать на почту, в мессенджер или CRM.</p></div><div class="xb-card xb-red xb-wide"><h4  data-ru="Дизайн и код в одних руках" data-en="Design and code in one place">Дизайн и код в одних руках</h4><p  data-ru="Многие исполнители ставят готовый шаблон и меняют в нём тексты и картинки. Я сам продумываю дизайн под вашу задачу и сам его верстаю, поэтому макет не искажается при передаче между людьми." data-en="Many contractors take a ready template and swap texts and images. I design for your task and code it myself, so nothing is lost in handover.">Многие исполнители ставят готовый шаблон и меняют в нём тексты и картинки. Я сам продумываю дизайн под вашу задачу и сам его верстаю, поэтому макет не искажается при передаче между людьми.</p></div><div class="xb-card "><h4  data-ru="Свобода после сдачи" data-en="Freedom after launch">Свобода после сдачи</h4><p  data-ru="Вы получаете доступы, исходники и инструкцию. Сайт сможет дорабатывать и другой разработчик." data-en="You get access, sources and a guide; another developer can maintain the site.">Вы получаете доступы, исходники и инструкцию. Сайт сможет дорабатывать и другой разработчик.</p></div></div><div class="xc-head"><span class="page-hero-label xc-label" data-ru="Разработка и SEO" data-en="Development and SEO">Разработка и SEO</span><h3 class="xb-h" data-ru="Как я делаю сайт и готовлю его к поиску" data-en="How I build a site and prepare it for search">Как я делаю сайт и готовлю его к поиску</h3></div><div class="xb-grid xg"><div class="xb-card xb-red"><h4  data-ru="Сначала структура" data-en="Structure first">Сначала структура</h4><p  data-ru="Разбираю задачу и вопросы клиентов, продумываю порядок блоков и путь до заявки. Макет согласуем до вёрстки, пока правки вносить проще всего." data-en="I study the task and client questions, then plan the blocks and the path to a lead. The mockup is approved before coding.">Разбираю задачу и вопросы клиентов, продумываю порядок блоков и путь до заявки. Макет согласуем до вёрстки, пока правки вносить проще всего.</p><div class="xb-chips"><span data-ru="Бриф" data-en="Brief">Бриф</span><span data-ru="Структура" data-en="Structure">Структура</span><span data-ru="Макет" data-en="Mockup">Макет</span></div></div><div class="xb-card "><h4  data-ru="Вёрстка и функции" data-en="Code and features">Вёрстка и функции</h4><p  data-ru="Адаптивная HTML/CSS-вёрстка, JavaScript, формы и интеграции. Пока идёт работа, сайт можно смотреть на тестовом адресе." data-en="Responsive HTML/CSS, JavaScript, forms and integrations. You can follow progress on a test address.">Адаптивная HTML/CSS-вёрстка, JavaScript, формы и интеграции. Пока идёт работа, сайт можно смотреть на тестовом адресе.</p><div class="xb-chips"><span  data-ru="HTML/CSS" data-en="HTML/CSS">HTML/CSS</span><span  data-ru="JavaScript" data-en="JavaScript">JavaScript</span><span  data-ru="CRM" data-en="CRM">CRM</span><span  data-ru="Telegram" data-en="Telegram">Telegram</span></div></div><div class="xb-card xb-blue"><h4  data-ru="SEO с первого дня" data-en="SEO from day one">SEO с первого дня</h4><p  data-ru="Понятные заголовки и адреса страниц, мета-теги, разметка, быстрая загрузка и цели в аналитике. Это техническая основа: позиции зависят ещё от конкуренции и дальнейшего продвижения, поэтому место в выдаче я не обещаю." data-en="Clear headings and URLs, meta tags, markup, fast loading and analytics goals. This is the technical base; rankings also depend on competition and further promotion, so I promise no positions.">Понятные заголовки и адреса страниц, мета-теги, разметка, быстрая загрузка и цели в аналитике. Это техническая основа: позиции зависят ещё от конкуренции и дальнейшего продвижения, поэтому место в выдаче я не обещаю.</p><div class="xb-chips"><span  data-ru="Мета-теги" data-en="Meta tags">Мета-теги</span><span  data-ru="Разметка" data-en="Markup">Разметка</span><span  data-ru="Скорость" data-en="Speed">Скорость</span><span  data-ru="Цели" data-en="Goals">Цели</span></div></div></div><div style="margin-top:96px"><div class="page-hero" style="margin-bottom:28px;">
             <div class="page-hero-label" data-ru="КАК МЫ РАБОТАЕМ" data-en="HOW WE WORK">КАК МЫ РАБОТАЕМ</div>
             <h3 id="roadmap-title" style="font-size:32px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;margin-bottom:12px;" data-ru="Путь от заказа до сдачи сайта" data-en="From order to final delivery">Путь от заказа до сдачи сайта</h3>
             <p style="font-size:15px;color:var(--text-secondary);line-height:1.65;max-width:680px;" data-ru="Прозрачный процесс на всех этапах: что происходит, что от вас нужно и когда вносится оплата." data-en="A transparent process at every stage: what happens, what's needed from you, and when payments are due.">Прозрачный процесс на всех этапах: что происходит, что от вас нужно и когда вносится оплата.</p>
-        </div>
+        </div></div><div class="xb-grid"><div class="xb-card xb-wide"><h4  data-ru="Сроки по этапам" data-en="Timeline by stage">Сроки по этапам</h4><p  data-ru="От брифа до финальных правок ориентировочно 8–19 дней разработки. Точный срок зависит от задачи и скорости согласований." data-en="Roughly 8–19 days from brief to final fixes, depending on scope and approvals.">От брифа до финальных правок ориентировочно 8–19 дней разработки. Точный срок зависит от задачи и скорости согласований.</p><div class="xt-row"><span  data-ru="Бриф" data-en="Brief">Бриф</span><i><b style="margin-left:0%;width:11%"></b></i><small  data-ru="1–2 дн." data-en="1–2 days">1–2 дн.</small></div><div class="xt-row"><span  data-ru="Дизайн" data-en="Design">Дизайн</span><i><b style="margin-left:11%;width:26%"></b></i><small  data-ru="2–5 дн." data-en="2–5 days">2–5 дн.</small></div><div class="xt-row"><span  data-ru="Вёрстка" data-en="Code">Вёрстка</span><i><b style="margin-left:37%;width:37%"></b></i><small  data-ru="3–7 дн." data-en="3–7 days">3–7 дн.</small></div><div class="xt-row"><span  data-ru="SEO и запуск" data-en="SEO, launch">SEO и запуск</span><i><b style="margin-left:74%;width:11%"></b></i><small  data-ru="1–2 дн." data-en="1–2 days">1–2 дн.</small></div><div class="xt-row"><span  data-ru="Тесты" data-en="Testing">Тесты</span><i><b style="margin-left:85%;width:15%"></b></i><small  data-ru="1–3 дн." data-en="1–3 days">1–3 дн.</small></div></div><div class="xb-card "><h4  data-ru="Оплата двумя частями" data-en="Two payments">Оплата двумя частями</h4><p  data-ru="20–50% перед стартом, остаток 50–80% после вашего одобрения." data-en="20–50% before start, 50–80% after your approval.">20–50% перед стартом, остаток 50–80% после вашего одобрения.</p><div class="xt-pie" aria-hidden="true"></div></div></div><section class="roadmap-section" aria-labelledby="roadmap-title" style="margin-top:64px;">
+        
 
         <div class="roadmap-list">
             <div class="roadmap-step">
@@ -1764,11 +1760,113 @@
             </div>
         </div>
 
-        <div style="margin-top:20px;padding:16px 18px;border:1px solid var(--border-color);border-radius:10px;font-size:13px;color:var(--text-secondary);line-height:1.65;">
+        <div class="dh">
             <strong style="color:var(--text-primary);" data-ru="Про предоплату." data-en="About the deposit.">Про предоплату.</strong>
             <span data-ru="Размер предоплаты (20–50%) зависит от объёма и сложности задачи: для небольших мини-лендингов обычно достаточно 20–30%, для крупных многостраничных проектов с интеграциями — ближе к 50%. Точный процент фиксируется в смете до начала работ. Сроки по этапам ориентировочные и уточняются индивидуально под задачу." data-en="The deposit size (20–50%) depends on the scope and complexity of the project: smaller mini-landing pages usually require 20–30%, while larger multi-page projects with integrations are closer to 50%. The exact percentage is fixed in the estimate before work begins. Stage timelines are approximate and clarified individually per project.">Размер предоплаты (20–50%) зависит от объёма и сложности задачи: для небольших мини-лендингов обычно достаточно 20–30%, для крупных многостраничных проектов с интеграциями — ближе к 50%. Точный процент фиксируется в смете до начала работ. Сроки по этапам ориентировочные и уточняются индивидуально под задачу.</span>
         </div>
+    </section><style>
+.xb .roadmap-section{margin-top:56px!important}
+.xb .roadmap-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.xb .roadmap-step{display:flex;flex-direction:column;gap:12px;padding:14px 10px;border:1px solid var(--border-color);border-radius:14px;min-width:0}
+.xb .roadmap-step::before,.xb .roadmap-step::after,.xb .roadmap-list::before,.xb .roadmap-step-marker::before,.xb .roadmap-step-marker::after{display:none}
+.xb .roadmap-step-body{display:flex;flex-direction:column;flex:1;padding:0}
+.xb .roadmap-step-title{font-size:13px;line-height:1.3;hyphens:auto}
+.xb .roadmap-step-desc{font-size:11.5px;line-height:1.5;overflow-wrap:break-word;hyphens:auto}
+.xb .roadmap-step-tag{margin-top:auto;align-self:flex-start;font-size:11px}
+@media(max-width:900px){.xb .roadmap-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.xb .roadmap-list{grid-template-columns:1fr}}
+</style><style>
+.xb .roadmap-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.xb .roadmap-step{position:relative;gap:20px;padding:24px 22px;border-radius:20px;background:var(--bg-color)}
+.xb .roadmap-step:last-child{grid-column:span 2;background:var(--text-primary);border-color:var(--text-primary)}
+.xb .roadmap-step-marker{width:44px;height:44px;border-radius:50%;background:var(--text-primary);color:var(--bg-color);border:0;display:flex;align-items:center;justify-content:center}
+.xb .roadmap-step-marker span{color:inherit}
+.xb .roadmap-step-title{font-size:17px;line-height:1.3;margin-bottom:10px;hyphens:manual}
+.xb .roadmap-step-desc{font-size:13.5px;line-height:1.65;hyphens:manual;margin-bottom:20px}
+.xb .roadmap-step-tag{white-space:nowrap;font-size:12px}
+.xb .roadmap-step:last-child .roadmap-step-marker{background:var(--bg-color);color:var(--text-primary)}
+.xb .roadmap-step:last-child :is(.roadmap-step-title,.roadmap-step-desc,.roadmap-step-desc *,.roadmap-step-tag){color:var(--bg-color)}
+.xb .roadmap-step:last-child .roadmap-step-tag{background:transparent;border-color:var(--bg-color)}
+@media(max-width:900px){.xb .roadmap-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.xb .roadmap-list{grid-template-columns:1fr}.xb .roadmap-step:last-child{grid-column:auto}}
+</style><div class="xc-head"><span class="page-hero-label xc-label" data-ru="Отзывы клиентов" data-en="Client reviews">Отзывы клиентов</span><h3 class="xb-h" data-ru="Отзывы о моей работе" data-en="Reviews of my work">Отзывы о моей работе</h3></div><div class="xb-grid"><div class="xr"><div class="xr-top"><i>ТС</i><div><b  data-ru="ТандемСтрой" data-en="TandemStroy">ТандемСтрой</b><small  data-ru="дата отзыва" data-en="review date">дата отзыва</small></div><span>★ —</span></div><p  data-ru="Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге." data-en="A client review will appear here: the task, the process and the result.">Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге.</p></div><div class="xr"><div class="xr-top"><i>П4</i><div><b  data-ru="Поликлиника ВГКП №4" data-en="Polyclinic No. 4">Поликлиника ВГКП №4</b><small  data-ru="дата отзыва" data-en="review date">дата отзыва</small></div><span>★ —</span></div><p  data-ru="Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге." data-en="A client review will appear here: the task, the process and the result.">Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге.</p></div><div class="xr"><div class="xr-top"><i>ВП</i><div><b  data-ru="Ваш проект" data-en="Your project">Ваш проект</b><small  data-ru="дата отзыва" data-en="review date">дата отзыва</small></div><span>★ —</span></div><p  data-ru="Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге." data-en="A client review will appear here: the task, the process and the result.">Здесь будет отзыв клиента: какая была задача, как прошла работа и что получилось в итоге.</p></div></div></section>
+    <section class="pricing-section" aria-labelledby="pricing-title" style="margin-top:48px;">
+        <div class="page-hero" style="margin-bottom:28px;">
+            <div class="page-hero-label" data-ru="ПРОЗРАЧНАЯ СТОИМОСТЬ" data-en="TRANSPARENT PRICING">ПРОЗРАЧНАЯ СТОИМОСТЬ</div>
+            <h3 id="pricing-title" style="font-size:32px;font-weight:800;letter-spacing:-0.035em;line-height:1.15;margin-bottom:12px;" data-ru="Сколько стоит создание сайта" data-en="Website development pricing">Сколько стоит создание сайта</h3>
+            <p style="font-size:15px;color:var(--text-secondary);line-height:1.65;max-width:680px;" data-ru="Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки." data-en="The price depends on your goals and required features. Below is an estimate for a custom landing page, from structure and design to launch and basic SEO setup.">Стоимость зависит от задач и функциональности. Ниже — ориентир для индивидуального лендинга: от структуры и дизайна до публикации и базовой SEO-настройки.</p>
+        </div>
+
+        <div class="pricing-layout" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:20px;align-items:start;">
+            <div style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;">
+                <div style="padding:20px 22px;border-bottom:1px solid var(--border-color);background:var(--accents-1);">
+                    <div style="font-size:17px;font-weight:700;" data-ru="Разработка сайта — по этапам" data-en="Website development — itemized estimate">Разработка сайта — по этапам</div>
+                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-ru="Выберите масштаб проекта и нужные опции — сумма пересчитается" data-en="Pick a project scale and the options you need — the total updates automatically">Выберите масштаб проекта и нужные опции — сумма пересчитается</div>
+                </div>
+
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border-color);">
+                    <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Масштаб проекта" data-en="Project scale">Масштаб проекта</div>
+                    <div id="pricing-scale" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="0.45" data-ru-label="Мини-лендинг (1–3 блока)" data-en-label="Mini landing (1–3 sections)"><span data-ru="Мини-лендинг" data-en="Mini landing">Мини-лендинг</span><small data-ru="1–3 блока" data-en="1–3 sections">1–3 блока</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1" checked data-ru-label="Лендинг (до 7 блоков)" data-en-label="Landing page (up to 7 sections)"><span data-ru="Лендинг" data-en="Landing page">Лендинг</span><small data-ru="до 7 блоков" data-en="up to 7 sections">до 7 блоков</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="1.9" data-ru-label="Многостраничный сайт (3–5 страниц)" data-en-label="Multi-page website (3–5 pages)"><span data-ru="Мультистраничник" data-en="Multi-page site">Мультистраничник</span><small data-ru="3–5 страниц" data-en="3–5 pages">3–5 страниц</small></label>
+                        <label class="pricing-scale-option"><input type="radio" name="pricing-scale" value="3.2" data-ru-label="Крупный сайт / каталог (6+ страниц)" data-en-label="Large site / catalog (6+ pages)"><span data-ru="Крупный проект" data-en="Large project">Крупный проект</span><small data-ru="6+ страниц, каталог" data-en="6+ pages, catalog">6+ страниц, каталог</small></label>
+                    </div>
+                </div>
+
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="3000"><span data-ru="Анализ задачи и структура страницы" data-en="Project discovery and page structure">Анализ задачи и структура страницы</span></label><strong class="pricing-row-value" data-base="3000">3 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="10000"><span data-ru="Индивидуальный дизайн" data-en="Custom visual design">Индивидуальный дизайн</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="25500"><span data-ru="Адаптивная HTML/CSS-верстка" data-en="Responsive HTML/CSS development">Адаптивная HTML/CSS-верстка</span></label><strong class="pricing-row-value" data-base="25500">25 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check pricing-scalable" type="checkbox" checked data-price="8500"><span data-ru="JavaScript, формы и интеграции" data-en="JavaScript, forms and integrations">JavaScript, формы и интеграции</span></label><strong class="pricing-row-value" data-base="8500">8 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2500"><span data-ru="Базовая SEO-оптимизация" data-en="Basic SEO optimization">Базовая SEO-оптимизация</span></label><strong class="pricing-row-value" data-base="2500">2 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Подключение аналитики и целей" data-en="Analytics and conversion goals setup">Подключение аналитики и целей</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="2000"><span data-ru="Настройка домена, хостинга и публикация" data-en="Domain, hosting setup and deployment">Настройка домена, хостинга и публикация</span></label><strong class="pricing-row-value" data-base="2000">2 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" checked data-price="1500"><span data-ru="Тестирование и финальные правки" data-en="Testing and final refinements">Тестирование и финальные правки</span></label><strong class="pricing-row-value" data-base="1500">1 500 ₽</strong></div>
+
+                <div style="padding:16px 22px 4px;border-top:1px solid var(--border-color);font-size:13px;font-weight:700;" data-ru="Дополнительные опции" data-en="Extra options">Дополнительные опции</div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="25000"><span data-ru="Админ-панель для самостоятельного редактирования" data-en="Self-service admin panel / CMS">Админ-панель для самостоятельного редактирования</span></label><strong class="pricing-row-value" data-base="25000">25 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="15000"><span data-ru="Премиум-анимации и микровзаимодействия" data-en="Premium animations and micro-interactions">Премиум-анимации и микровзаимодействия</span></label><strong class="pricing-row-value" data-base="15000">15 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="12000"><span data-ru="Мультиязычность (вторая языковая версия)" data-en="Multi-language support (second language)">Мультиязычность (вторая языковая версия)</span></label><strong class="pricing-row-value" data-base="12000">12 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="18000"><span data-ru="Интеграция с CRM / Telegram-ботом" data-en="CRM / Telegram bot integration">Интеграция с CRM / Telegram-ботом</span></label><strong class="pricing-row-value" data-base="18000">18 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="10000"><span data-ru="Наполнение и подготовка текстов" data-en="Copywriting and content entry">Наполнение и подготовка текстов</span></label><strong class="pricing-row-value" data-base="10000">10 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="14000"><span data-ru="Приём и обработка заявок (CRM/почта/мессенджер)" data-en="Lead intake and processing (CRM/email/messenger)">Приём и обработка заявок (CRM/почта/мессенджер)</span></label><strong class="pricing-row-value" data-base="14000">14 000 ₽</strong></div>
+                <div class="pricing-row"><label class="pricing-option"><input class="pricing-check" type="checkbox" data-price="20000"><span data-ru="Автоматические рекламные рассылки клиентам" data-en="Automated marketing broadcasts to clients">Автоматические рекламные рассылки клиентам</span></label><strong class="pricing-row-value" data-base="20000">20 000 ₽</strong></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--accents-1);border-top:1px solid var(--border-color);flex-wrap:wrap;">
+                    <strong style="font-size:15px;" data-ru="Итого за разработку" data-en="Total development cost">Итого за разработку</strong>
+                    <div style="text-align:right;">
+                        <strong class="pricing-total" aria-live="polite" style="font-size:23px;letter-spacing:-0.03em;"><span class="pricing-total-value">54 500 ₽</span></strong>
+                        <div class="pricing-total-secondary price-secondary" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="border:1px solid var(--border-color);border-radius:14px;padding:22px;">
+                <div class="page-hero-label" style="margin-bottom:12px;" data-ru="ВАШ БЮДЖЕТ" data-en="YOUR BUDGET">ВАШ БЮДЖЕТ</div>
+                <div class="pricing-side-total" style="font-size:28px;font-weight:800;letter-spacing:-0.04em;margin-bottom:4px;margin-left:-2px;"><span class="pricing-total-value">54 500 ₽</span></div>
+                <div class="pricing-total-secondary price-secondary" style="display:none;margin-bottom:14px;"></div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:18px;" data-ru="Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями." data-en="Pricing flexes with the task — from a compact mini-landing to a large multi-page site with integrations.">Цена гибко подстраивается под задачу: от компактного мини-лендинга до крупного многостраничного сайта с интеграциями.</p>
+                <div style="font-size:13px;font-weight:700;margin-bottom:10px;" data-ru="Также по запросу" data-en="Also available on request">Также по запросу</div>
+                <div class="pricing-extra"><span data-ru="Дополнительная страница" data-en="Additional page">Дополнительная страница</span><strong class="price-convert" data-rub="8000" data-approx="1" data-tier="visitka">от 8 000 ₽</strong></div>
+                <div class="pricing-extra"><span data-ru="Настройка Яндекс.Директ / Google Ads" data-en="Yandex Direct / Google Ads setup">Настройка Яндекс.Директ / Google Ads</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
+                <div class="pricing-extra"><span data-ru="Техническая поддержка" data-en="Ongoing maintenance">Техническая поддержка</span><strong data-ru="по оценке" data-en="on request">по оценке</strong></div>
+                <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary" style="display:flex;justify-content:center;margin-top:20px;" data-ru="Рассчитать мой проект" data-en="Get a project estimate">Рассчитать мой проект</a>
+            </div>
+        </div>
+
+        <style>
+.dh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border-color);font-size:13px;line-height:1.7;color:var(--text-secondary)}
+.dh strong{color:var(--text-primary);font-size:14px;line-height:1.4;align-self:start}
+.dh strong::before{content:"";display:block;width:18px;height:2px;background:currentColor;margin-bottom:10px}
+@media(max-width:700px){.dh{grid-template-columns:1fr;gap:10px}}
+</style>
+        <div class="dh">
+            <strong style="color:var(--text-primary);" data-ru="Важно про домен и хостинг." data-en="Domain and hosting note.">Важно про домен и хостинг.</strong>
+            <span data-ru="В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки." data-en="The price includes setup and connection. Domain registration and hosting/server fees are recurring third-party costs paid separately by the client. Basic SEO covers technical foundations (meta tags, headings, sitemap/robots where applicable and basic indexing), but does not guarantee search rankings. Advertising and campaign management are not included in development.">В цену входит настройка и подключение. Регистрация домена и оплата хостинга/сервера — отдельные регулярные расходы по тарифам выбранного провайдера; оплачиваются заказчиком напрямую. SEO в базовом пакете включает техническую подготовку (мета-теги, заголовки, sitemap/robots при необходимости и базовую индексацию), но не гарантирует конкретные позиции в поиске. Реклама и ведение рекламных кампаний не входят в стоимость разработки.</span>
+        </div>
     </section>
+
+    
 
     <style>
         .roadmap-list{display:flex;flex-direction:column;position:relative}
@@ -1814,40 +1912,6 @@
         @media(max-width:768px){.pricing-layout{grid-template-columns:1fr!important}.pricing-row{padding:12px 16px;font-size:13px}.pricing-row strong{font-size:13px}.pricing-layout>div:first-child>div:first-child{padding:18px 16px!important}}
         @media(max-width:480px){.pricing-row{gap:10px}.pricing-row span{max-width:68%}.pricing-extra{gap:8px}.pricing-extra strong{font-size:12px}}
     </style>
-
-    <!-- CTA under templates -->
-    <div style="margin-top:32px;padding:28px;border:1px solid var(--border-color);border-radius:12px;background:var(--accents-1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
-        <div>
-            <p style="font-size:16px;font-weight:700;letter-spacing:-0.02em;margin-bottom:4px;" data-ru="Не нашли свою нишу?" data-en="Don't see your niche?">Не нашли свою нишу?</p>
-            <p style="font-size:14px;color:var(--text-secondary);" data-ru="Напишите — сделаем шаблон под любой бизнес за 10 дней." data-en="Write to us — we'll build a landing for any business in 10 days.">Напишите — сделаем шаблон под любой бизнес за 10 дней.</p>
-        </div>
-        <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary">
-            <i data-lucide="send" style="width:15px;height:15px;"></i>
-            <span data-ru="Обсудить проект" data-en="Discuss project">Обсудить проект</span>
-        </a>
-    </div>
-
-    <hr class="divider">
-
-    <!-- CTA -->
-    <div style="text-align:center;padding:20px 0 40px;">
-        <p style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-bottom:12px;" data-ru="Нужен похожий проект?" data-en="Need a similar project?">Нужен похожий проект?</p>
-        <p style="font-size:15px;color:var(--text-secondary);margin-bottom:28px;" data-ru="Напишите — обсудим задачу и сроки." data-en="Drop me a line — let's discuss your project.">Напишите — обсудим задачу и сроки.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <a href="https://t.me/maxsidorov" target="_blank" class="modal-btn-primary">
-                <i data-lucide="send" style="width:16px;height:16px;"></i>
-                <span data-ru="Написать в Telegram" data-en="Message on Telegram">Написать в Telegram</span>
-            </a>
-            <a href="mailto:m76655892@gmail.com" class="modal-btn-secondary">
-                <i data-lucide="mail" style="width:16px;height:16px;"></i>
-                <span data-ru="Отправить письмо" data-en="Send an email">Отправить письмо</span>
-            </a>
-            <a href="tel:+79805334988" class="modal-btn-secondary">
-                <i data-lucide="phone" style="width:16px;height:16px;"></i>
-                <span data-ru="Позвонить: +7 (980) 533-49-88" data-en="Call: +7 (980) 533-49-88">Позвонить: +7 (980) 533-49-88</span>
-            </a>
-        </div>
-    </div>
 
 </main>
 
@@ -2760,5 +2824,28 @@ new MutationObserver(apply).observe(btn,{childList:true,characterData:true,subtr
 /* если на странице нет своего переключателя языка, переключаем здесь */
 window.addEventListener('load',()=>{if(window.__ownLang)return;btn.addEventListener('click',()=>btn.textContent=btn.textContent.trim()==='EN'?'RU':'EN');});})();
 </script>
+<style>
+.dh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-top:24px;padding:30px 36px;border:0;border-radius:36px;background:var(--text-primary);color:var(--bg-color);font-size:13.5px;line-height:1.7}
+.dh strong,.dh span{color:inherit!important}.dh strong{font-size:15px}
+@media(max-width:700px){.dh{grid-template-columns:1fr;gap:12px;padding:26px 22px;border-radius:28px}}
+</style>
+<style>
+/* сглаживание кругов и скруглений */
+.xc-num{border:0;background:color-mix(in srgb,currentColor 16%,transparent)}
+.xb .xb-card.xb-red,.xb .xb-card.xb-violet,.xb .roadmap-step:last-child{border:0}
+.xb .xb-card,.hx,.xn{overflow:clip;background-clip:padding-box}
+.xb-card::before,.xb-card::after,.hx-s{border-width:2px;backface-visibility:hidden}
+</style>
+<style>
+.hx .hx-actions a{border:0;transform:none;text-decoration:none;box-shadow:none;transition:background-color .25s ease,opacity .25s ease}
+.hx .hx-actions a.hx-alt{background:color-mix(in srgb,var(--bg-color) 14%,transparent);color:var(--bg-color)}
+.hx .hx-actions a:hover{transform:none;text-decoration:none;opacity:1}
+.hx .hx-actions a.hx-alt:hover{background:color-mix(in srgb,var(--bg-color) 19%,transparent);color:var(--bg-color)}
+.hx .hx-actions a.hx-main:hover{opacity:.93;background:var(--bg-color);color:var(--text-primary)}
+</style>
+<style>
+.xb .xb-card.xb-red .xb-cta,.xb .xb-card.xb-violet .xb-cta{background:var(--bg-color);color:var(--text-primary);border-color:var(--bg-color)}
+.xb-cta,.modal-btn-primary,.modal-btn-secondary,.hx .hx-actions a{border-radius:999px!important}
+</style>
 </body>
 </html>
